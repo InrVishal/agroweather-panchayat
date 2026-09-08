@@ -208,7 +208,7 @@ aside {
   font-size: 12.5px;
   margin-top: 8px;
 }
-select, .field {
+select, input[type="date"], .field {
   width: 100%;
   background: var(--bg);
   border: 1px solid var(--line);
@@ -258,3 +258,20 @@ select, .field {
   #body { height: 1400px; }
 }
 .leaflet-control-attribution { font-size: 10px; }
+
+/* Date entry. The native picker renders day/month/year per the user's locale and
+   returns YYYY-MM-DD, which is exactly what /api/forecast expects, so no parsing is
+   needed anywhere. The dark scheme keeps the calendar icon visible on this theme. */
+input[type="date"] {
+  color-scheme: dark;
+  font-family: inherit;
+  width: 100%;
+}
+#date-range {
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: #8ba0ad;
+}
+#date-range b { color: #cfe3ee; font-weight: 600; }
+#date-range .warn { color: #f0b849; }

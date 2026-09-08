@@ -25,6 +25,8 @@ ECMWF_LEAD1 = ROOT / "data" / "sih26074" / "ecmwf" / "jjas2025_cum_lead1.npz"
 HETERO_PATH = ROOT / "analysis" / "heteroscedastic_baseline.json"
 ECMWF_DEC_PATH = ROOT / "analysis" / "ECMWF_ERROR_DECOMPOSITION_2025.json"
 NEXT_PATH = ROOT / "analysis" / "NEXT_RESEARCH_DIRECTION.json"
+LIVE_NPZ = ROOT / "data" / "sih26074" / "ecmwf" / "live_latest.npz"
+LIVE_MANIFEST = ROOT / "data" / "sih26074" / "ecmwf" / "live_manifest.json"
 
 SAFE_CODE = re.compile(r"^[A-Za-z0-9._-]{1,64}$")
 SAFE_DATE = re.compile(r"^20\d{2}-\d{2}-\d{2}$")
@@ -33,6 +35,7 @@ SAFE_QUERY = re.compile(r"^[\w\s.'()-]{1,80}$", re.UNICODE)
 _LOCK = threading.Lock()
 _CATALOG = None
 _CUBE = None
+_LIVE = None
 
 
 def utc_now():
@@ -210,6 +213,67 @@ def load_cube(lead=1):
     }
 
 
+def load_live():
+    """Latest operational ECMWF run, if acquire_ecmwf_live.py has fetched one.
+
+    Returns None when absent — the product then serves the archive only and says so.
+    A missing live cube is never filled with anything.
+    """
+    global _LIVE
+    with _LOCK:
+        if _LIVE is None:
+            if not LIVE_NPZ.exists():
+                return None
+            import numpy as np
+            z = np.load(LIVE_NPZ, allow_pickle=True)
+            _LIVE = {
+                "daily": z["daily_precip_mm"],
+                "valid_date": [str(x) for x in z["valid_date"]],
+                "lead_days": [int(x) for x in z["lead_days"]],
+                "run_time": str(z["run_time"][0]),
+                "lat": z["lat"],
+                "lon": z["lon"],
+            }
+        return _LIVE
+
+
+def sample_live(lat, lon, date):
+    """Serve the latest run for a FUTURE valid date.
+
+    Here `date` is the day the forecast is FOR, not the run date: with a live run the
+    issue time is fixed and the lead follows from the target date. The lead actually used
+    is reported back so the horizon is never hidden.
+    """
+    live = load_live()
+    if live is None or date not in live["valid_date"]:
+        return None
+    k = live["valid_date"].index(date)
+    yi, lat0 = nearest_index(live["lat"], lat)
+    xi, lon0 = nearest_index(live["lon"], lon)
+    import numpy as np
+    val = live["daily"][k, yi, xi]
+    if not np.isfinite(val):
+        return {"status": "missing_grid_value", "lat": lat0, "lon": lon0}
+    return {
+        "status": "ok",
+        "data_class": "verified_forecast_cell_live",
+        "source": "ECMWF IFS 0.25° oper tp (latest operational run)",
+        "forecast_run": live["run_time"],
+        "valid_date": date,
+        "lead_days": live["lead_days"][k],
+        "lead_note": "Lead is determined by the target date against the latest run.",
+        "resolution_deg": 0.25,
+        "grid_lat": lat0,
+        "grid_lon": lon0,
+        "cell_bounds": {"south": lat0 - 0.125, "north": lat0 + 0.125,
+                        "west": lon0 - 0.125, "east": lon0 + 0.125},
+        "cell_precip_mm": round(float(val), 3),
+        "units": "mm/day (daily difference of cumulative tp, m×1000)",
+        "interpolation": "none — nearest verified grid point",
+        "label": "0.25° forecast cell. NOT a Panchayat prediction.",
+    }
+
+
 def nearest_index(arr, value):
     import numpy as np
     i = int(np.abs(arr - float(value)).argmin())
@@ -266,7 +330,26 @@ def provenance():
     cube = load_cube(1)
     cat = catalog()
     dates = cube["run_date"] if cube else []
+    live = load_live()
+    # The selector offers archive run dates PLUS the live run's valid dates, so the UI can
+    # ask for a future day. Live dates come last and are listed separately as well, so a
+    # caller can always tell which is a verified back-archive and which is today's run.
+    live_dates = live["valid_date"] if live else []
+    all_dates = list(dates) + [d for d in live_dates if d not in dates]
     return {
+        "live_forecast": ({
+            "status": "available",
+            "run_time": live["run_time"],
+            "valid_first": live_dates[0],
+            "valid_last": live_dates[-1],
+            "n_lead_days": len(live_dates),
+            "source": "ECMWF IFS 0.25° oper, latest published run",
+            "semantics": "verified (same gates as the JJAS 2025 archive)",
+            "label": "0.25° forecast cell. NOT a Panchayat prediction.",
+        } if live else {
+            "status": "not_fetched",
+            "message": "No live run on disk. Run `py acquire_ecmwf_live.py`.",
+        }),
         "forecast_source": {
             "name": "ECMWF IFS",
             "stream": "oper",
@@ -278,7 +361,9 @@ def provenance():
             "coverage": "JJAS 2025",
             "n_runs": len(dates),
             "run_dates": {"first": dates[0] if dates else None, "last": dates[-1] if dates else None},
-            "run_date_list": dates,
+            "run_date_list": all_dates,
+            "archive_run_dates": dates,
+            "live_valid_dates": live_dates,
             "version": cube["version"] if cube else None,
             "information_value": "FAIL (R_oos −2.94%)",
             "not_claimed": "Validated Panchayat-level forecast",
@@ -318,13 +403,27 @@ def sample_forecast(lat, lon, date, lead):
             "reason": f"ECMWF cube for lead {lead} is not present on disk.",
         }
     if date not in cube["run_date"]:
-        return {
+        live_hit = sample_live(lat, lon, date)
+        if live_hit is not None:
+            return live_hit
+        live = load_live()
+        out = {
             "status": "not_in_archive",
             "requested_date": date,
             "available_first": cube["run_date"][0],
             "available_last": cube["run_date"][-1],
             "n_runs": len(cube["run_date"]),
         }
+        if live:
+            out["live_forecast_available"] = {
+                "run_time": live["run_time"],
+                "first": live["valid_date"][0],
+                "last": live["valid_date"][-1],
+            }
+        else:
+            out["live_forecast_available"] = None
+            out["hint"] = "Run `py acquire_ecmwf_live.py` to fetch the latest ECMWF run."
+        return out
     ti = cube["run_date"].index(date)
     yi, lat0 = nearest_index(cube["lat"], lat)
     xi, lon0 = nearest_index(cube["lon"], lon)
@@ -665,8 +764,13 @@ class Handler(BaseHTTPRequestHandler):
                 return json_err(self, "coordinates outside the verified India domain")
             date = q("date")
             cube = load_cube(1)
-            if cube and not date:
-                date = cube["run_date"][-1]
+            if not date:
+                live = load_live()
+                if live:
+                    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+                    date = today if today in live["valid_date"] else live["valid_date"][0]
+                elif cube:
+                    date = cube["run_date"][-1]
             if not date or not SAFE_DATE.match(date):
                 return json_err(self, "date required as YYYY-MM-DD")
             try:

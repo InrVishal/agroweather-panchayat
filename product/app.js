@@ -214,9 +214,18 @@
     const host = el("map");
     if (window.L) {
       state.map = window.L.map(host, { zoomControl: true, minZoom: 5, maxZoom: 12 }).setView([14.6, 76.1], 7);
-      window.L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-        attribution: "&copy; OpenStreetMap &copy; CARTO",
-        subdomains: "abcd",
+      // CARTO basemaps now require an API key: their CDN still answers 200 but returns a
+      // tile stamped "API KEY REQUIRED", which is what was appearing across the map.
+      // Esri's Dark Gray Canvas is keyless, free for this use, and keeps the dark theme.
+      // Note the tile order is {z}/{y}/{x} here, NOT the usual {z}/{x}/{y}.
+      const esri = "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/";
+      window.L.tileLayer(esri + "World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+        attribution: "&copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors",
+        maxZoom: 12,
+      }).addTo(state.map);
+      // The dark base carries no place names; the matching reference layer supplies them,
+      // so the map reads the same as it did before.
+      window.L.tileLayer(esri + "World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
         maxZoom: 12,
       }).addTo(state.map);
       renderGauges();
@@ -486,7 +495,8 @@
     el("sel-pan").addEventListener("change", () => {
       if (el("sel-pan").value) selectPanchayat(el("sel-pan").value);
     });
-    el("sel-date").addEventListener("change", refreshPanels);
+    el("sel-date").addEventListener("change", () => { describeDate(); refreshPanels(); });
+    el("sel-date").addEventListener("input", describeDate);
     el("sel-lead").addEventListener("change", refreshPanels);
     el("btn-real").addEventListener("click", () => setMode("real"));
     el("btn-demo").addEventListener("click", () => setMode("demo"));
@@ -536,6 +546,63 @@
     });
   }
 
+  // ---- date entry -----------------------------------------------------------
+  // A typed/picked date rather than a dropdown. The native control returns
+  // YYYY-MM-DD, which is exactly what /api/forecast expects, so nothing is parsed.
+  // Two disjoint ranges are servable -- the JJAS 2025 verified archive and the live
+  // ECMWF run -- so min/max spans both and describeDate() tells the user which one
+  // they are in, including when they land in the gap between them.
+  function setupDateInput(prov) {
+    const input = el("sel-date");
+    if (!input) return;
+    const arch = state.archiveDates || [];
+    const live = state.liveDates || [];
+    const all = (state.dates || []).slice().sort();
+    if (all.length) {
+      input.min = all[0];
+      input.max = all[all.length - 1];
+    }
+    const today = new Date().toISOString().slice(0, 10);
+    input.value = live.includes(today) ? today : (live[0] || arch[arch.length - 1] || "");
+    describeDate();
+  }
+
+  function describeDate() {
+    const input = el("sel-date");
+    const box = el("date-range");
+    if (!input || !box) return;
+    const v = input.value;
+    const arch = state.archiveDates || [];
+    const live = state.liveDates || [];
+    const fmt = (d) => {
+      if (!d) return "-";
+      const p = d.split("-");
+      return p[2] + "/" + p[1] + "/" + p[0];
+    };
+    let where = "";
+    if (live.includes(v)) {
+      where = '<b>Live forecast</b> - latest ECMWF run';
+    } else if (arch.includes(v)) {
+      where = '<b>Verified archive</b> - JJAS 2025, checkable against gauges';
+    } else if (v) {
+      where = '<span class="warn">No forecast for this date.</span>';
+    }
+    const parts = [];
+    if (live.length) {
+      parts.push("Live: " + fmt(live[0]) + " to " + fmt(live[live.length - 1]));
+    }
+    if (arch.length) {
+      parts.push("Archive: " + fmt(arch[0]) + " to " + fmt(arch[arch.length - 1]));
+    }
+    box.innerHTML = "";
+    const line1 = document.createElement("div");
+    line1.innerHTML = where;
+    const line2 = document.createElement("div");
+    line2.textContent = parts.join("  |  ");
+    box.appendChild(line1);
+    box.appendChild(line2);
+  }
+
   async function boot() {
     wire();
     const loc = await api("/api/locations");
@@ -549,9 +616,10 @@
     state.gauges = gauges.gauges;
     const prov = await api("/api/provenance");
     const dates = prov.forecast_source.run_date_list || [];
-    const last = prov.forecast_source.run_dates && prov.forecast_source.run_dates.last;
     state.dates = dates;
-    fillSelect(el("sel-date"), dates.map((d) => ({ code: d, name: d })), "Date", "code", "name", last);
+    state.archiveDates = prov.forecast_source.archive_run_dates || [];
+    state.liveDates = prov.forecast_source.live_valid_dates || [];
+    setupDateInput(prov);
     const val = await api("/api/status");
     renderValidation(val.validation);
     renderProvenance(prov);
