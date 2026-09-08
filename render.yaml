@@ -1,0 +1,18 @@
+# Render Blueprint — AgroWeather Panchayat hackathon product.
+#
+# The service is a single stdlib http.server process. PORT is injected by Render
+# and read by backend/product_server.py; HOST is left unset so the server binds
+# 0.0.0.0 automatically when PORT is present (and stays on 127.0.0.1 locally).
+services:
+  - type: web
+    name: agroweather-panchayat
+    runtime: python
+    plan: free
+    region: singapore          # closest region to the Karnataka user base
+    buildCommand: pip install -r requirements.txt
+    startCommand: python3 backend/product_server.py
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.6

@@ -1,0 +1,7 @@
+# AgroWeather Panchayat — hackathon product server.
+#
+# The server is pure Python standard library (http.server); numpy is the ONLY
+# third-party import, used to read the verified ECMWF .npz cube.
+# Deliberately no torch/scipy/sklearn: the deployed product does not run the
+# GAT+MDN research model, it only serves verified data and recorded metrics.
+numpy>=1.26,<3

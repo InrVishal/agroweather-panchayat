@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1280" viewBox="0 0 720 1280">
+<rect width="100%" height="100%" fill="#f7faf8"/>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5d6d68"/></marker></defs>
+<text x="360" y="48" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="22" font-weight="700" fill="#1b2a26" text-anchor="middle">AgroWeather Panchayat — product flow</text>
+<text x="360" y="74" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#5d6d68" text-anchor="middle">Demonstration of the intended decision path</text>
+<rect x="160" y="110" width="400" height="86" rx="10" fill="#e8f2ee" stroke="#2e7d57" stroke-width="1.8"/>
+<text x="360" y="146" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="17" font-weight="700" fill="#12352c" text-anchor="middle">USER</text>
+<text x="360" y="172" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#3d5a52" text-anchor="middle">Judge / extension officer / farmer</text>
+<path d="M 360 196 L 360 224" stroke="#5d6d68" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="160" y="224" width="400" height="86" rx="10" fill="#e8f2ee" stroke="#2e7d57" stroke-width="1.8"/>
+<text x="360" y="260" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="17" font-weight="700" fill="#12352c" text-anchor="middle">SELECT LOCATION</text>
+<text x="360" y="286" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#3d5a52" text-anchor="middle">India → Karnataka → district → block → Panchayat</text>
+<path d="M 360 310 L 360 338" stroke="#5d6d68" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="160" y="338" width="400" height="86" rx="10" fill="#e8f2ee" stroke="#2e7d57" stroke-width="1.8"/>
+<text x="360" y="374" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="17" font-weight="700" fill="#12352c" text-anchor="middle">SELECT FORECAST PERIOD</text>
+<text x="360" y="400" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#3d5a52" text-anchor="middle">Date and lead from verified ECMWF archive</text>
+<path d="M 360 424 L 360 452" stroke="#5d6d68" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="160" y="452" width="400" height="86" rx="10" fill="#e8f2ee" stroke="#2e7d57" stroke-width="1.8"/>
+<text x="360" y="488" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="17" font-weight="700" fill="#12352c" text-anchor="middle">FORECAST ENGINE</text>
+<text x="360" y="514" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#3d5a52" text-anchor="middle">0.25° cell sample if available; Panchayat pending</text>
+<path d="M 360 538 L 360 566" stroke="#5d6d68" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="160" y="566" width="400" height="86" rx="10" fill="#e8f2ee" stroke="#2e7d57" stroke-width="1.8"/>
+<text x="360" y="602" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="17" font-weight="700" fill="#12352c" text-anchor="middle">RAINFALL DISTRIBUTION</text>
+<text x="360" y="628" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#3d5a52" text-anchor="middle">UI present; model pending validation</text>
+<path d="M 360 652 L 360 680" stroke="#5d6d68" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="160" y="680" width="400" height="86" rx="10" fill="#e8f2ee" stroke="#2e7d57" stroke-width="1.8"/>
+<text x="360" y="716" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="17" font-weight="700" fill="#12352c" text-anchor="middle">UNCERTAINTY</text>
+<text x="360" y="742" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#3d5a52" text-anchor="middle">Predictive interval — research stage</text>
+<path d="M 360 766 L 360 794" stroke="#5d6d68" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="160" y="794" width="400" height="86" rx="10" fill="#e8f2ee" stroke="#2e7d57" stroke-width="1.8"/>
+<text x="360" y="830" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="17" font-weight="700" fill="#12352c" text-anchor="middle">THRESHOLD PROBABILITIES</text>
+<text x="360" y="856" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#3d5a52" text-anchor="middle">&gt;10 / &gt;25 / &gt;50 mm — not fabricated in Real Data mode</text>
+<path d="M 360 880 L 360 908" stroke="#5d6d68" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="160" y="908" width="400" height="86" rx="10" fill="#e8f2ee" stroke="#2e7d57" stroke-width="1.8"/>
+<text x="360" y="944" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="17" font-weight="700" fill="#12352c" text-anchor="middle">AGRO-ADVISORY</text>
+<text x="360" y="970" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#3d5a52" text-anchor="middle">Irrigation, spray, sow, fertiliser, harvest, heavy rain</text>
+<path d="M 360 994 L 360 1022" stroke="#5d6d68" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="160" y="1022" width="400" height="86" rx="10" fill="#e8f2ee" stroke="#2e7d57" stroke-width="1.8"/>
+<text x="360" y="1058" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="17" font-weight="700" fill="#12352c" text-anchor="middle">ACTION</text>
+<text x="360" y="1084" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#3d5a52" text-anchor="middle">Decision support only after a validated forecast exists</text>
+<text x="360" y="1160" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="13" font-weight="700" fill="#b23b2a" text-anchor="middle">Real Data mode never invents rainfall.</text>
+<text x="360" y="1184" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="12" font-weight="400" fill="#7a5300" text-anchor="middle">Demo mode is labelled: DEMONSTRATION SCENARIO — NOT A LIVE FORECAST</text>
+<text x="360" y="1220" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="11" font-weight="400" fill="#78909c" text-anchor="middle">SIH26074 · docs/HACKATHON_PRODUCT_FLOW.svg</text>
+</svg>
