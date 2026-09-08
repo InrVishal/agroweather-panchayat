@@ -1,0 +1,119 @@
+{
+ "saved": "2026-09-08T18:52:06Z",
+ "checkpoint": "models/gat_mdn/artifacts/gat_mdn_temporal.pt",
+ "checkpoint_sha256": "61fb2ad397a35ff925c8facc2908fda5810d8f3ff77d28af1d8d20eed42295e0",
+ "architecture": "GATStateMDN: 2x DifferenceGATConv (h_i = x_i W_self + sum_j a_ij (x_j - x_i) W_nb) over a geography/terrain graph, then a per-station-day head on concat(node_embedding, day_forecast_state) emitting a 3-component MDN on the residual r = y - forecast",
+ "hyperparameters": {
+  "hidden": 64,
+  "k": 3,
+  "heads": 4,
+  "layers": 2,
+  "dropout": 0.0,
+  "lr": 0.003,
+  "epochs": 400,
+  "patience": 60
+ },
+ "seed": 42,
+ "node_features": [
+  "elev_mean",
+  "elev_relief",
+  "slope_mag"
+ ],
+ "state_features": [
+  "P",
+  "spatial_sd",
+  "crossmodel",
+  "tendency"
+ ],
+ "normalization": {
+  "mu_n": [
+   587.1065507763276,
+   86.74258486273493,
+   0.012770885156561794
+  ],
+  "sd_n": [
+   212.1723864019282,
+   83.27522996222679,
+   0.011748299560204607
+  ],
+  "mu_z": [
+   1.6577690381390693,
+   1.1946172110424738,
+   1.2798754986416758,
+   1.2922646292369657
+  ],
+  "sd_z": [
+   1.0654926179397397,
+   0.8295584313922808,
+   0.9432289426894799,
+   0.9576964896362747
+  ]
+ },
+ "target": "residual r = observed - ECMWF lead-1 forecast; predictive distribution of rainfall is the mixture shifted by the forecast",
+ "non_negativity": "NOT clipped. A Gaussian mixture places mass below zero; the fraction is reported as mass_below_zero in every distributional result rather than hidden by clipping.",
+ "numerical_stability": {
+  "mixture_weights": "log_softmax",
+  "sigma": "softplus + 1e-3",
+  "nll": "logsumexp",
+  "grad_clip": 5.0,
+  "nan_guard": "non-finite loss raises immediately"
+ },
+ "dataset": {
+  "station_days": 89177,
+  "stations": 737,
+  "days": 121,
+  "edges": 29256,
+  "period": "JJAS 2025",
+  "split_date": "2025-08-01",
+  "hashes": {
+   "data/sih26074/ecmwf/jjas2025_cum_lead1.npz": "9f3d6e6f1c9e29415f9691910340c730370a01df6f7d6853ef6362fc8eca4cde",
+   "data/sih26074/gfs/jjas2025_cum.npz": "8c81530cd108147425b5a07ea8e2c30f1eaa8469119fe52ef8ced7cc7c269874",
+   "data/ksndmc/ksndmc_daily_jjas.npz": "6cba983354e4a8a81faac66b76f0507d3493fb3fcffd26eefed5936d70d7ebec"
+  }
+ },
+ "leakage_audit": {
+  "checked": [
+   "P",
+   "spatial_sd",
+   "crossmodel",
+   "tendency",
+   "elev_mean",
+   "elev_std",
+   "elev_relief",
+   "slope_mag",
+   "laplacian",
+   "grad_e",
+   "grad_n"
+  ],
+  "banned_found": [],
+  "status": "PASS"
+ },
+ "holdouts": [
+  "temporal",
+  "spatial_block",
+  "leave_cell_out",
+  "spatiotemporal"
+ ],
+ "headline": {
+  "r_oos_pct": 0.6236200889836879,
+  "r_oos_gate_pct": 10.0,
+  "r_oos_passes": false,
+  "temporal_A5_nll": 2.847797801068232,
+  "temporal_A1_nll": 3.6968581071932505,
+  "gain_decomposition": {
+   "A1_nll": 3.6968581071932505,
+   "A5_nll": 2.775247813318633,
+   "mdn_P_only_nll": 2.609414731073012,
+   "total_gain_A1_minus_A5": 0.92161,
+   "shape_only_gain_A1_minus_Ponly": 1.087443,
+   "information_gain_Ponly_minus_A5": -0.165833,
+   "note": "shape_only is what a mixture buys with NO extra inputs beyond P; information_gain is the remainder attributable to the graph, terrain and forecast-state features"
+  }
+ },
+ "reproduce": [
+  "py run_gat_mdn_verified.py",
+  "py run_gat_mdn_ablations.py",
+  "py compute_r_oos_model.py",
+  "py make_gat_mdn_report.py"
+ ]
+}

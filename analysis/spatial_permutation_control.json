@@ -1,0 +1,9 @@
+{
+ "real_gain_nats": 0.042874,
+ "permutation_null_mean": -4.8e-05,
+ "permutation_null_sd": 0.000518,
+ "permutation_null_max": 0.000916,
+ "n_permutations": 50,
+ "permutations_ge_real": 0,
+ "z_score": 82.819
+}

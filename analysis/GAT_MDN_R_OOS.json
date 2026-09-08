@@ -1,0 +1,16 @@
+{
+ "definition": "R_oos = [mean(w^2) - mean((w-p)^2)] / MSE_total, w = y - ybar_cellday, p = pred - mean_cellday(pred); pre-registered, unchanged",
+ "threshold_pct": 10.0,
+ "n_test": 44957,
+ "period": "Aug-Sep 2025 (held out; training ended 2025-07-31)",
+ "mse_total": 204.9930475609173,
+ "mse_within_before": 71.4619743542553,
+ "mse_within_after": 70.18359652864554,
+ "mse_within_removed": 1.2783778256097662,
+ "r_oos_pct": 0.6236200889836879,
+ "passes_gate": false,
+ "reference_gfs_r_oos_pct": -2.25,
+ "reference_ecmwf_r_oos_pct": -2.94,
+ "within_cell_sd_of_model_correction_mm": 2.1299753533982453,
+ "corr_model_within_vs_true_within": 0.16148067186795792
+}

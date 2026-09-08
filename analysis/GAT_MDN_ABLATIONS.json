@@ -1,0 +1,1934 @@
+{
+ "split": "temporal Jun-Jul -> Aug-Sep",
+ "seed": 42,
+ "config": {
+  "hidden": 64,
+  "k": 3,
+  "heads": 4,
+  "layers": 2,
+  "dropout": 0.0,
+  "lr": 0.003,
+  "epochs": 400,
+  "patience": 60
+ },
+ "n_test": 44957,
+ "runs": {
+  "A1_sigma_f_P": {
+   "n": 44957,
+   "mae": 7.515784671434379,
+   "rmse": 14.317578271513563,
+   "bias": -0.09540200665641871,
+   "corr": 0.592635777942047,
+   "r2": 0.3494559187997468,
+   "nll": 3.6968581071932505,
+   "crps": 5.829544493241653,
+   "pit_hist_10": [
+    0,
+    75,
+    5827,
+    14625,
+    12916,
+    3386,
+    2272,
+    1731,
+    1488,
+    2637
+   ],
+   "pit_mean": 0.46537672732707136,
+   "pit_ks": 0.24895875901622477,
+   "zero_fraction_observed": 0.5027248259447917,
+   "pit_note": "PIT cannot be uniform for any continuous predictive distribution when a finite fraction of observations are exactly zero; read the histogram against zero_fraction_observed.",
+   "cov_50": 0.8625797984740975,
+   "cov_80": 0.9413439508864025,
+   "cov_90": 0.957715150032253,
+   "width_50_mm": 18.442210244984743,
+   "width_80_mm": 35.04077475557193,
+   "width_90_mm": 44.974347499937714,
+   "sharpness_mm": 13.671230911680562,
+   "mean_sigma_mm": 13.671230911680562,
+   "mass_below_zero": 0.3330963375040761,
+   "p_gt_10mm": {
+    "predicted_mean": 0.3149145166643579,
+    "observed_freq": 0.2127588584647552,
+    "brier": 0.14390730248384168,
+    "reliability_bins": [
+     {
+      "bin": [
+       0.0,
+       0.2
+      ],
+      "n": 17635,
+      "predicted": 0.06515,
+      "observed": 0.04191
+     },
+     {
+      "bin": [
+       0.2,
+       0.4
+      ],
+      "n": 9051,
+      "predicted": 0.3047,
+      "observed": 0.15479
+     },
+     {
+      "bin": [
+       0.4,
+       0.6
+      ],
+      "n": 12015,
+      "predicted": 0.50109,
+      "observed": 0.28573
+     },
+     {
+      "bin": [
+       0.6,
+       0.8
+      ],
+      "n": 6180,
+      "predicted": 0.67445,
+      "observed": 0.63511
+     },
+     {
+      "bin": [
+       0.8,
+       1.0
+      ],
+      "n": 76,
+      "predicted": 0.81639,
+      "observed": 0.88158
+     }
+    ]
+   },
+   "p_gt_25mm": {
+    "predicted_mean": 0.12927950425641366,
+    "observed_freq": 0.094379073336744,
+    "brier": 0.0692358687517403,
+    "reliability_bins": [
+     {
+      "bin": [
+       0.0,
+       0.2
+      ],
+      "n": 32995,
+      "predicted": 0.03506,
+      "observed": 0.03019
+     },
+     {
+      "bin": [
+       0.2,
+       0.4
+      ],
+      "n": 7032,
+      "predicted": 0.29105,
+      "observed": 0.14249
+     },
+     {
+      "bin": [
+       0.4,
+       0.6
+      ],
+      "n": 3772,
+      "predicted": 0.48755,
+      "observed": 0.36638
+     },
+     {
+      "bin": [
+       0.6,
+       0.8
+      ],
+      "n": 1150,
+      "predicted": 0.66337,
+      "observed": 0.74348
+     },
+     {
+      "bin": [
+       0.8,
+       1.0
+      ],
+      "n": 8,
+      "predicted": 0.8222,
+      "observed": 1.0
+     }
+    ]
+   },
+   "p_gt_50mm": {
+    "predicted_mean": 0.03769387977114218,
+    "observed_freq": 0.035834241608648267,
+    "brier": 0.027719321742135643,
+    "reliability_bins": [
+     {
+      "bin": [
+       0.0,
+       0.2
+      ],
+      "n": 41910,
+      "predicted": 0.01517,
+      "observed": 0.01668
+     },
+     {
+      "bin": [
+       0.2,
+       0.4
+      ],
+      "n": 2097,
+      "predicted": 0.28115,
+      "observed": 0.19266
+     },
+     {
+      "bin": [
+       0.4,
+       0.6
+      ],
+      "n": 900,
+      "predicted": 0.48518,
+      "observed": 0.51889
+     },
+     {
+      "bin": [
+       0.6,
+       0.8
+      ],
+      "n": 50,
+      "predicted": 0.6534,
+      "observed": 0.82
+     }
+    ]
+   }
+  },
+  "A2_constant_sigma": {
+   "n": 44957,
+   "mae": 7.515784671434379,
+   "rmse": 14.317578271513563,
+   "bias": -0.09540200665641871,
+   "corr": 0.592635777942047,
+   "r2": 0.3494559187997468,
+   "nll": 4.131228781959315,
+   "crps": 7.135215558277992,
+   "pit_hist_10": [
+    624,
+    1471,
+    3445,
+    7014,
+    20889,
+    4447,
+    2206,
+    1464,
+    1236,
+    2161
+   ],
+   "pit_mean": 0.47573847554903753,
+   "pit_ks": 0.2563834863943272,
+   "zero_fraction_observed": 0.5027248259447917,
+   "pit_note": "PIT cannot be uniform for any continuous predictive distribution when a finite fraction of observations are exactly zero; read the histogram against zero_fraction_observed.",
+   "cov_50": 0.8308606001290122,
+   "cov_80": 0.9380519162755522,
+   "cov_90": 0.959939497742287,
+   "width_50_mm": 24.64353410125719,
+   "width_80_mm": 46.82348352786185,
+   "width_90_mm": 60.097290485987635,
+   "sharpness_mm": 18.26827916517118,
+   "mean_sigma_mm": 18.26827916517118,
+   "mass_below_zero": 0.35445385998223533,
+   "p_gt_10mm": {
+    "predicted_mean": 0.44854200451664245,
+    "observed_freq": 0.2127588584647552,
+    "brier": 0.18187893824743465,
+    "reliability_bins": [
+     {
+      "bin": [
+       0.2,
+       0.4
+      ],
+      "n": 23895,
+      "predicted": 0.33279,
+      "observed": 0.0683
+     },
+     {
+      "bin": [
+       0.4,
+       0.6
+      ],
+      "n": 13806,
+      "predicted": 0.48315,
+      "observed": 0.25684
+     },
+     {
+      "bin": [
+       0.6,
+       0.8
+      ],
+      "n": 4711,
+      "predicted": 0.68547,
+      "observed": 0.49968
+     },
+     {
+      "bin": [
+       0.8,
+       1.0
+      ],
+      "n": 2545,
+      "predicted": 0.90901,
+      "observed": 0.79882
+     }
+    ]
+   },
+   "p_gt_25mm": {
+    "predicted_mean": 0.1963019022984222,
+    "observed_freq": 0.094379073336744,
+    "brier": 0.07408469289671203,
+    "reliability_bins": [
+     {
+      "bin": [
+       0.0,
+       0.2
+      ],
+      "n": 32050,
+      "predicted": 0.12139,
+      "observed": 0.02821
+     },
+     {
+      "bin": [
+       0.2,
+       0.4
+      ],
+      "n": 8835,
+      "predicted": 0.27211,
+      "observed": 0.14963
+     },
+     {
+      "bin": [
+       0.4,
+       0.6
+      ],
+      "n": 2234,
+      "predicted": 0.48391,
+      "observed": 0.35631
+     },
+     {
+      "bin": [
+       0.6,
+       0.8
+      ],
+      "n": 996,
+      "predicted": 0.68855,
+      "observed": 0.5512
+     },
+     {
+      "bin": [
+       0.8,
+       1.0
+      ],
+      "n": 842,
+      "predicted": 0.90693,
+      "observed": 0.7981
+     }
+    ]
+   },
+   "p_gt_50mm": {
+    "predicted_mean": 0.02733978616547316,
+    "observed_freq": 0.035834241608648267,
+    "brier": 0.02742847410225793,
+    "reliability_bins": [
+     {
+      "bin": [
+       0.0,
+       0.2
+      ],
+      "n": 43689,
+      "predicted": 0.01565,
+      "observed": 0.02342
+     },
+     {
+      "bin": [
+       0.2,
+       0.4
+      ],
+      "n": 659,
+      "predicted": 0.27998,
+      "observed": 0.35357
+     },
+     {
+      "bin": [
+       0.4,
+       0.6
+      ],
+      "n": 351,
+      "predicted": 0.48747,
+      "observed": 0.50142
+     },
+     {
+      "bin": [
+       0.6,
+       0.8
+      ],
+      "n": 191,
+      "predicted": 0.68257,
+      "observed": 0.68586
+     },
+     {
+      "bin": [
+       0.8,
+       1.0
+      ],
+      "n": 67,
+      "predicted": 0.88803,
+      "observed": 0.71642
+     }
+    ]
+   }
+  },
+  "A5_full": {
+   "n": 44957,
+   "mae": 7.68197754845176,
+   "rmse": 13.992784117599411,
+   "bias": -1.2538546535495585,
+   "corr": 0.6265688888779106,
+   "r2": 0.3786363180822838,
+   "nll": 2.775247813318633,
+   "crps": 5.057550047070576,
+   "pit_hist_10": [
+    3477,
+    5397,
+    5393,
+    4430,
+    4032,
+    4072,
+    4344,
+    4589,
+    5023,
+    4200
+   ],
+   "pit_mean": 0.5003573888386202,
+   "pit_ks": 0.02392321674419777,
+   "zero_fraction_observed": 0.5027248259447917,
+   "pit_note": "PIT cannot be uniform for any continuous predictive distribution when a finite fraction of observations are exactly zero; read the histogram against zero_fraction_observed.",
+   "cov_50": 0.4847298529706164,
+   "cov_80": 0.8292368263006873,
+   "cov_90": 0.9217252040839023,
+   "width_50_mm": 9.13020362669489,
+   "width_80_mm": 23.28990156566544,
+   "width_90_mm": 35.572900585440046,
+   "sharpness_mm": 6.8902263397617745,
+   "mean_sigma_mm": 6.8902263397617745,
+   "mass_below_zero": 0.296875065436002,
+   "p_gt_10mm": {
+    "predicted_mean": 0.24950846453456296,
+    "observed_freq": 0.2127588584647552,
+    "brier": 0.12759426787113387,
+    "reliability_bins": [
+     {
+      "bin": [
+       0.0,
+       0.2
+      ],
+      "n": 26383,
+      "predicted": 0.06344,
+      "observed": 0.08043
+     },
+     {
+      "bin": [
+       0.2,
+       0.4
+      ],
+      "n": 7803,
+      "predicted": 0.28897,
+      "observed": 0.21761
+     },
+     {
+      "bin": [
+       0.4,
+       0.6
+      ],
+      "n": 4565,
+      "predicted": 0.49254,
+      "observed": 0.34502
+     },
+     {
+      "bin": [
+       0.6,
+       0.8
+      ],
+      "n": 2937,
+      "predicted": 0.69841,
+      "observed": 0.53047
+     },
+     {
+      "bin": [
+       0.8,
+       1.0
+      ],
+      "n": 3269,
+      "predicted": 0.9143,
+      "observed": 0.79902
+     }
+    ]
+   },
+   "p_gt_25mm": {
+    "predicted_mean": 0.1201309830831169,
+    "observed_freq": 0.094379073336744,
+    "brier": 0.06370842802263073,
+    "reliability_bins": [
+     {
+      "bin": [
+       0.0,
+       0.2
+      ],
+      "n": 37404,
+      "predicted": 0.05361,
+      "observed": 0.04205
+     },
+     {
+      "bin": [
+       0.2,
+       0.4
+      ],
+      "n": 4152,
+      "predicted": 0.28125,
+      "observed": 0.17389
+     },
+     {
+      "bin": [
+       0.4,
+       0.6
+      ],
+      "n": 1622,
+      "predicted": 0.48804,
+      "observed": 0.40814
+     },
+     {
+      "bin": [
+       0.6,
+       0.8
+      ],
+      "n": 821,
+      "predicted": 0.69297,
+      "observed": 0.62485
+     },
+     {
+      "bin": [
+       0.8,
+       1.0
+      ],
+      "n": 958,
+      "predicted": 0.90538,
+      "observed": 0.80689
+     }
+    ]
+   },
+   "p_gt_50mm": {
+    "predicted_mean": 0.04890939687714598,
+    "observed_freq": 0.035834241608648267,
+    "brier": 0.02744731038100071,
+    "reliability_bins": [
+     {
+      "bin": [
+       0.0,
+       0.2
+      ],
+      "n": 41978,
+      "predicted": 0.02588,
+      "observed": 0.01679
+     },
+     {
+      "bin": [
+       0.2,
+       0.4
+      ],
+      "n": 1999,
+      "predicted": 0.27594,
+      "observed": 0.18559
+     },
+     {
+      "bin": [
+       0.4,
+       0.6
+      ],
+      "n": 634,
+      "predicted": 0.48727,
+      "observed": 0.42744
+     },
+     {
+      "bin": [
+       0.6,
+       0.8
+      ],
+      "n": 271,
+      "predicted": 0.68604,
+      "observed": 0.73432
+     },
+     {
+      "bin": [
+       0.8,
+       1.0
+      ],
+      "n": 75,
+      "predicted": 0.87857,
+      "observed": 0.86667
+     }
+    ]
+   },
+   "best_epoch": 382,
+   "epochs": 400
+  },
+  "state_P_only": {
+   "n": 44957,
+   "mae": 8.001133188124228,
+   "rmse": 14.184693979190167,
+   "bias": -2.0253003877391067,
+   "corr": 0.6237639641288795,
+   "r2": 0.36147553858519066,
+   "nll": 2.609414731073012,
+   "crps": 5.254476318826191,
+   "pit_hist_10": [
+    2633,
+    8534,
+    7331,
+    3919,
+    3614,
+    3875,
+    4459,
+    3709,
+    2973,
+    3910
+   ],
+   "pit_mean": 0.45189745084053073,
+   "pit_ks": 0.11178940357909489,
+   "zero_fraction_observed": 0.5027248259447917,
+   "pit_note": "PIT cannot be uniform for any continuous predictive distribution when a finite fraction of observations are exactly zero; read the histogram against zero_fraction_observed.",
+   "cov_50": 0.45058611562159395,
+   "cov_80": 0.8544609293324733,
+   "cov_90": 0.9257957603932647,
+   "width_50_mm": 9.70755326147358,
+   "width_80_mm": 23.185091569304962,
+   "width_90_mm": 34.22517832667774,
+   "sharpness_mm": 7.958259875195991,
+   "mean_sigma_mm": 7.958259875195991,
+   "mass_below_zero": 0.2513741268033648,
+   "p_gt_10mm": {
+    "predicted_mean": 0.2907332707554551,
+    "observed_freq": 0.2127588584647552,
+    "brier": 0.13967939068018956,
+    "reliability_bins": [
+     {
+      "bin": [
+       0.0,
+       0.2
+      ],
+      "n": 23437,
+      "predicted": 0.0537,
+      "observed": 0.06379
+     },
+     {
+      "bin": [
+       0.2,
+       0.4
+      ],
+      "n": 7270,
+      "predicted": 0.29576,
+      "observed": 0.20289
+     },
+     {
+      "bin": [
+       0.4,
+       0.6
+      ],
+      "n": 5670,
+      "predicted": 0.49794,
+      "observed": 0.27989
+     },
+     {
+      "bin": [
+       0.6,
+       0.8
+      ],
+      "n": 4379,
+      "predicted": 0.69467,
+      "observed": 0.43229
+     },
+     {
+      "bin": [
+       0.8,
+       1.0
+      ],
+      "n": 4201,
+      "predicted": 0.90374,
+      "observed": 0.74149
+     }
+    ]
+   },
+   "p_gt_25mm": {
+    "predicted_mean": 0.13522164734108058,
+    "observed_freq": 0.094379073336744,
+    "brier": 0.06711187691951498,
+    "reliability_bins": [
+     {
+      "bin": [
+       0.0,
+       0.2
+      ],
+      "n": 35433,
+      "predicted": 0.04959,
+      "observed": 0.03567
+     },
+     {
+      "bin": [
+       0.2,
+       0.4
+      ],
+      "n": 5037,
+      "predicted": 0.28054,
+      "observed": 0.15287
+     },
+     {
+      "bin": [
+       0.4,
+       0.6
+      ],
+      "n": 2115,
+      "predicted": 0.48767,
+      "observed": 0.31489
+     },
+     {
+      "bin": [
+       0.6,
+       0.8
+      ],
+      "n": 1232,
+      "predicted": 0.69282,
+      "observed": 0.54302
+     },
+     {
+      "bin": [
+       0.8,
+       1.0
+      ],
+      "n": 1140,
+      "predicted": 0.89832,
+      "observed": 0.76667
+     }
+    ]
+   },
+   "p_gt_50mm": {
+    "predicted_mean": 0.046595463801807624,
+    "observed_freq": 0.035834241608648267,
+    "brier": 0.027764806519265654,
+    "reliability_bins": [
+     {
+      "bin": [
+       0.0,
+       0.2
+      ],
+      "n": 41947,
+      "predicted": 0.02148,
+      "observed": 0.01688
+     },
+     {
+      "bin": [
+       0.2,
+       0.4
+      ],
+      "n": 1889,
+      "predicted": 0.27833,
+      "observed": 0.17575
+     },
+     {
+      "bin": [
+       0.4,
+       0.6
+      ],
+      "n": 637,
+      "predicted": 0.49151,
+      "observed": 0.37206
+     },
+     {
+      "bin": [
+       0.6,
+       0.8
+      ],
+      "n": 371,
+      "predicted": 0.69169,
+      "observed": 0.66577
+     },
+     {
+      "bin": [
+       0.8,
+       1.0
+      ],
+      "n": 113,
+      "predicted": 0.87158,
+      "observed": 0.76991
+     }
+    ]
+   },
+   "best_epoch": 398,
+   "epochs": 400
+  },
+  "no_terrain": {
+   "n": 44957,
+   "mae": 8.331171924360468,
+   "rmse": 14.57892730813494,
+   "bias": -2.266394591612598,
+   "corr": 0.5941395950577992,
+   "r2": 0.325489462221766,
+   "nll": 2.8284821122780586,
+   "crps": 5.308993162024744,
+   "pit_hist_10": [
+    3089,
+    8359,
+    6235,
+    4349,
+    3707,
+    3747,
+    3836,
+    4384,
+    4384,
+    2867
+   ],
+   "pit_mean": 0.4555875220090014,
+   "pit_ks": 0.09532005425357531,
+   "zero_fraction_observed": 0.5027248259447917,
+   "pit_note": "PIT cannot be uniform for any continuous predictive distribution when a finite fraction of observations are exactly zero; read the histogram against zero_fraction_observed.",
+   "cov_50": 0.4520986720644171,
+   "cov_80": 0.867517850390373,
+   "cov_90": 0.948884489623418,
+   "width_50_mm": 10.013028539458492,
+   "width_80_mm": 26.069923520182037,
+   "width_90_mm": 39.345493734601426,
+   "sharpness_mm": 8.557417658445239,
+   "mean_sigma_mm": 8.557417658445239,
+   "mass_below_zero": 0.2622219422913429,
+   "p_gt_10mm": {
+    "predicted_mean": 0.2910887442244549,
+    "observed_freq": 0.2127588584647552,
+    "brier": 0.13793898328215984,
+    "reliability_bins": [
+     {
+      "bin": [
+       0.0,
+       0.2
+      ],
+      "n": 22768,
+      "predicted": 0.06388,
+      "observed": 0.06039
+     },
+     {
+      "bin": [
+       0.2,
+       0.4
+      ],
+      "n": 8713,
+      "predicted": 0.29519,
+      "observed": 0.20923
+     },
+     {
+      "bin": [
+       0.4,
+       0.6
+      ],
+      "n": 5535,
+      "predicted": 0.49455,
+      "observed": 0.31111
+     },
+     {
+      "bin": [
+       0.6,
+       0.8
+      ],
+      "n": 4107,
+      "predicted": 0.69517,
+      "observed": 0.44144
+     },
+     {
+      "bin": [
+       0.8,
+       1.0
+      ],
+      "n": 3834,
+      "predicted": 0.90444,
+      "observed": 0.73865
+     }
+    ]
+   },
+   "p_gt_25mm": {
+    "predicted_mean": 0.1343950779056323,
+    "observed_freq": 0.094379073336744,
+    "brier": 0.06652949926878175,
+    "reliability_bins": [
+     {
+      "bin": [
+       0.0,
+       0.2
+      ],
+      "n": 35250,
+      "predicted": 0.0523,
+      "observed": 0.03299
+     },
+     {
+      "bin": [
+       0.2,
+       0.4
+      ],
+      "n": 5660,
+      "predicted": 0.27754,
+      "observed": 0.18481
+     },
+     {
+      "bin": [
+       0.4,
+       0.6
+      ],
+      "n": 1947,
+      "predicted": 0.48629,
+      "observed": 0.35593
+     },
+     {
+      "bin": [
+       0.6,
+       0.8
+      ],
+      "n": 1035,
+      "predicted": 0.68868,
+      "observed": 0.50628
+     },
+     {
+      "bin": [
+       0.8,
+       1.0
+      ],
+      "n": 1065,
+      "predicted": 0.90876,
+      "observed": 0.76714
+     }
+    ]
+   },
+   "p_gt_50mm": {
+    "predicted_mean": 0.059503557722075696,
+    "observed_freq": 0.035834241608648267,
+    "brier": 0.02813202709925175,
+    "reliability_bins": [
+     {
+      "bin": [
+       0.0,
+       0.2
+      ],
+      "n": 41790,
+      "predicted": 0.03681,
+      "observed": 0.01565
+     },
+     {
+      "bin": [
+       0.2,
+       0.4
+      ],
+      "n": 2280,
+      "predicted": 0.26936,
+      "observed": 0.21228
+     },
+     {
+      "bin": [
+       0.4,
+       0.6
+      ],
+      "n": 540,
+      "predicted": 0.49041,
+      "observed": 0.45185
+     },
+     {
+      "bin": [
+       0.6,
+       0.8
+      ],
+      "n": 259,
+      "predicted": 0.69457,
+      "observed": 0.64093
+     },
+     {
+      "bin": [
+       0.8,
+       1.0
+      ],
+      "n": 88,
+      "predicted": 0.8871,
+      "observed": 0.71591
+     }
+    ]
+   },
+   "best_epoch": 382,
+   "epochs": 400
+  },
+  "no_graph": {
+   "n": 44957,
+   "mae": 8.15462989636861,
+   "rmse": 14.395342551996253,
+   "bias": -2.2337337971267073,
+   "corr": 0.6151785410719992,
+   "r2": 0.342370017000608,
+   "nll": 2.778251023165005,
+   "crps": 5.282707087737676,
+   "pit_hist_10": [
+    4122,
+    6994,
+    4790,
+    4075,
+    3862,
+    4100,
+    4340,
+    4210,
+    5016,
+    3448
+   ],
+   "pit_mean": 0.4765634742923786,
+   "pit_ks": 0.056107043558400904,
+   "zero_fraction_observed": 0.5027248259447917,
+   "pit_note": "PIT cannot be uniform for any continuous predictive distribution when a finite fraction of observations are exactly zero; read the histogram against zero_fraction_observed.",
+   "cov_50": 0.4595502368930311,
+   "cov_80": 0.8316168783504237,
+   "cov_90": 0.9377405075961475,
+   "width_50_mm": 9.884133996803701,
+   "width_80_mm": 24.432027035320306,
+   "width_90_mm": 36.96529126819748,
+   "sharpness_mm": 8.244874754175896,
+   "mean_sigma_mm": 8.244874754175896,
+   "mass_below_zero": 0.2812429278447466,
+   "p_gt_10mm": {
+    "predicted_mean": 0.28365770002432067,
+    "observed_freq": 0.2127588584647552,
+    "brier": 0.13759996855601092,
+    "reliability_bins": [
+     {
+      "bin": [
+       0.0,
+       0.2
+      ],
+      "n": 23723,
+      "predicted": 0.05733,
+      "observed": 0.06315
+     },
+     {
+      "bin": [
+       0.2,
+       0.4
+      ],
+      "n": 8000,
+      "predicted": 0.29186,
+      "observed": 0.21563
+     },
+     {
+      "bin": [
+       0.4,
+       0.6
+      ],
+      "n": 5063,
+      "predicted": 0.49536,
+      "observed": 0.30535
+     },
+     {
+      "bin": [
+       0.6,
+       0.8
+      ],
+      "n": 3946,
+      "predicted": 0.69754,
+      "observed": 0.44121
+     },
+     {
+      "bin": [
+       0.8,
+       1.0
+      ],
+      "n": 4225,
+      "predicted": 0.89865,
+      "observed": 0.72308
+     }
+    ]
+   },
+   "p_gt_25mm": {
+    "predicted_mean": 0.13692816297029248,
+    "observed_freq": 0.094379073336744,
+    "brier": 0.06671111749453171,
+    "reliability_bins": [
+     {
+      "bin": [
+       0.0,
+       0.2
+      ],
+      "n": 35351,
+      "predicted": 0.05252,
+      "observed": 0.03389
+     },
+     {
+      "bin": [
+       0.2,
+       0.4
+      ],
+      "n": 5200,
+      "predicted": 0.27821,
+      "observed": 0.17231
+     },
+     {
+      "bin": [
+       0.4,
+       0.6
+      ],
+      "n": 2081,
+      "predicted": 0.48862,
+      "observed": 0.32148
+     },
+     {
+      "bin": [
+       0.6,
+       0.8
+      ],
+      "n": 1207,
+      "predicted": 0.69222,
+      "observed": 0.51947
+     },
+     {
+      "bin": [
+       0.8,
+       1.0
+      ],
+      "n": 1118,
+      "predicted": 0.89469,
+      "observed": 0.76297
+     }
+    ]
+   },
+   "p_gt_50mm": {
+    "predicted_mean": 0.05636291128581039,
+    "observed_freq": 0.035834241608648267,
+    "brier": 0.028003131390790297,
+    "reliability_bins": [
+     {
+      "bin": [
+       0.0,
+       0.2
+      ],
+      "n": 41751,
+      "predicted": 0.03036,
+      "observed": 0.01605
+     },
+     {
+      "bin": [
+       0.2,
+       0.4
+      ],
+      "n": 1973,
+      "predicted": 0.2763,
+      "observed": 0.17435
+     },
+     {
+      "bin": [
+       0.4,
+       0.6
+      ],
+      "n": 717,
+      "predicted": 0.48517,
+      "observed": 0.35844
+     },
+     {
+      "bin": [
+       0.6,
+       0.8
+      ],
+      "n": 418,
+      "predicted": 0.69003,
+      "observed": 0.64115
+     },
+     {
+      "bin": [
+       0.8,
+       1.0
+      ],
+      "n": 98,
+      "predicted": 0.86573,
+      "observed": 0.73469
+     }
+    ]
+   },
+   "best_epoch": 396,
+   "epochs": 400
+  },
+  "perm_dynamic": {
+   "n": 44957,
+   "mae": 7.981189637480095,
+   "rmse": 14.29390366370993,
+   "bias": -1.520801030876999,
+   "corr": 0.6085130043708213,
+   "r2": 0.35160553409603235,
+   "nll": 2.5847636539348366,
+   "crps": 5.138835083748766,
+   "pit_hist_10": [
+    3028,
+    7024,
+    8215,
+    6617,
+    4296,
+    2993,
+    2710,
+    2778,
+    3415,
+    3881
+   ],
+   "pit_mean": 0.43577769030089647,
+   "pit_ks": 0.15771028979168888,
+   "zero_fraction_observed": 0.5027248259447917,
+   "pit_note": "PIT cannot be uniform for any continuous predictive distribution when a finite fraction of observations are exactly zero; read the histogram against zero_fraction_observed.",
+   "cov_50": 0.48902284405098206,
+   "cov_80": 0.8463198167137487,
+   "cov_90": 0.9152078652935027,
+   "width_50_mm": 9.847845157377611,
+   "width_80_mm": 24.8580460696473,
+   "width_90_mm": 36.596999352130915,
+   "sharpness_mm": 7.228303211429443,
+   "mean_sigma_mm": 7.228303211429443,
+   "mass_below_zero": 0.222907396768417,
+   "p_gt_10mm": {
+    "predicted_mean": 0.2541647484834418,
+    "observed_freq": 0.2127588584647552,
+    "brier": 0.1296905569503302,
+    "reliability_bins": [
+     {
+      "bin": [
+       0.0,
+       0.2
+      ],
+      "n": 26183,
+      "predicted": 0.07013,
+      "observed": 0.08483
+     },
+     {
+      "bin": [
+       0.2,
+       0.4
+      ],
+      "n": 7913,
+      "predicted": 0.28771,
+      "observed": 0.2137
+     },
+     {
+      "bin": [
+       0.4,
+       0.6
+      ],
+      "n": 4614,
+      "predicted": 0.494,
+      "observed": 0.32011
+     },
+     {
+      "bin": [
+       0.6,
+       0.8
+      ],
+      "n": 3098,
+      "predicted": 0.69447,
+      "observed": 0.53325
+     },
+     {
+      "bin": [
+       0.8,
+       1.0
+      ],
+      "n": 3149,
+      "predicted": 0.91549,
+      "observed": 0.80152
+     }
+    ]
+   },
+   "p_gt_25mm": {
+    "predicted_mean": 0.12853760267138767,
+    "observed_freq": 0.094379073336744,
+    "brier": 0.06693560352678048,
+    "reliability_bins": [
+     {
+      "bin": [
+       0.0,
+       0.2
+      ],
+      "n": 36489,
+      "predicted": 0.05679,
+      "observed": 0.04355
+     },
+     {
+      "bin": [
+       0.2,
+       0.4
+      ],
+      "n": 4842,
+      "predicted": 0.2843,
+      "observed": 0.15304
+     },
+     {
+      "bin": [
+       0.4,
+       0.6
+      ],
+      "n": 1834,
+      "predicted": 0.4878,
+      "observed": 0.35005
+     },
+     {
+      "bin": [
+       0.6,
+       0.8
+      ],
+      "n": 896,
+      "predicted": 0.6924,
+      "observed": 0.60268
+     },
+     {
+      "bin": [
+       0.8,
+       1.0
+      ],
+      "n": 896,
+      "predicted": 0.90935,
+      "observed": 0.81585
+     }
+    ]
+   },
+   "p_gt_50mm": {
+    "predicted_mean": 0.04996956583255898,
+    "observed_freq": 0.035834241608648267,
+    "brier": 0.028791704504200284,
+    "reliability_bins": [
+     {
+      "bin": [
+       0.0,
+       0.2
+      ],
+      "n": 41580,
+      "predicted": 0.02457,
+      "observed": 0.01712
+     },
+     {
+      "bin": [
+       0.2,
+       0.4
+      ],
+      "n": 2348,
+      "predicted": 0.27584,
+      "observed": 0.16014
+     },
+     {
+      "bin": [
+       0.4,
+       0.6
+      ],
+      "n": 716,
+      "predicted": 0.48732,
+      "observed": 0.39944
+     },
+     {
+      "bin": [
+       0.6,
+       0.8
+      ],
+      "n": 238,
+      "predicted": 0.68226,
+      "observed": 0.7395
+     },
+     {
+      "bin": [
+       0.8,
+       1.0
+      ],
+      "n": 75,
+      "predicted": 0.88013,
+      "observed": 0.81333
+     }
+    ]
+   },
+   "best_epoch": 398,
+   "epochs": 400
+  },
+  "perm_terrain": {
+   "n": 44957,
+   "mae": 8.31145270197161,
+   "rmse": 14.585988720293408,
+   "bias": -2.4016349587873727,
+   "corr": 0.5997888007461529,
+   "r2": 0.3248358955623918,
+   "nll": 2.751940766275073,
+   "crps": 5.384015028068688,
+   "pit_hist_10": [
+    4800,
+    7309,
+    5569,
+    5111,
+    4255,
+    3672,
+    3316,
+    3616,
+    4004,
+    3305
+   ],
+   "pit_mean": 0.442737057307429,
+   "pit_ks": 0.10731525408798293,
+   "zero_fraction_observed": 0.5027248259447917,
+   "pit_note": "PIT cannot be uniform for any continuous predictive distribution when a finite fraction of observations are exactly zero; read the histogram against zero_fraction_observed.",
+   "cov_50": 0.462219454145072,
+   "cov_80": 0.8197166181017417,
+   "cov_90": 0.9303779166759348,
+   "width_50_mm": 9.975677969259847,
+   "width_80_mm": 23.74381402366072,
+   "width_90_mm": 35.118684198704564,
+   "sharpness_mm": 8.039038265149076,
+   "mean_sigma_mm": 8.039038265149076,
+   "mass_below_zero": 0.24651530486492712,
+   "p_gt_10mm": {
+    "predicted_mean": 0.2942777865105925,
+    "observed_freq": 0.2127588584647552,
+    "brier": 0.1419971182598453,
+    "reliability_bins": [
+     {
+      "bin": [
+       0.0,
+       0.2
+      ],
+      "n": 23328,
+      "predicted": 0.05475,
+      "observed": 0.06156
+     },
+     {
+      "bin": [
+       0.2,
+       0.4
+      ],
+      "n": 7533,
+      "predicted": 0.29456,
+      "observed": 0.20749
+     },
+     {
+      "bin": [
+       0.4,
+       0.6
+      ],
+      "n": 5188,
+      "predicted": 0.4945,
+      "observed": 0.29703
+     },
+     {
+      "bin": [
+       0.6,
+       0.8
+      ],
+      "n": 4232,
+      "predicted": 0.69649,
+      "observed": 0.4173
+     },
+     {
+      "bin": [
+       0.8,
+       1.0
+      ],
+      "n": 4676,
+      "predicted": 0.90263,
+      "observed": 0.69696
+     }
+    ]
+   },
+   "p_gt_25mm": {
+    "predicted_mean": 0.14688533876478196,
+    "observed_freq": 0.094379073336744,
+    "brier": 0.06914104747704075,
+    "reliability_bins": [
+     {
+      "bin": [
+       0.0,
+       0.2
+      ],
+      "n": 34227,
+      "predicted": 0.0521,
+      "observed": 0.0305
+     },
+     {
+      "bin": [
+       0.2,
+       0.4
+      ],
+      "n": 5807,
+      "predicted": 0.28168,
+      "observed": 0.15998
+     },
+     {
+      "bin": [
+       0.4,
+       0.6
+      ],
+      "n": 2351,
+      "predicted": 0.48872,
+      "observed": 0.30583
+     },
+     {
+      "bin": [
+       0.6,
+       0.8
+      ],
+      "n": 1364,
+      "predicted": 0.69328,
+      "observed": 0.48314
+     },
+     {
+      "bin": [
+       0.8,
+       1.0
+      ],
+      "n": 1208,
+      "predicted": 0.90236,
+      "observed": 0.73841
+     }
+    ]
+   },
+   "p_gt_50mm": {
+    "predicted_mean": 0.05676197167501127,
+    "observed_freq": 0.035834241608648267,
+    "brier": 0.02815847555427092,
+    "reliability_bins": [
+     {
+      "bin": [
+       0.0,
+       0.2
+      ],
+      "n": 41703,
+      "predicted": 0.03066,
+      "observed": 0.01563
+     },
+     {
+      "bin": [
+       0.2,
+       0.4
+      ],
+      "n": 2089,
+      "predicted": 0.27527,
+      "observed": 0.18717
+     },
+     {
+      "bin": [
+       0.4,
+       0.6
+      ],
+      "n": 626,
+      "predicted": 0.48519,
+      "observed": 0.3738
+     },
+     {
+      "bin": [
+       0.6,
+       0.8
+      ],
+      "n": 405,
+      "predicted": 0.68769,
+      "observed": 0.59506
+     },
+     {
+      "bin": [
+       0.8,
+       1.0
+      ],
+      "n": 134,
+      "predicted": 0.86495,
+      "observed": 0.69403
+     }
+    ]
+   },
+   "best_epoch": 396,
+   "epochs": 400
+  },
+  "k1_gaussian": {
+   "n": 44957,
+   "mae": 7.978313623696448,
+   "rmse": 14.305020898252293,
+   "bias": -1.4447933781209183,
+   "corr": 0.6081546664903946,
+   "r2": 0.35059655058676054,
+   "nll": 4.491748114292655,
+   "crps": 5.879505694597811,
+   "pit_hist_10": [
+    596,
+    3444,
+    8182,
+    10986,
+    8849,
+    4069,
+    2335,
+    1677,
+    1437,
+    3382
+   ],
+   "pit_mean": 0.4439758303353661,
+   "pit_ks": 0.21745151533072182,
+   "zero_fraction_observed": 0.5027248259447917,
+   "pit_note": "PIT cannot be uniform for any continuous predictive distribution when a finite fraction of observations are exactly zero; read the histogram against zero_fraction_observed.",
+   "cov_50": 0.7020708677180417,
+   "cov_80": 0.9115154480948462,
+   "cov_90": 0.9390751162221679,
+   "width_50_mm": 15.380866432360452,
+   "width_80_mm": 29.224126015396998,
+   "width_90_mm": 37.50875966546483,
+   "sharpness_mm": 11.401853347577974,
+   "mean_sigma_mm": 11.401853347577974,
+   "mass_below_zero": 0.29997104346887776,
+   "p_gt_10mm": {
+    "predicted_mean": 0.33192039870350926,
+    "observed_freq": 0.2127588584647552,
+    "brier": 0.1526536329711101,
+    "reliability_bins": [
+     {
+      "bin": [
+       0.0,
+       0.2
+      ],
+      "n": 18552,
+      "predicted": 0.04715,
+      "observed": 0.05153
+     },
+     {
+      "bin": [
+       0.2,
+       0.4
+      ],
+      "n": 8175,
+      "predicted": 0.29997,
+      "observed": 0.16073
+     },
+     {
+      "bin": [
+       0.4,
+       0.6
+      ],
+      "n": 8118,
+      "predicted": 0.501,
+      "observed": 0.23109
+     },
+     {
+      "bin": [
+       0.6,
+       0.8
+      ],
+      "n": 7216,
+      "predicted": 0.68995,
+      "observed": 0.42738
+     },
+     {
+      "bin": [
+       0.8,
+       1.0
+      ],
+      "n": 2896,
+      "predicted": 0.88032,
+      "observed": 0.80628
+     }
+    ]
+   },
+   "p_gt_25mm": {
+    "predicted_mean": 0.14198147340356812,
+    "observed_freq": 0.094379073336744,
+    "brier": 0.07484276562426538,
+    "reliability_bins": [
+     {
+      "bin": [
+       0.0,
+       0.2
+      ],
+      "n": 33333,
+      "predicted": 0.03023,
+      "observed": 0.0354
+     },
+     {
+      "bin": [
+       0.2,
+       0.4
+      ],
+      "n": 5267,
+      "predicted": 0.29418,
+      "observed": 0.11487
+     },
+     {
+      "bin": [
+       0.4,
+       0.6
+      ],
+      "n": 3559,
+      "predicted": 0.49093,
+      "observed": 0.21663
+     },
+     {
+      "bin": [
+       0.6,
+       0.8
+      ],
+      "n": 1981,
+      "predicted": 0.68965,
+      "observed": 0.50581
+     },
+     {
+      "bin": [
+       0.8,
+       1.0
+      ],
+      "n": 817,
+      "predicted": 0.87227,
+      "observed": 0.83843
+     }
+    ]
+   },
+   "p_gt_50mm": {
+    "predicted_mean": 0.04243780144193805,
+    "observed_freq": 0.035834241608648267,
+    "brier": 0.028527880931505174,
+    "reliability_bins": [
+     {
+      "bin": [
+       0.0,
+       0.2
+      ],
+      "n": 41615,
+      "predicted": 0.01276,
+      "observed": 0.01634
+     },
+     {
+      "bin": [
+       0.2,
+       0.4
+      ],
+      "n": 1857,
+      "predicted": 0.28725,
+      "observed": 0.14701
+     },
+     {
+      "bin": [
+       0.4,
+       0.6
+      ],
+      "n": 970,
+      "predicted": 0.49354,
+      "observed": 0.30515
+     },
+     {
+      "bin": [
+       0.6,
+       0.8
+      ],
+      "n": 442,
+      "predicted": 0.6832,
+      "observed": 0.67647
+     },
+     {
+      "bin": [
+       0.8,
+       1.0
+      ],
+      "n": 73,
+      "predicted": 0.86117,
+      "observed": 0.86301
+     }
+    ]
+   },
+   "best_epoch": 287,
+   "epochs": 349
+  },
+  "k5": {
+   "n": 44957,
+   "mae": 7.577925401472547,
+   "rmse": 13.971652859570833,
+   "bias": -1.0252797658904935,
+   "corr": 0.6268986975393799,
+   "r2": 0.38051161064352257,
+   "nll": 2.7072661948837626,
+   "crps": 5.052650796576935,
+   "pit_hist_10": [
+    5959,
+    4936,
+    4823,
+    4577,
+    4226,
+    3891,
+    3786,
+    3964,
+    4269,
+    4526
+   ],
+   "pit_mean": 0.47303873593936574,
+   "pit_ks": 0.051764184435974026,
+   "zero_fraction_observed": 0.5027248259447917,
+   "pit_note": "PIT cannot be uniform for any continuous predictive distribution when a finite fraction of observations are exactly zero; read the histogram against zero_fraction_observed.",
+   "cov_50": 0.46357630624819274,
+   "cov_80": 0.7667771426029317,
+   "cov_90": 0.8766821629557132,
+   "width_50_mm": 8.462635673063334,
+   "width_80_mm": 19.823274976938116,
+   "width_90_mm": 29.929539028463818,
+   "sharpness_mm": 5.793808960231829,
+   "mean_sigma_mm": 5.793808960231829,
+   "mass_below_zero": 0.2569094941944,
+   "p_gt_10mm": {
+    "predicted_mean": 0.2509082994359398,
+    "observed_freq": 0.2127588584647552,
+    "brier": 0.12909770706332613,
+    "reliability_bins": [
+     {
+      "bin": [
+       0.0,
+       0.2
+      ],
+      "n": 27238,
+      "predicted": 0.07064,
+      "observed": 0.0887
+     },
+     {
+      "bin": [
+       0.2,
+       0.4
+      ],
+      "n": 7355,
+      "predicted": 0.28248,
+      "observed": 0.21251
+     },
+     {
+      "bin": [
+       0.4,
+       0.6
+      ],
+      "n": 3790,
+      "predicted": 0.49619,
+      "observed": 0.32744
+     },
+     {
+      "bin": [
+       0.6,
+       0.8
+      ],
+      "n": 2885,
+      "predicted": 0.69553,
+      "observed": 0.51023
+     },
+     {
+      "bin": [
+       0.8,
+       1.0
+      ],
+      "n": 3689,
+      "predicted": 0.91923,
+      "observed": 0.7788
+     }
+    ]
+   },
+   "p_gt_25mm": {
+    "predicted_mean": 0.10985814863050648,
+    "observed_freq": 0.094379073336744,
+    "brier": 0.06451126452133159,
+    "reliability_bins": [
+     {
+      "bin": [
+       0.0,
+       0.2
+      ],
+      "n": 38368,
+      "predicted": 0.0445,
+      "observed": 0.04624
+     },
+     {
+      "bin": [
+       0.2,
+       0.4
+      ],
+      "n": 3080,
+      "predicted": 0.28312,
+      "observed": 0.16558
+     },
+     {
+      "bin": [
+       0.4,
+       0.6
+      ],
+      "n": 1519,
+      "predicted": 0.49332,
+      "observed": 0.36471
+     },
+     {
+      "bin": [
+       0.6,
+       0.8
+      ],
+      "n": 938,
+      "predicted": 0.69603,
+      "observed": 0.59062
+     },
+     {
+      "bin": [
+       0.8,
+       1.0
+      ],
+      "n": 1052,
+      "predicted": 0.90984,
+      "observed": 0.80894
+     }
+    ]
+   },
+   "p_gt_50mm": {
+    "predicted_mean": 0.041138310599524754,
+    "observed_freq": 0.035834241608648267,
+    "brier": 0.02741645274430976,
+    "reliability_bins": [
+     {
+      "bin": [
+       0.0,
+       0.2
+      ],
+      "n": 42290,
+      "predicted": 0.01838,
+      "observed": 0.01769
+     },
+     {
+      "bin": [
+       0.2,
+       0.4
+      ],
+      "n": 1599,
+      "predicted": 0.28157,
+      "observed": 0.18324
+     },
+     {
+      "bin": [
+       0.4,
+       0.6
+      ],
+      "n": 641,
+      "predicted": 0.48172,
+      "observed": 0.40562
+     },
+     {
+      "bin": [
+       0.6,
+       0.8
+      ],
+      "n": 327,
+      "predicted": 0.68762,
+      "observed": 0.68807
+     },
+     {
+      "bin": [
+       0.8,
+       1.0
+      ],
+      "n": 100,
+      "predicted": 0.88121,
+      "observed": 0.85
+     }
+    ]
+   },
+   "best_epoch": 367,
+   "epochs": 400
+  }
+ },
+ "decomposition_of_the_gain": {
+  "A1_nll": 3.6968581071932505,
+  "A5_nll": 2.775247813318633,
+  "mdn_P_only_nll": 2.609414731073012,
+  "total_gain_A1_minus_A5": 0.92161,
+  "shape_only_gain_A1_minus_Ponly": 1.087443,
+  "information_gain_Ponly_minus_A5": -0.165833,
+  "note": "shape_only is what a mixture buys with NO extra inputs beyond P; information_gain is the remainder attributable to the graph, terrain and forecast-state features"
+ }
+}
