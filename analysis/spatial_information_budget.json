@@ -1,0 +1,726 @@
+{
+ "generated": "2026-09-08T14:16:50Z",
+ "script": "analysis/spatial_information_budget.py",
+ "model_trained": false,
+ "observation_source": "NWDP Rainfall Manual Daily Karnataka (KSNDMC), QC-passed",
+ "sample": {
+  "station_days": 89177,
+  "gauges": 737,
+  "days": 121,
+  "season": "JJAS 2025",
+  "alignment": "shift_1_imd_convention"
+ },
+ "geometry": {
+  "south": {
+   "latitude": 11.6661,
+   "cell_ns_km": 27.655,
+   "cell_ew_km": 27.259,
+   "cell_area_km2": 753.8
+  },
+  "centre": {
+   "latitude": 14.5086,
+   "cell_ns_km": 27.661,
+   "cell_ew_km": 26.948,
+   "cell_area_km2": 745.4
+  },
+  "north": {
+   "latitude": 18.3717,
+   "cell_ns_km": 27.671,
+   "cell_ew_km": 26.42,
+   "cell_area_km2": 731.1
+  },
+  "gauge_spacing_km": {
+   "n_gauges": 1054,
+   "nearest_neighbour_min": 0.0,
+   "nearest_neighbour_p25": 6.305,
+   "nearest_neighbour_median": 8.501,
+   "nearest_neighbour_mean": 8.78,
+   "nearest_neighbour_p75": 10.907,
+   "nearest_neighbour_p95": 15.303,
+   "nearest_neighbour_max": 22.634,
+   "measurement": "haversine, WGS84 mean radius, from the 1054 QC-passed gauge coordinates; measured, not assumed"
+  },
+  "distinct_gp_codes": 969,
+  "districts": 31
+ },
+ "administrative_scale": {
+  "karnataka_area_km2": 191791.0,
+  "grama_panchayats": 6022,
+  "taluk_panchayats": 176,
+  "zilla_panchayats": 30,
+  "source": "CAG of India, Annual Technical Inspection Report 2019 & 2020, Chapter I (Grama Panchayats in Karnataka), sourced to RDPR Annual Report 2018-19",
+  "evidence_class": "VERIFIED ADMINISTRATIVE STATISTIC",
+  "mean_gp_area_km2": 31.848,
+  "mean_gp_equivalent_square_side_km": 5.643,
+  "forecast_cell_area_km2": 745.4,
+  "panchayats_per_025deg_cell": 23.4,
+  "area_ratio_cell_to_gp": 23.4,
+  "gauges_available": 1054,
+  "distinct_gp_codes_with_a_gauge": 969,
+  "pct_of_gps_with_a_qc_passed_gauge": 16.09,
+  "polygons_used": false,
+  "caveat": "GPs cover rural area only, so this OVERSTATES mean GP area and UNDERSTATES Panchayats per cell. No GP polygon geometry was used, fabricated, or inferred."
+ },
+ "scales": [
+  {
+   "resolution_deg": 0.25,
+   "cell_ns_km": 27.661,
+   "cell_ew_km": 26.923,
+   "cell_area_km2": 744.72,
+   "n_cells_occupied": 228,
+   "n_cell_days": 27588,
+   "n_station_days": 89177,
+   "gauges_per_occupied_cell": 3.2325,
+   "gauges_per_cellday_mean": 3.2325,
+   "gauges_per_cellday_max": 9,
+   "pct_cell_days_singleton": 18.42,
+   "pct_station_days_in_multigauge_cellday": 94.3,
+   "n_station_days_multigauge": 84095,
+   "within_mse_naive": 83.78886636890807,
+   "within_mse_multigauge": 88.85236620702914,
+   "within_variance_unbiased": 121.32101083278046,
+   "within_sd_unbiased": 11.01458173662443,
+   "within_mae_naive": 3.918952767679143,
+   "within_mae_multigauge": 4.1557815680280985,
+   "dof_multigauge": 61589
+  },
+  {
+   "resolution_deg": 0.125,
+   "cell_ns_km": 13.831,
+   "cell_ew_km": 13.461,
+   "cell_area_km2": 186.18,
+   "n_cells_occupied": 554,
+   "n_cell_days": 67034,
+   "n_station_days": 89177,
+   "gauges_per_occupied_cell": 1.3303,
+   "gauges_per_cellday_mean": 1.3303,
+   "gauges_per_cellday_max": 4,
+   "pct_cell_days_singleton": 72.2,
+   "pct_station_days_in_multigauge_cellday": 45.73,
+   "n_station_days_multigauge": 40777,
+   "within_mse_naive": 23.569708449584798,
+   "within_mse_multigauge": 51.54562352327594,
+   "within_variance_unbiased": 94.92281490351908,
+   "within_sd_unbiased": 9.742834028326618,
+   "within_mae_naive": 1.4057695361794331,
+   "within_mae_multigauge": 3.0743387185882565,
+   "dof_multigauge": 22143
+  },
+  {
+   "resolution_deg": 0.1,
+   "cell_ns_km": 11.065,
+   "cell_ew_km": 10.769,
+   "cell_area_km2": 119.16,
+   "n_cells_occupied": 632,
+   "n_cell_days": 76472,
+   "n_station_days": 89177,
+   "gauges_per_occupied_cell": 1.1661,
+   "gauges_per_cellday_mean": 1.1661,
+   "gauges_per_cellday_max": 3,
+   "pct_cell_days_singleton": 85.13,
+   "pct_station_days_in_multigauge_cellday": 27.0,
+   "n_station_days_multigauge": 24079,
+   "within_mse_naive": 18.277234292283577,
+   "within_mse_multigauge": 67.69005866036682,
+   "within_variance_unbiased": 128.28877784202854,
+   "within_sd_unbiased": 11.326463607058848,
+   "within_mae_naive": 0.9579800471570347,
+   "within_mae_multigauge": 3.547895953541379,
+   "dof_multigauge": 12705
+  },
+  {
+   "resolution_deg": 0.05,
+   "cell_ns_km": 5.532,
+   "cell_ew_km": 5.385,
+   "cell_area_km2": 29.79,
+   "n_cells_occupied": 723,
+   "n_cell_days": 87483,
+   "n_station_days": 89177,
+   "gauges_per_occupied_cell": 1.0194,
+   "gauges_per_cellday_mean": 1.0194,
+   "gauges_per_cellday_max": 2,
+   "pct_cell_days_singleton": 98.06,
+   "pct_station_days_in_multigauge_cellday": 3.8,
+   "n_station_days_multigauge": 3388,
+   "within_mse_naive": 2.0873034955810303,
+   "within_mse_multigauge": 54.94080986582927,
+   "within_variance_unbiased": 109.88161973165855,
+   "within_sd_unbiased": 10.482443404648485,
+   "within_mae_naive": 0.10450116040188583,
+   "within_mae_multigauge": 2.7506198291496373,
+   "dof_multigauge": 1694
+  },
+  {
+   "resolution_deg": 0.025,
+   "cell_ns_km": 2.766,
+   "cell_ew_km": 2.692,
+   "cell_area_km2": 7.45,
+   "n_cells_occupied": 734,
+   "n_cell_days": 88814,
+   "n_station_days": 89177,
+   "gauges_per_occupied_cell": 1.0041,
+   "gauges_per_cellday_mean": 1.0041,
+   "gauges_per_cellday_max": 2,
+   "pct_cell_days_singleton": 99.59,
+   "pct_station_days_in_multigauge_cellday": 0.81,
+   "n_station_days_multigauge": 726,
+   "within_mse_naive": 0.28282019385518126,
+   "within_mse_multigauge": 34.739747145211446,
+   "within_variance_unbiased": 69.47949429042289,
+   "within_sd_unbiased": 8.335436058804776,
+   "within_mae_naive": 0.0183497987779825,
+   "within_mae_multigauge": 2.253966949895517,
+   "dof_multigauge": 363
+  }
+ ],
+ "semivariogram": [
+  {
+   "bin_lo_km": 0.0,
+   "bin_hi_km": 2.0,
+   "mean_separation_km": 1.179,
+   "n_station_pairs": 3,
+   "n_pair_days": 363,
+   "semivariance_mm2": 69.4795,
+   "rms_difference_mm": 11.7881,
+   "mean_abs_difference_mm": 4.5079
+  },
+  {
+   "bin_lo_km": 2.0,
+   "bin_hi_km": 4.0,
+   "mean_separation_km": 3.08,
+   "n_station_pairs": 17,
+   "n_pair_days": 2057,
+   "semivariance_mm2": 49.7227,
+   "rms_difference_mm": 9.9722,
+   "mean_abs_difference_mm": 4.5466
+  },
+  {
+   "bin_lo_km": 4.0,
+   "bin_hi_km": 6.0,
+   "mean_separation_km": 5.01,
+   "n_station_pairs": 56,
+   "n_pair_days": 6776,
+   "semivariance_mm2": 124.3832,
+   "rms_difference_mm": 15.7723,
+   "mean_abs_difference_mm": 6.6223
+  },
+  {
+   "bin_lo_km": 6.0,
+   "bin_hi_km": 8.0,
+   "mean_separation_km": 7.078,
+   "n_station_pairs": 118,
+   "n_pair_days": 14278,
+   "semivariance_mm2": 115.4088,
+   "rms_difference_mm": 15.1927,
+   "mean_abs_difference_mm": 6.7067
+  },
+  {
+   "bin_lo_km": 8.0,
+   "bin_hi_km": 10.0,
+   "mean_separation_km": 9.102,
+   "n_station_pairs": 175,
+   "n_pair_days": 21175,
+   "semivariance_mm2": 124.6362,
+   "rms_difference_mm": 15.7884,
+   "mean_abs_difference_mm": 6.8487
+  },
+  {
+   "bin_lo_km": 10.0,
+   "bin_hi_km": 12.5,
+   "mean_separation_km": 11.353,
+   "n_station_pairs": 337,
+   "n_pair_days": 40777,
+   "semivariance_mm2": 135.1217,
+   "rms_difference_mm": 16.4391,
+   "mean_abs_difference_mm": 7.1782
+  },
+  {
+   "bin_lo_km": 12.5,
+   "bin_hi_km": 15.0,
+   "mean_separation_km": 13.727,
+   "n_station_pairs": 376,
+   "n_pair_days": 45496,
+   "semivariance_mm2": 108.2296,
+   "rms_difference_mm": 14.7126,
+   "mean_abs_difference_mm": 6.4921
+  },
+  {
+   "bin_lo_km": 15.0,
+   "bin_hi_km": 20.0,
+   "mean_separation_km": 17.579,
+   "n_station_pairs": 972,
+   "n_pair_days": 117612,
+   "semivariance_mm2": 138.9624,
+   "rms_difference_mm": 16.6711,
+   "mean_abs_difference_mm": 7.1943
+  },
+  {
+   "bin_lo_km": 20.0,
+   "bin_hi_km": 25.0,
+   "mean_separation_km": 22.641,
+   "n_station_pairs": 1248,
+   "n_pair_days": 151008,
+   "semivariance_mm2": 166.2066,
+   "rms_difference_mm": 18.2322,
+   "mean_abs_difference_mm": 8.0145
+  },
+  {
+   "bin_lo_km": 25.0,
+   "bin_hi_km": 30.0,
+   "mean_separation_km": 27.525,
+   "n_station_pairs": 1397,
+   "n_pair_days": 169037,
+   "semivariance_mm2": 157.8959,
+   "rms_difference_mm": 17.7705,
+   "mean_abs_difference_mm": 7.8376
+  },
+  {
+   "bin_lo_km": 30.0,
+   "bin_hi_km": 40.0,
+   "mean_separation_km": 35.153,
+   "n_station_pairs": 3296,
+   "n_pair_days": 398816,
+   "semivariance_mm2": 192.3895,
+   "rms_difference_mm": 19.6158,
+   "mean_abs_difference_mm": 8.7225
+  },
+  {
+   "bin_lo_km": 40.0,
+   "bin_hi_km": 50.0,
+   "mean_separation_km": 45.084,
+   "n_station_pairs": 3950,
+   "n_pair_days": 477950,
+   "semivariance_mm2": 218.1597,
+   "rms_difference_mm": 20.8883,
+   "mean_abs_difference_mm": 9.2827
+  },
+  {
+   "bin_lo_km": 50.0,
+   "bin_hi_km": 65.0,
+   "mean_separation_km": 57.618,
+   "n_station_pairs": 6793,
+   "n_pair_days": 821953,
+   "semivariance_mm2": 247.3032,
+   "rms_difference_mm": 22.2397,
+   "mean_abs_difference_mm": 9.9262
+  },
+  {
+   "bin_lo_km": 65.0,
+   "bin_hi_km": 80.0,
+   "mean_separation_km": 72.564,
+   "n_station_pairs": 7880,
+   "n_pair_days": 953480,
+   "semivariance_mm2": 270.0768,
+   "rms_difference_mm": 23.2412,
+   "mean_abs_difference_mm": 10.4556
+  },
+  {
+   "bin_lo_km": 80.0,
+   "bin_hi_km": 100.0,
+   "mean_separation_km": 90.116,
+   "n_station_pairs": 11479,
+   "n_pair_days": 1388959,
+   "semivariance_mm2": 303.9986,
+   "rms_difference_mm": 24.6576,
+   "mean_abs_difference_mm": 11.237
+  }
+ ],
+ "anchored_semivariogram": [
+  {
+   "band_lo_km": 0.0,
+   "band_hi_km": 5.0,
+   "mean_separation_km": 3.677,
+   "n_station_pairs": 26,
+   "n_pair_days": 3146,
+   "semivariance_mm2": 116.3597,
+   "rms_difference_mm": 15.2551,
+   "mean_abs_difference_mm": 6.8263
+  },
+  {
+   "band_lo_km": 5.0,
+   "band_hi_km": 10.0,
+   "mean_separation_km": 8.084,
+   "n_station_pairs": 45,
+   "n_pair_days": 5445,
+   "semivariance_mm2": 187.6508,
+   "rms_difference_mm": 19.3727,
+   "mean_abs_difference_mm": 8.9148
+  },
+  {
+   "band_lo_km": 10.0,
+   "band_hi_km": 15.0,
+   "mean_separation_km": 12.599,
+   "n_station_pairs": 61,
+   "n_pair_days": 7381,
+   "semivariance_mm2": 175.4583,
+   "rms_difference_mm": 18.7328,
+   "mean_abs_difference_mm": 9.5633
+  },
+  {
+   "band_lo_km": 15.0,
+   "band_hi_km": 25.0,
+   "mean_separation_km": 20.643,
+   "n_station_pairs": 203,
+   "n_pair_days": 24563,
+   "semivariance_mm2": 230.749,
+   "rms_difference_mm": 21.4825,
+   "mean_abs_difference_mm": 10.4286
+  },
+  {
+   "band_lo_km": 25.0,
+   "band_hi_km": 40.0,
+   "mean_separation_km": 32.674,
+   "n_station_pairs": 398,
+   "n_pair_days": 48158,
+   "semivariance_mm2": 221.5162,
+   "rms_difference_mm": 21.0483,
+   "mean_abs_difference_mm": 9.9553
+  }
+ ],
+ "anchored_semivariogram_meta": {
+  "n_anchor_gauges": 49,
+  "n_gauges_in_sample": 737,
+  "bands_km": [
+   [
+    0.0,
+    5.0
+   ],
+   [
+    5.0,
+    10.0
+   ],
+   [
+    10.0,
+    15.0
+   ],
+   [
+    15.0,
+    25.0
+   ],
+   [
+    25.0,
+    40.0
+   ]
+  ],
+  "method": "gauges with at least one partner in every distance band; the same anchors contribute to every band, so lags are geographically comparable"
+ },
+ "projected_within_variance_by_cell_side": [
+  {
+   "cell_side_km": 27.66,
+   "mean_intra_cell_separation_km": 14.42,
+   "gamma_at_that_separation_mm2": 187.993,
+   "extrapolated": false
+  },
+  {
+   "cell_side_km": 13.83,
+   "mean_intra_cell_separation_km": 7.21,
+   "gamma_at_that_separation_mm2": 173.538,
+   "extrapolated": false
+  },
+  {
+   "cell_side_km": 11.06,
+   "mean_intra_cell_separation_km": 5.77,
+   "gamma_at_that_separation_mm2": 150.207,
+   "extrapolated": false
+  },
+  {
+   "cell_side_km": 5.53,
+   "mean_intra_cell_separation_km": 2.88,
+   "gamma_at_that_separation_mm2": 116.36,
+   "extrapolated": true
+  },
+  {
+   "cell_side_km": 2.77,
+   "mean_intra_cell_separation_km": 1.44,
+   "gamma_at_that_separation_mm2": 116.36,
+   "extrapolated": true
+  }
+ ],
+ "ratio_profiles": {
+  "primary": {
+   "bands": [
+    [
+     0.0,
+     5.0
+    ],
+    [
+     5.0,
+     10.0
+    ],
+    [
+     10.0,
+     15.0
+    ],
+    [
+     15.0,
+     25.0
+    ],
+    [
+     25.0,
+     40.0
+    ]
+   ],
+   "meta": {
+    "n_anchor_gauges": 49,
+    "n_gauges_in_sample": 737,
+    "n_days": 121,
+    "n_bootstrap": 400,
+    "bootstrap_unit": "day (whole-day resampling, because pairs sharing a day are driven by the same weather and are not independent)"
+   },
+   "profile": [
+    {
+     "band_lo_km": 0.0,
+     "band_hi_km": 5.0,
+     "mean_separation_km": 3.677,
+     "n_pair_days": 3146,
+     "semivariance_mm2": 116.3597,
+     "ratio_to_longest_band": 0.5253,
+     "ratio_ci95": [
+      0.4282,
+      0.6605
+     ]
+    },
+    {
+     "band_lo_km": 5.0,
+     "band_hi_km": 10.0,
+     "mean_separation_km": 8.084,
+     "n_pair_days": 5445,
+     "semivariance_mm2": 187.6508,
+     "ratio_to_longest_band": 0.8471,
+     "ratio_ci95": [
+      0.7322,
+      0.9837
+     ]
+    },
+    {
+     "band_lo_km": 10.0,
+     "band_hi_km": 15.0,
+     "mean_separation_km": 12.599,
+     "n_pair_days": 7381,
+     "semivariance_mm2": 175.4583,
+     "ratio_to_longest_band": 0.7921,
+     "ratio_ci95": [
+      0.7103,
+      0.8753
+     ]
+    },
+    {
+     "band_lo_km": 15.0,
+     "band_hi_km": 25.0,
+     "mean_separation_km": 20.643,
+     "n_pair_days": 24563,
+     "semivariance_mm2": 230.749,
+     "ratio_to_longest_band": 1.0417,
+     "ratio_ci95": [
+      0.9693,
+      1.1304
+     ]
+    },
+    {
+     "band_lo_km": 25.0,
+     "band_hi_km": 40.0,
+     "mean_separation_km": 32.674,
+     "n_pair_days": 48158,
+     "semivariance_mm2": 221.5162,
+     "ratio_to_longest_band": 1.0,
+     "ratio_ci95": [
+      1.0,
+      1.0
+     ]
+    }
+   ]
+  },
+  "wide_bands": {
+   "bands": [
+    [
+     0.0,
+     6.0
+    ],
+    [
+     6.0,
+     12.0
+    ],
+    [
+     12.0,
+     20.0
+    ],
+    [
+     20.0,
+     35.0
+    ]
+   ],
+   "meta": {
+    "n_anchor_gauges": 118,
+    "n_gauges_in_sample": 737,
+    "n_days": 121,
+    "n_bootstrap": 400,
+    "bootstrap_unit": "day (whole-day resampling, because pairs sharing a day are driven by the same weather and are not independent)"
+   },
+   "profile": [
+    {
+     "band_lo_km": 0.0,
+     "band_hi_km": 6.0,
+     "mean_separation_km": 4.543,
+     "n_pair_days": 7986,
+     "semivariance_mm2": 113.2855,
+     "ratio_to_longest_band": 0.6202,
+     "ratio_ci95": [
+      0.539,
+      0.7317
+     ]
+    },
+    {
+     "band_lo_km": 6.0,
+     "band_hi_km": 12.0,
+     "mean_separation_km": 9.447,
+     "n_pair_days": 13915,
+     "semivariance_mm2": 145.5899,
+     "ratio_to_longest_band": 0.7971,
+     "ratio_ci95": [
+      0.7117,
+      0.9022
+     ]
+    },
+    {
+     "band_lo_km": 12.0,
+     "band_hi_km": 20.0,
+     "mean_separation_km": 16.324,
+     "n_pair_days": 31460,
+     "semivariance_mm2": 184.6149,
+     "ratio_to_longest_band": 1.0108,
+     "ratio_ci95": [
+      0.9441,
+      1.0809
+     ]
+    },
+    {
+     "band_lo_km": 20.0,
+     "band_hi_km": 35.0,
+     "mean_separation_km": 27.658,
+     "n_pair_days": 98978,
+     "semivariance_mm2": 182.6475,
+     "ratio_to_longest_band": 1.0,
+     "ratio_ci95": [
+      1.0,
+      1.0
+     ]
+    }
+   ]
+  }
+ },
+ "projected_budget": {
+  "reference_cell_side_km": 27.66,
+  "measured_within_cell_mse_mm2": 83.7889,
+  "reference_total_mse_mm2": 268.83,
+  "reference_total_mse_source": "ECMWF IFS 0.25 deg lead-1, JJAS 2025 (analysis/ECMWF_ERROR_DECOMPOSITION_2025.json)",
+  "interpretation": "UPPER BOUND on the within-cell MSE a finer forecast grid could reclassify as resolved. Not an achievable skill figure, and not comparable to R_oos.",
+  "by_cell_side": [
+   {
+    "cell_side_km": 27.66,
+    "mean_intra_cell_separation_km": 14.423,
+    "below_shortest_measured_lag": false,
+    "ratio_to_reference": 1.0,
+    "ratio_ci95": [
+     1.0,
+     1.0
+    ],
+    "projected_within_cell_mse_mm2": 83.789,
+    "projected_within_cell_mse_ci95": [
+     83.789,
+     83.789
+    ],
+    "within_cell_mse_reclassified_mm2": 0.0,
+    "pct_of_reference_total_mse": 0.0,
+    "pct_of_reference_total_mse_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "cell_side_km": 13.83,
+    "mean_intra_cell_separation_km": 7.212,
+    "below_shortest_measured_lag": false,
+    "ratio_to_reference": 0.753,
+    "ratio_ci95": [
+     0.6963,
+     0.8195
+    ],
+    "projected_within_cell_mse_mm2": 63.095,
+    "projected_within_cell_mse_ci95": [
+     58.34,
+     68.661
+    ],
+    "within_cell_mse_reclassified_mm2": 20.694,
+    "pct_of_reference_total_mse": 7.698,
+    "pct_of_reference_total_mse_ci95": [
+     5.627,
+     9.467
+    ]
+   },
+   {
+    "cell_side_km": 11.06,
+    "mean_intra_cell_separation_km": 5.769,
+    "below_shortest_measured_lag": false,
+    "ratio_to_reference": 0.6977,
+    "ratio_ci95": [
+     0.6324,
+     0.7763
+    ],
+    "projected_within_cell_mse_mm2": 58.462,
+    "projected_within_cell_mse_ci95": [
+     52.987,
+     65.041
+    ],
+    "within_cell_mse_reclassified_mm2": 25.327,
+    "pct_of_reference_total_mse": 9.421,
+    "pct_of_reference_total_mse_ci95": [
+     6.974,
+     11.458
+    ]
+   },
+   {
+    "cell_side_km": 5.53,
+    "mean_intra_cell_separation_km": 2.884,
+    "below_shortest_measured_lag": true,
+    "ratio_to_reference": 0.6509,
+    "ratio_ci95": [
+     0.5758,
+     0.7472
+    ],
+    "projected_within_cell_mse_mm2": 54.542,
+    "projected_within_cell_mse_ci95": [
+     48.245,
+     62.61
+    ],
+    "within_cell_mse_reclassified_mm2": 29.247,
+    "pct_of_reference_total_mse": 10.879,
+    "pct_of_reference_total_mse_ci95": [
+     7.878,
+     13.222
+    ]
+   },
+   {
+    "cell_side_km": 2.77,
+    "mean_intra_cell_separation_km": 1.442,
+    "below_shortest_measured_lag": true,
+    "ratio_to_reference": 0.6509,
+    "ratio_ci95": [
+     0.5758,
+     0.7472
+    ],
+    "projected_within_cell_mse_mm2": 54.542,
+    "projected_within_cell_mse_ci95": [
+     48.245,
+     62.61
+    ],
+    "within_cell_mse_reclassified_mm2": 29.247,
+    "pct_of_reference_total_mse": 10.879,
+    "pct_of_reference_total_mse_ci95": [
+     7.878,
+     13.222
+    ]
+   }
+  ]
+ },
+ "semivariogram_note": "gamma(h) = 0.5 * mean over same-day gauge pairs of (y_i - y_j)^2. Partition-free. No interpolation, no fitted model, no synthetic data."
+}

@@ -1,0 +1,482 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1840" height="3420" viewBox="0 0 1840 3420" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7"
+          markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#546e7a"/>
+  </marker>
+  <marker id="arrowred" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7"
+          markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#c62828"/>
+  </marker>
+  <marker id="arrowblue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7"
+          markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#1565c0"/>
+  </marker>
+</defs>
+<rect width="1840" height="3420" fill="#ffffff"/>
+<rect x="0" y="0" width="1840" height="96" fill="#1a237e"/>
+<text x="40" y="42" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="700" fill="#ffffff" text-anchor="start">SIH26074 — Downscaling of Weather Forecast from Block Level to Panchayat Level</text>
+<text x="40" y="72" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#c5cae9" text-anchor="start">Agro-Meteorological Advisory Services  ·  End-to-end system architecture and scientific status  ·  2026-09-08</text>
+<rect x="40" y="118" width="1760" height="74" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2" opacity="1.0"/>
+<text x="60" y="146" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15.5" font-weight="700" fill="#7a5300" text-anchor="start">CURRENT SCIENTIFIC STATUS — the modelling stages below are PLANNED ARCHITECTURE, not an operational system.</text>
+<text x="60" y="172" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#7a5300" text-anchor="start">TWO forecast sources now tested. GFS R_oos −2.25%, ECMWF R_oos −2.94% — both fail the 10% gate. The within-cell term is ALGEBRAICALLY INDEPENDENT of the forecast (identical to 14 d.p.), so no 0.25° model can raise the sub-grid signal.</text>
+<rect x="40" y="208" width="26" height="20" rx="4" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6" opacity="1.0"/>
+<text x="74" y="223" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="600" fill="#37474f" text-anchor="start">VERIFIED / AVAILABLE</text>
+<rect x="242.0" y="208" width="26" height="20" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="1.6" opacity="1.0"/>
+<text x="276.0" y="223" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="600" fill="#37474f" text-anchor="start">VERIFIED BUT INSUFFICIENT</text>
+<rect x="479.5" y="208" width="26" height="20" rx="4" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6" opacity="1.0"/>
+<text x="513.5" y="223" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="600" fill="#37474f" text-anchor="start">TO BE VERIFIED / ACQUIRED</text>
+<rect x="717.0" y="208" width="26" height="20" rx="4" fill="#eceff1" stroke="#78909c" stroke-width="1.6" opacity="1.0"/>
+<text x="751.0" y="223" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="600" fill="#37474f" text-anchor="start">BENCHMARK / VALIDATION ONLY</text>
+<rect x="968.7" y="208" width="26" height="20" rx="4" fill="#ffebee" stroke="#c62828" stroke-width="1.6" opacity="1.0"/>
+<text x="1002.7" y="223" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="600" fill="#37474f" text-anchor="start">INVALIDATED — DO NOT USE</text>
+<rect x="1199.1" y="208" width="26" height="20" rx="4" fill="#ede7f6" stroke="#5e35b1" stroke-width="1.6" opacity="1.0"/>
+<text x="1233.1" y="223" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="600" fill="#37474f" text-anchor="start">PLANNED — NOT TRAINED</text>
+<text x="1800" y="223" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="400" fill="#90a4ae" text-anchor="end">colour = verification state, evidence-backed</text>
+<line x1="40" y1="262" x2="1800" y2="262" stroke="#cfd8dc" stroke-width="1.2"/>
+<text x="40" y="252" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="700" fill="#37474f" text-anchor="start">A · REAL DATA SOURCES</text>
+<text x="1800" y="252" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#78909c" text-anchor="end">real data only — no synthetic values anywhere</text>
+<rect x="62" y="280" width="265" height="196" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6" opacity="1.0"/>
+<text x="194.5" y="306" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="600" fill="#1b5e20" text-anchor="middle">Karnataka gauge rainfall</text>
+<text x="194.5" y="328" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">NWDP / KSNDMC, ~1,050 gauges</text>
+<text x="194.5" y="344" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">2013–2025 daily, real point obs</text>
+<text x="194.5" y="360" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">station · lat/lon · district ·</text>
+<text x="194.5" y="376" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">block · GP fields</text>
+<text x="194.5" y="392" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">OBSERVATION — ground truth</text>
+<text x="194.5" y="408" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">at gauge locations only</text>
+<rect x="72" y="446" width="245" height="21" rx="5" fill="#2e7d32"/>
+<text x="194.5" y="461" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">VERIFIED / AVAILABLE</text>
+<rect x="349" y="280" width="265" height="196" rx="8" fill="#fff8e1" stroke="#f9a825" stroke-width="1.6" opacity="1.0"/>
+<text x="481.5" y="306" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="600" fill="#7a5300" text-anchor="middle">NOAA GFS 0.25° archive</text>
+<text x="481.5" y="328" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#7a5300" text-anchor="middle">JJAS 2025 pilot, 122 runs,</text>
+<text x="481.5" y="344" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#7a5300" text-anchor="middle">854/854 records, 0 missing</text>
+<text x="481.5" y="360" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#7a5300" text-anchor="middle">run/valid/lead from GRIB §1/§4</text>
+<text x="481.5" y="376" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#7a5300" text-anchor="middle">594.5 MB moved · 23.5 MB kept</text>
+<text x="481.5" y="392" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#7a5300" text-anchor="middle">FORECAST — causally verified,</text>
+<text x="481.5" y="408" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#7a5300" text-anchor="middle">sub-grid signal insufficient</text>
+<rect x="359" y="446" width="245" height="21" rx="5" fill="#f9a825"/>
+<text x="481.5" y="461" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">VERIFIED · INSUFFICIENT FOR STATIC DOWNSCALING</text>
+<rect x="636" y="280" width="265" height="196" rx="8" fill="#fff8e1" stroke="#f9a825" stroke-width="1.6" opacity="1.0"/>
+<text x="768.5" y="306" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="600" fill="#7a5300" text-anchor="middle">ECMWF IFS open data</text>
+<text x="768.5" y="328" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#7a5300" text-anchor="middle">0.25° oper, credential-free S3</text>
+<text x="768.5" y="344" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#7a5300" text-anchor="middle">matched JJAS 2025 slice acquired</text>
+<text x="768.5" y="360" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#7a5300" text-anchor="middle">BETTER cell-mean: MSE −32.2%,</text>
+<text x="768.5" y="376" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#7a5300" text-anchor="middle">corr 0.644 vs 0.505</text>
+<text x="768.5" y="392" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#7a5300" text-anchor="middle">but sub-grid term UNCHANGED</text>
+<text x="768.5" y="408" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#7a5300" text-anchor="middle">FORECAST — R_oos −2.94%</text>
+<rect x="646" y="446" width="245" height="21" rx="5" fill="#f9a825"/>
+<text x="768.5" y="461" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">SEMANTICS PASS · INFORMATION VALUE FAIL</text>
+<rect x="923" y="280" width="265" height="196" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6" opacity="1.0"/>
+<text x="1055.5" y="306" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="600" fill="#1b5e20" text-anchor="middle">ETOPO 2022 DEM</text>
+<text x="1055.5" y="328" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">30 arc-second (~900 m) surface</text>
+<text x="1055.5" y="344" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">elevation, NOAA NCEI</text>
+<text x="1055.5" y="360" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">elevation · relief · slope ·</text>
+<text x="1055.5" y="376" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">curvature · gradients</text>
+<text x="1055.5" y="392" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">TERRAIN — static predictors</text>
+<text x="1055.5" y="408" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">weak transferable signal (R²≈0.045)</text>
+<rect x="933" y="446" width="245" height="21" rx="5" fill="#2e7d32"/>
+<text x="1055.5" y="461" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">VERIFIED / AVAILABLE</text>
+<rect x="1210" y="280" width="265" height="196" rx="8" fill="#eceff1" stroke="#78909c" stroke-width="1.6" opacity="1.0"/>
+<text x="1342.5" y="306" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="600" fill="#37474f" text-anchor="middle">IMD 0.25° rainfall grid</text>
+<text x="1342.5" y="328" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#37474f" text-anchor="middle">124 NetCDF files, 1901–2024</text>
+<text x="1342.5" y="344" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#37474f" text-anchor="middle">~4,940 land cells</text>
+<text x="1342.5" y="360" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#37474f" text-anchor="middle">Shepard IDW from ≤4 gauges</text>
+<text x="1342.5" y="376" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#37474f" text-anchor="middle">within 1.5° — interpolated</text>
+<text x="1342.5" y="392" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#37474f" text-anchor="middle">NOT Panchayat ground truth</text>
+<text x="1342.5" y="408" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#37474f" text-anchor="middle">historical validation only</text>
+<rect x="1220" y="446" width="245" height="21" rx="5" fill="#78909c"/>
+<text x="1342.5" y="461" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">BENCHMARK / VALIDATION ONLY</text>
+<rect x="1497" y="280" width="265" height="196" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6" opacity="1.0"/>
+<text x="1629.5" y="306" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="600" fill="#0d47a1" text-anchor="middle">Panchayat GIS boundaries</text>
+<text x="1629.5" y="328" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#0d47a1" text-anchor="middle">must come from authoritative</text>
+<text x="1629.5" y="344" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#0d47a1" text-anchor="middle">government GIS (LGD / village</text>
+<text x="1629.5" y="360" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#0d47a1" text-anchor="middle">cadastral relationships)</text>
+<text x="1629.5" y="376" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#0d47a1" text-anchor="middle">polygons must NOT be invented</text>
+<text x="1629.5" y="392" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#0d47a1" text-anchor="middle">ADMINISTRATIVE GIS</text>
+<text x="1629.5" y="408" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#0d47a1" text-anchor="middle">blocks Panchayat-level output</text>
+<rect x="1507" y="446" width="245" height="21" rx="5" fill="#1565c0"/>
+<text x="1629.5" y="461" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">PENDING ACQUISITION</text>
+<rect x="62" y="492" width="1716" height="54" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="2" opacity="1.0"/>
+<text x="84" y="515" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14.5" font-weight="700" fill="#b71c1c" text-anchor="start">INVALIDATED — DO NOT USE:  previous "training_pairs_real.npz" forecast dataset</text>
+<text x="84" y="535" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="400" fill="#b71c1c" text-anchor="start">only JJAS 2021 present · 2022–2025 absent · 7 lead labels were byte-identical duplicates · issue_date back-computed from valid_date · reported model results not reproducible from the data</text>
+<path d="M 194.5 550 L 194.5 604" fill="none" stroke="#b0bec5" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+<path d="M 481.5 550 L 481.5 604" fill="none" stroke="#b0bec5" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+<path d="M 768.5 550 L 768.5 604" fill="none" stroke="#b0bec5" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+<path d="M 1055.5 550 L 1055.5 604" fill="none" stroke="#b0bec5" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+<path d="M 1342.5 550 L 1342.5 604" fill="none" stroke="#b0bec5" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+<path d="M 1629.5 550 L 1629.5 604" fill="none" stroke="#b0bec5" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+<line x1="40" y1="586" x2="1800" y2="586" stroke="#cfd8dc" stroke-width="1.2"/>
+<text x="40" y="576" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="700" fill="#37474f" text-anchor="start">B · DATA INGESTION, QUALITY CONTROL AND ALIGNMENT</text>
+<text x="1800" y="576" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#78909c" text-anchor="end">every stage below is implemented and gate-tested</text>
+<rect x="62" y="610" width="380" height="168" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6" opacity="1.0"/>
+<text x="252.0" y="636" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="600" fill="#1b5e20" text-anchor="middle">Ingestion + QC</text>
+<text x="252.0" y="658" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">GRIB2 byte-range retrieval (no bulk)</text>
+<text x="252.0" y="674" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">hand-written GRIB2 reader, verified</text>
+<text x="252.0" y="690" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">bit-identical vs NCEP subsetter</text>
+<text x="252.0" y="706" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">gauge QC: rain floor, peer ratio,</text>
+<text x="252.0" y="722" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">predeclared exclusions only</text>
+<rect x="72" y="748" width="360" height="21" rx="5" fill="#2e7d32"/>
+<text x="252.0" y="763" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">IMPLEMENTED</text>
+<rect x="500" y="610" width="380" height="168" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6" opacity="1.0"/>
+<text x="690.0" y="636" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="600" fill="#1b5e20" text-anchor="middle">Temporal alignment + causality</text>
+<text x="690.0" y="658" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">run_time from GRIB §1 (never path)</text>
+<text x="690.0" y="674" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">valid = run + lead, asserted per record</text>
+<text x="690.0" y="690" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">daily = cum[N] − cum[N−1] (no overlap)</text>
+<text x="690.0" y="706" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">gauge-day convention: IMD 08:30 IST</text>
+<text x="690.0" y="722" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">documented nationally, NOT by NWDP</text>
+<rect x="510" y="748" width="360" height="21" rx="5" fill="#2e7d32"/>
+<text x="690.0" y="763" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">GATE-TESTED · 854/854</text>
+<rect x="938" y="610" width="380" height="168" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6" opacity="1.0"/>
+<text x="1128.0" y="636" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="600" fill="#1b5e20" text-anchor="middle">Spatial grid alignment</text>
+<text x="1128.0" y="658" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">GFS 0.25° and IMD 0.25° share the</text>
+<text x="1128.0" y="674" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">same lattice → index selection +</text>
+<text x="1128.0" y="690" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">latitude flip only</text>
+<text x="1128.0" y="706" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">NO interpolation, NO resampling,</text>
+<text x="1128.0" y="722" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">no longitude wrap over India</text>
+<rect x="948" y="748" width="360" height="21" rx="5" fill="#2e7d32"/>
+<text x="1128.0" y="763" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">VERIFIED EXACT</text>
+<rect x="1376" y="610" width="380" height="168" rx="8" fill="#f5f7f9" stroke="#90a4ae" stroke-width="1.6" opacity="1.0"/>
+<text x="1566.0" y="636" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="600" fill="#263238" text-anchor="middle">Feature construction</text>
+<text x="1566.0" y="658" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#263238" text-anchor="middle">forecast: precipitation at cell</text>
+<text x="1566.0" y="674" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#263238" text-anchor="middle">terrain: elevation, relief, slope,</text>
+<text x="1566.0" y="690" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#263238" text-anchor="middle">curvature, upslope, orographic flux</text>
+<text x="1566.0" y="706" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#263238" text-anchor="middle">BANNED: station / GP / block /</text>
+<text x="1566.0" y="722" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#263238" text-anchor="middle">district IDs as predictors</text>
+<rect x="1386" y="748" width="360" height="21" rx="5" fill="#90a4ae"/>
+<text x="1566.0" y="763" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">ID FEATURES PROHIBITED</text>
+<path d="M 448 694.0 L 494 694.0" fill="none" stroke="#546e7a" stroke-width="2.0" marker-end="url(#arrow)"/>
+<path d="M 886 694.0 L 932 694.0" fill="none" stroke="#546e7a" stroke-width="2.0" marker-end="url(#arrow)"/>
+<path d="M 1324 694.0 L 1370 694.0" fill="none" stroke="#546e7a" stroke-width="2.0" marker-end="url(#arrow)"/>
+<line x1="40" y1="818" x2="1800" y2="818" stroke="#cfd8dc" stroke-width="1.2"/>
+<text x="40" y="808" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="700" fill="#37474f" text-anchor="start">C · FORECAST BASELINE</text>
+<text x="1800" y="808" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#78909c" text-anchor="end">the quantity a downscaler must beat</text>
+<rect x="560" y="838" width="700" height="104" rx="8" fill="#fff8e1" stroke="#f9a825" stroke-width="1.6" opacity="1.0"/>
+<text x="910.0" y="864" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="600" fill="#7a5300" text-anchor="middle">0.25° quantitative forecast field → block aggregation</text>
+<text x="910.0" y="886" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#7a5300" text-anchor="middle">real NWP forecast (NOAA GFS 0.25°) aggregated to block level — NEVER an "IMD block forecast"</text>
+<text x="910.0" y="902" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#7a5300" text-anchor="middle">lead-1 vs gauges: MAE 8.379 · RMSE 18.883 · corr 0.505 · bias +2.461 mm/day</text>
+<rect x="570" y="912" width="680" height="21" rx="5" fill="#f9a825"/>
+<text x="910.0" y="927" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">MEASURED, JJAS 2025</text>
+<path d="M 1566.0 784 L 1566.0 809.0 L 910.0 809.0 L 910.0 834" fill="none" stroke="#546e7a" stroke-width="2.0" marker-end="url(#arrow)"/>
+<path d="M 910.0 942 L 910.0 986" fill="none" stroke="#546e7a" stroke-width="2.0" marker-end="url(#arrow)"/>
+<line x1="40" y1="966" x2="1800" y2="966" stroke="#cfd8dc" stroke-width="1.2"/>
+<text x="40" y="956" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="700" fill="#37474f" text-anchor="start">D–F · PLANNED MODEL PIPELINE  (NOT TRAINED — no model exists today)</text>
+<text x="1800" y="956" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#78909c" text-anchor="end">architecture only</text>
+<rect x="560" y="990" width="700" height="118" rx="8" fill="#ede7f6" stroke="#5e35b1" stroke-width="1.6" opacity="1.0"/>
+<text x="910.0" y="1016" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="600" fill="#311b92" text-anchor="middle">D · Spatial graph construction</text>
+<text x="910.0" y="1038" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#311b92" text-anchor="middle">nodes = gauge locations   edges = 8-nearest-neighbour + same-block</text>
+<text x="910.0" y="1054" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#311b92" text-anchor="middle">edge attributes: distance, bearing, elevation difference, same-block flag</text>
+<text x="910.0" y="1070" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#311b92" text-anchor="middle">edges from geography only — never from rainfall correlation</text>
+<rect x="570" y="1078" width="680" height="21" rx="5" fill="#5e35b1"/>
+<text x="910.0" y="1093" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">PLANNED</text>
+<path d="M 910.0 1108 L 910.0 1140" fill="none" stroke="#546e7a" stroke-width="2.0" marker-end="url(#arrow)"/>
+<rect x="560" y="1144" width="700" height="168" rx="8" fill="#ede7f6" stroke="#5e35b1" stroke-width="1.6" opacity="1.0"/>
+<text x="910.0" y="1172" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="700" fill="#311b92" text-anchor="middle">E · Difference-Aware GAT</text>
+<rect x="600" y="1186" width="620" height="40" rx="6" fill="#ffffff" stroke="#b39ddb"/>
+<text x="910.0" y="1212" font-family="'Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace" font-size="17" font-weight="600" fill="#311b92" text-anchor="middle">h_i  =  x_i W_self  +  SUM_j  a_ij ( x_j - x_i ) W_nb</text>
+<text x="910.0" y="1252" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#311b92" text-anchor="middle">the neighbourhood term sums DIFFERENCES, so it vanishes on a uniform</text>
+<text x="910.0" y="1269" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#311b92" text-anchor="middle">neighbourhood and is not a convex combination — additive local corrections</text>
+<text x="910.0" y="1286" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#311b92" text-anchor="middle">are possible. A standard row-stochastic GAT can only shrink variance.</text>
+<text x="910.0" y="1303" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="700" fill="#311b92" text-anchor="middle">no station / Panchayat / block / district ID as input</text>
+<path d="M 910.0 1312 L 910.0 1344" fill="none" stroke="#546e7a" stroke-width="2.0" marker-end="url(#arrow)"/>
+<rect x="560" y="1348" width="700" height="76" rx="8" fill="#ede7f6" stroke="#5e35b1" stroke-width="1.6" opacity="1.0"/>
+<text x="910.0" y="1374" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="600" fill="#311b92" text-anchor="middle">Residual node representation</text>
+<text x="910.0" y="1396" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#311b92" text-anchor="middle">target = observed rainfall − baseline forecast (residual formulation)</text>
+<path d="M 910.0 1424 L 910.0 1456" fill="none" stroke="#546e7a" stroke-width="2.0" marker-end="url(#arrow)"/>
+<rect x="560" y="1460" width="700" height="128" rx="8" fill="#ede7f6" stroke="#5e35b1" stroke-width="1.6" opacity="1.0"/>
+<text x="910.0" y="1488" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="700" fill="#311b92" text-anchor="middle">F · 3-component Mixture Density Network</text>
+<text x="910.0" y="1516" font-family="'Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace" font-size="15" font-weight="600" fill="#311b92" text-anchor="middle">p( r | x )  =  SUM_k  pi_k * N( r | mu_k , sigma_k ) ,  k = 1..3</text>
+<text x="910.0" y="1544" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#311b92" text-anchor="middle">pi = log-softmax (mixing weights)    sigma = softplus + 1e-3 (positivity)</text>
+<text x="910.0" y="1561" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#311b92" text-anchor="middle">trained by negative log-likelihood via logsumexp</text>
+<path d="M 910.0 1588 L 910.0 1616" fill="none" stroke="#546e7a" stroke-width="2.0" marker-end="url(#arrow)"/>
+<rect x="560.0" y="1620" width="200" height="66" rx="8" fill="#ede7f6" stroke="#5e35b1" stroke-width="1.6" opacity="1.0"/>
+<text x="660.0" y="1648" font-family="'Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace" font-size="17" font-weight="700" fill="#311b92" text-anchor="middle">pi 1   pi 2   pi 3</text>
+<text x="660.0" y="1670" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="normal" fill="#311b92" text-anchor="middle">mixing weights</text>
+<path d="M 660.0 1686 L 910.0 1718" fill="none" stroke="#546e7a" stroke-width="2.0" marker-end="url(#arrow)"/>
+<rect x="810.0" y="1620" width="200" height="66" rx="8" fill="#ede7f6" stroke="#5e35b1" stroke-width="1.6" opacity="1.0"/>
+<text x="910.0" y="1648" font-family="'Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace" font-size="17" font-weight="700" fill="#311b92" text-anchor="middle">mu 1   mu 2   mu 3</text>
+<text x="910.0" y="1670" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="normal" fill="#311b92" text-anchor="middle">component means</text>
+<path d="M 910.0 1686 L 910.0 1718" fill="none" stroke="#546e7a" stroke-width="2.0" marker-end="url(#arrow)"/>
+<rect x="1060.0" y="1620" width="200" height="66" rx="8" fill="#ede7f6" stroke="#5e35b1" stroke-width="1.6" opacity="1.0"/>
+<text x="1160.0" y="1648" font-family="'Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace" font-size="17" font-weight="700" fill="#311b92" text-anchor="middle">sigma 1  sigma 2  sigma 3</text>
+<text x="1160.0" y="1670" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="normal" fill="#311b92" text-anchor="middle">component widths</text>
+<path d="M 1160.0 1686 L 910.0 1718" fill="none" stroke="#546e7a" stroke-width="2.0" marker-end="url(#arrow)"/>
+<rect x="560" y="1722" width="700" height="68" rx="8" fill="#ede7f6" stroke="#5e35b1" stroke-width="1.6" opacity="1.0"/>
+<text x="910.0" y="1748" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="600" fill="#311b92" text-anchor="middle">Predictive distribution</text>
+<text x="910.0" y="1770" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#311b92" text-anchor="middle">E[residual]  =  SUM_k  pi_k * mu_k</text>
+<path d="M 910.0 1790 L 910.0 1806" fill="none" stroke="#546e7a" stroke-width="2.0" marker-end="url(#arrow)"/>
+<rect x="560" y="1810" width="700" height="64" rx="8" fill="#ede7f6" stroke="#5e35b1" stroke-width="1.6" opacity="1.0"/>
+<text x="910.0" y="1836" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="600" fill="#311b92" text-anchor="middle">Base forecast + residual</text>
+<text x="910.0" y="1858" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#311b92" text-anchor="middle">prediction  =  baseline forecast  +  E[residual]</text>
+<rect x="40" y="990" width="480" height="640" rx="12" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.4" opacity="1.0"/>
+<rect x="40" y="990" width="480" height="42" rx="12" fill="#37474f"/>
+<rect x="40" y="1020" width="480" height="12" fill="#37474f"/>
+<text x="58" y="1017" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start">H · SCIENTIFIC EVIDENCE</text>
+<text x="502" y="1017" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="500" fill="#b0bec5" text-anchor="end">measured, not assumed</text>
+<text x="62" y="1058" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#37474f" text-anchor="start">Lead-1 error decomposition (exact)</text>
+<text x="70" y="1078" font-family="'Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="400" fill="#455a64" text-anchor="start">MSE_total  356.549 mm²          100.0%</text>
+<text x="70" y="1093" font-family="'Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="400" fill="#455a64" text-anchor="start">  within-cell        83.789      23.5%</text>
+<text x="70" y="1108" font-family="'Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="400" fill="#455a64" text-anchor="start">    station-persistent 10.097     2.8%</text>
+<text x="70" y="1123" font-family="'Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="400" fill="#455a64" text-anchor="start">    transient          73.692    20.7%</text>
+<text x="70" y="1138" font-family="'Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="400" fill="#455a64" text-anchor="start">  cell-mean         272.760      76.5%</text>
+<text x="70" y="1153" font-family="'Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="400" fill="#455a64" text-anchor="start">    systematic bias   46.398     13.0%</text>
+<text x="70" y="1168" font-family="'Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="400" fill="#455a64" text-anchor="start">    transient        226.362     63.5%</text>
+<text x="70" y="1183" font-family="'Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="400" fill="#455a64" text-anchor="start">cross term −3.26e−16 → exact</text>
+<text x="62" y="1208" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#37474f" text-anchor="start">Out-of-sample sub-grid correction</text>
+<text x="70" y="1228" font-family="'Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="400" fill="#455a64" text-anchor="start">registered split   R_oos = −2.25%</text>
+<text x="70" y="1243" font-family="'Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="400" fill="#455a64" text-anchor="start">best-case interleaved     = +2.27%</text>
+<text x="70" y="1258" font-family="'Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="400" fill="#455a64" text-anchor="start">  …and MAE got WORSE 8.004→8.320</text>
+<text x="62" y="1283" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#37474f" text-anchor="start">Station structure is real but drifts</text>
+<text x="70" y="1303" font-family="'Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="400" fill="#455a64" text-anchor="start">odd/even correlation        +0.897</text>
+<text x="70" y="1318" font-family="'Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="400" fill="#455a64" text-anchor="start">Jun–Jul vs Aug–Sep          +0.641</text>
+<text x="70" y="1333" font-family="'Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="400" fill="#455a64" text-anchor="start">amplitude 4.503 → 2.467 mm/day</text>
+<text x="62" y="1358" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#37474f" text-anchor="start">Terrain reach</text>
+<text x="70" y="1378" font-family="'Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="400" fill="#455a64" text-anchor="start">best terrain R² 0.045 → 0.103% of MSE</text>
+<text x="62" y="1403" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#37474f" text-anchor="start">ECMWF comparison (same protocol)</text>
+<text x="70" y="1423" font-family="'Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="400" fill="#455a64" text-anchor="start">cell-mean MSE   272.760 → 185.041  −32.2%</text>
+<text x="70" y="1438" font-family="'Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="400" fill="#455a64" text-anchor="start">within-cell MSE  83.789 →  83.789   0.000</text>
+<text x="70" y="1453" font-family="'Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="400" fill="#455a64" text-anchor="start">  (w = y − ybar has no forecast term)</text>
+<text x="70" y="1468" font-family="'Cascadia Mono',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="400" fill="#455a64" text-anchor="start">R_oos           −2.25%  →  −2.94%</text>
+<text x="62" y="1495" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="700" fill="#b71c1c" text-anchor="start">MAE is NOT additively decomposable — never subtract</text>
+<text x="62" y="1511" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="700" fill="#b71c1c" text-anchor="start">MAEs and call the difference an error component.</text>
+<rect x="40" y="1650" width="480" height="230" rx="12" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.4" opacity="1.0"/>
+<rect x="40" y="1650" width="480" height="42" rx="12" fill="#37474f"/>
+<rect x="40" y="1680" width="480" height="12" fill="#37474f"/>
+<text x="58" y="1677" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start">REJECTED PATHS</text>
+<text x="502" y="1677" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="500" fill="#b0bec5" text-anchor="end">not wasted — they bound the problem</text>
+<circle cx="70" cy="1712" r="4" fill="#c62828"/>
+<text x="84" y="1716" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="600" fill="#b71c1c" text-anchor="start">old forecast dataset → INVALID → do not use</text>
+<circle cx="70" cy="1734" r="4" fill="#f9a825"/>
+<text x="84" y="1738" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="600" fill="#7a5300" text-anchor="start">verified 0.25° GFS → real causal forecast → decomposition</text>
+<circle cx="70" cy="1756" r="4" fill="#f9a825"/>
+<text x="84" y="1760" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="600" fill="#7a5300" text-anchor="start">→ 76.5% cell-mean MSE → negative OOS correction</text>
+<circle cx="70" cy="1778" r="4" fill="#c62828"/>
+<text x="84" y="1782" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="600" fill="#b71c1c" text-anchor="start">→ static downscaling insufficient</text>
+<circle cx="70" cy="1800" r="4" fill="#c62828"/>
+<text x="84" y="1804" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="600" fill="#b71c1c" text-anchor="start">ECMWF 0.25°: better forecast, same sub-grid ceiling</text>
+<circle cx="70" cy="1822" r="4" fill="#78909c"/>
+<text x="84" y="1826" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="500" fill="#37474f" text-anchor="start">terrain-only residual: failed leave-region-out (+383 mm)</text>
+<circle cx="70" cy="1844" r="4" fill="#78909c"/>
+<text x="84" y="1848" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="500" fill="#37474f" text-anchor="start">terrain×flow interactions: failed permutation tests</text>
+<circle cx="70" cy="1866" r="4" fill="#c62828"/>
+<text x="84" y="1870" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="600" fill="#b71c1c" text-anchor="start">more model capacity cannot supply missing information</text>
+<rect x="1320" y="990" width="480" height="560" rx="12" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.4" opacity="1.0"/>
+<rect x="1320" y="990" width="480" height="42" rx="12" fill="#37474f"/>
+<rect x="1320" y="1020" width="480" height="12" fill="#37474f"/>
+<text x="1338" y="1017" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start">I · VALIDATION ARCHITECTURE</text>
+<text x="1782" y="1017" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="500" fill="#b0bec5" text-anchor="end">designed, not yet run</text>
+<rect x="1342" y="1050" width="436" height="46" rx="6" fill="#eceff1" stroke="#78909c" stroke-width="1.6" opacity="1.0"/>
+<text x="1360" y="1070" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#37474f" text-anchor="start">TEMPORAL HOLDOUT</text>
+<text x="1360" y="1086" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="400" fill="#37474f" text-anchor="start">earlier years → later unseen years</text>
+<rect x="1342" y="1104" width="436" height="46" rx="6" fill="#eceff1" stroke="#78909c" stroke-width="1.6" opacity="1.0"/>
+<text x="1360" y="1124" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#37474f" text-anchor="start">SPATIAL HOLDOUT</text>
+<text x="1360" y="1140" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="400" fill="#37474f" text-anchor="start">held-out geographic regions</text>
+<rect x="1342" y="1158" width="436" height="46" rx="6" fill="#eceff1" stroke="#78909c" stroke-width="1.6" opacity="1.0"/>
+<text x="1360" y="1178" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#37474f" text-anchor="start">BLOCK HOLDOUT</text>
+<text x="1360" y="1194" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="400" fill="#37474f" text-anchor="start">entire blocks unseen in training</text>
+<rect x="1342" y="1212" width="436" height="46" rx="6" fill="#eceff1" stroke="#78909c" stroke-width="1.6" opacity="1.0"/>
+<text x="1360" y="1232" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#37474f" text-anchor="start">SPATIOTEMPORAL HOLDOUT</text>
+<text x="1360" y="1248" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="400" fill="#37474f" text-anchor="start">unseen location AND unseen time</text>
+<text x="1342" y="1272" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#37474f" text-anchor="start">MANDATORY CONTROLS</text>
+<text x="1348" y="1290" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="500" fill="#455a64" text-anchor="start">node-shuffle control (features permuted across nodes,</text>
+<text x="1348" y="1306" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="500" fill="#455a64" text-anchor="start">   topology fixed) — previously FAILED at −0.21 mm</text>
+<text x="1348" y="1322" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="500" fill="#455a64" text-anchor="start">held-out nodes REMOVED from the training graph,</text>
+<text x="1348" y="1338" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="500" fill="#455a64" text-anchor="start">   asserted per fold — not merely excluded from the loss</text>
+<text x="1348" y="1354" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="500" fill="#455a64" text-anchor="start">no ID features (station / GP / block / district)</text>
+<text x="1348" y="1370" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="500" fill="#455a64" text-anchor="start">no future observation leaks into a forecast-time input</text>
+<text x="1348" y="1386" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="500" fill="#455a64" text-anchor="start">scalers, calibration and model selection fitted</text>
+<text x="1348" y="1402" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="500" fill="#455a64" text-anchor="start">   INSIDE training folds only</text>
+<rect x="1320" y="1570" width="480" height="230" rx="12" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.4" opacity="1.0"/>
+<rect x="1320" y="1570" width="480" height="42" rx="12" fill="#37474f"/>
+<rect x="1320" y="1600" width="480" height="12" fill="#37474f"/>
+<text x="1338" y="1597" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start">METRICS</text>
+<text x="1782" y="1597" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="500" fill="#b0bec5" text-anchor="end">report all — never MAE alone</text>
+<text x="1342" y="1626" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="700" fill="#37474f" text-anchor="start">Point</text>
+<text x="1450" y="1626" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="400" fill="#455a64" text-anchor="start">MAE · RMSE · bias · correlation</text>
+<text x="1342" y="1648" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="700" fill="#37474f" text-anchor="start">Probabilistic</text>
+<text x="1450" y="1648" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="400" fill="#455a64" text-anchor="start">NLL · CRPS · interval coverage ·</text>
+<text x="1450" y="1670" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="400" fill="#455a64" text-anchor="start">calibration · heavy-rain reliability</text>
+<text x="1342" y="1692" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="700" fill="#37474f" text-anchor="start">Spatial</text>
+<text x="1450" y="1692" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="400" fill="#455a64" text-anchor="start">spatial variance recovery</text>
+<text x="1342" y="1714" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="700" fill="#37474f" text-anchor="start">Per-lead</text>
+<text x="1450" y="1714" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="400" fill="#455a64" text-anchor="start">all metrics broken out by lead 1–7</text>
+<text x="1342" y="1744" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="700" fill="#b71c1c" text-anchor="start">Do not claim calibration quality until measured.</text>
+<line x1="40" y1="1898" x2="1800" y2="1898" stroke="#cfd8dc" stroke-width="1.2"/>
+<text x="40" y="1888" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="700" fill="#37474f" text-anchor="start">G · PANCHAYAT-LEVEL RESULT  (planned output — not produced today)</text>
+<path d="M 910.0 1874 L 910.0 1914" fill="none" stroke="#546e7a" stroke-width="2.0" marker-end="url(#arrow)"/>
+<rect x="560" y="1918" width="700" height="62" rx="8" fill="#e0f7fa" stroke="#00838f" stroke-width="1.6" opacity="1.0"/>
+<text x="910.0" y="1944" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="600" fill="#004d55" text-anchor="middle">Panchayat-level rainfall estimate</text>
+<path d="M 910.0 1980 L 480.0 2014" fill="none" stroke="#546e7a" stroke-width="2.0" marker-end="url(#arrow)"/>
+<rect x="290.0" y="2018" width="380" height="74" rx="8" fill="#e0f7fa" stroke="#00838f" stroke-width="1.6" opacity="1.0"/>
+<text x="480.0" y="2044" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="600" fill="#004d55" text-anchor="middle">Rainfall estimate</text>
+<text x="480.0" y="2066" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#004d55" text-anchor="middle">point forecast, mm/day</text>
+<path d="M 480.0 2092 L 920.0 2136" fill="none" stroke="#546e7a" stroke-width="2.0" marker-end="url(#arrow)"/>
+<path d="M 910.0 1980 L 920.0 2014" fill="none" stroke="#546e7a" stroke-width="2.0" marker-end="url(#arrow)"/>
+<rect x="730.0" y="2018" width="380" height="74" rx="8" fill="#e0f7fa" stroke="#00838f" stroke-width="1.6" opacity="1.0"/>
+<text x="920.0" y="2044" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="600" fill="#004d55" text-anchor="middle">Uncertainty interval</text>
+<text x="920.0" y="2066" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#004d55" text-anchor="middle">from the predictive mixture</text>
+<path d="M 920.0 2092 L 920.0 2136" fill="none" stroke="#546e7a" stroke-width="2.0" marker-end="url(#arrow)"/>
+<path d="M 910.0 1980 L 1360.0 2014" fill="none" stroke="#546e7a" stroke-width="2.0" marker-end="url(#arrow)"/>
+<rect x="1170.0" y="2018" width="380" height="74" rx="8" fill="#e0f7fa" stroke="#00838f" stroke-width="1.6" opacity="1.0"/>
+<text x="1360.0" y="2044" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="600" fill="#004d55" text-anchor="middle">Heavy-rain probability</text>
+<text x="1360.0" y="2066" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#004d55" text-anchor="middle">P(r &gt; threshold)</text>
+<path d="M 1360.0 2092 L 920.0 2136" fill="none" stroke="#546e7a" stroke-width="2.0" marker-end="url(#arrow)"/>
+<line x1="40" y1="2124" x2="1800" y2="2124" stroke="#cfd8dc" stroke-width="1.2"/>
+<text x="40" y="2114" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="700" fill="#37474f" text-anchor="start">J · GIS / WEB APPLICATION</text>
+<text x="1800" y="2114" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#78909c" text-anchor="end">prototype shell — must not be populated with fabricated forecasts</text>
+<rect x="62" y="2144" width="1716" height="210" rx="10" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.6" opacity="1.0"/>
+<rect x="256.0" y="2172" width="232" height="56" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6" opacity="1.0"/>
+<text x="372.0" y="2199" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#1b5e20" text-anchor="middle">INDIA</text>
+<text x="372.0" y="2217" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">administrative level</text>
+<rect x="530.0" y="2172" width="232" height="56" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6" opacity="1.0"/>
+<text x="646.0" y="2199" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#1b5e20" text-anchor="middle">STATE</text>
+<text x="646.0" y="2217" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">administrative level</text>
+<path d="M 494.0 2200 L 524.0 2200" fill="none" stroke="#546e7a" stroke-width="2.0" marker-end="url(#arrow)"/>
+<rect x="804.0" y="2172" width="232" height="56" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6" opacity="1.0"/>
+<text x="920.0" y="2199" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#1b5e20" text-anchor="middle">DISTRICT</text>
+<text x="920.0" y="2217" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">administrative level</text>
+<path d="M 768.0 2200 L 798.0 2200" fill="none" stroke="#546e7a" stroke-width="2.0" marker-end="url(#arrow)"/>
+<rect x="1078.0" y="2172" width="232" height="56" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6" opacity="1.0"/>
+<text x="1194.0" y="2199" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#1b5e20" text-anchor="middle">BLOCK</text>
+<text x="1194.0" y="2217" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">administrative level</text>
+<path d="M 1042.0 2200 L 1072.0 2200" fill="none" stroke="#546e7a" stroke-width="2.0" marker-end="url(#arrow)"/>
+<rect x="1352.0" y="2172" width="232" height="56" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6" opacity="1.0"/>
+<text x="1468.0" y="2199" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#0d47a1" text-anchor="middle">PANCHAYAT</text>
+<text x="1468.0" y="2217" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="normal" fill="#0d47a1" text-anchor="middle">boundaries pending</text>
+<path d="M 1316.0 2200 L 1346.0 2200" fill="none" stroke="#546e7a" stroke-width="2.0" marker-end="url(#arrow)"/>
+<text x="920.0" y="2262" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#263238" text-anchor="middle">User journey: search or select a Panchayat → choose forecast period → view rainfall, uncertainty and heavy-rain probability → inspect map → receive agro-meteorological advisory</text>
+<text x="920.0" y="2282" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#263238" text-anchor="middle"></text>
+<text x="920.0" y="2302" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="normal" fill="#263238" text-anchor="middle">The interface must display NOTHING until a verified forecast source and authoritative Panchayat GIS exist. No fabricated Panchayat values, no invented polygons, no simulated live data.</text>
+<rect x="62" y="2314" width="1716" height="32" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6" opacity="1.0" stroke-dasharray="6 4"/>
+<text x="920.0" y="2335" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#0d47a1" text-anchor="middle">STATUS: prototype shell only — not proof of operational forecasting capability</text>
+<line x1="40" y1="2392" x2="1800" y2="2392" stroke="#cfd8dc" stroke-width="1.2"/>
+<text x="40" y="2382" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="700" fill="#37474f" text-anchor="start">SCIENTIFIC PIVOT — what happens next</text>
+<text x="1800" y="2382" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#78909c" text-anchor="end">Task 3</text>
+<rect x="62" y="2412" width="800" height="176" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2" opacity="1.0"/>
+<text x="462" y="2440" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="700" fill="#7a5300" text-anchor="middle">FIRST ROUTE — TESTED</text>
+<text x="462" y="2464" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#7a5300" text-anchor="middle">0.25° GFS  (verified forecast semantics)</text>
+<text x="462" y="2483" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#7a5300" text-anchor="middle">↓</text>
+<text x="462" y="2502" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#7a5300" text-anchor="middle">static predictors (terrain, geometry)</text>
+<text x="462" y="2521" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#7a5300" text-anchor="middle">↓</text>
+<text x="462" y="2540" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#7a5300" text-anchor="middle">statistical downscaling</text>
+<rect x="102" y="2552" width="720" height="26" rx="5" fill="#ffebee" stroke="#c62828" stroke-width="1.6" opacity="1.0"/>
+<text x="462" y="2570" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#b71c1c" text-anchor="middle">INSUFFICIENT TRANSFERABLE SIGNAL — do not proceed</text>
+<path d="M 872 2500 L 968 2500" fill="none" stroke="#1565c0" stroke-width="3" marker-end="url(#arrowblue)"/>
+<rect x="978" y="2412" width="800" height="176" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2" opacity="1.0"/>
+<text x="1378" y="2440" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="700" fill="#7a5300" text-anchor="middle">SECOND ROUTE — TESTED 2026-09-08</text>
+<text x="1378" y="2464" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#7a5300" text-anchor="middle">ECMWF IFS 0.25°  (semantics PASS, matched JJAS 2025 slice)</text>
+<text x="1378" y="2483" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#7a5300" text-anchor="middle">↓</text>
+<text x="1378" y="2502" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#7a5300" text-anchor="middle">cell-mean MSE −32.2%  —  a genuinely better forecast</text>
+<text x="1378" y="2521" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#7a5300" text-anchor="middle">↓</text>
+<text x="1378" y="2540" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#7a5300" text-anchor="middle">within-cell term UNCHANGED (forecast-invariant)  →  R_oos −2.94%</text>
+<rect x="1018" y="2552" width="720" height="26" rx="5" fill="#ffebee" stroke="#c62828" stroke-width="1.6" opacity="1.0"/>
+<text x="1378" y="2570" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#b71c1c" text-anchor="middle">INFORMATION-VALUE GATE FAILED — do not acquire, do not train</text>
+<line x1="40" y1="2650" x2="1800" y2="2650" stroke="#cfd8dc" stroke-width="1.2"/>
+<text x="40" y="2640" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="700" fill="#37474f" text-anchor="start">SCIENTIFIC DECISION LAYER — the information bottleneck and the two remaining hypotheses</text>
+<text x="1800" y="2640" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#78909c" text-anchor="end">measured = solid · hypothesis / planned = dashed</text>
+<rect x="60" y="2672" width="520" height="640" rx="12" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.4" opacity="1.0"/>
+<rect x="60" y="2672" width="520" height="42" rx="12" fill="#37474f"/>
+<rect x="60" y="2702" width="520" height="12" fill="#37474f"/>
+<text x="78" y="2699" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start">TESTED AND FAILED</text>
+<text x="562" y="2699" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="500" fill="#b0bec5" text-anchor="end">two independent 0.25° sources</text>
+<rect x="100" y="2732" width="440" height="58" rx="7" fill="#fff8e1" stroke="#f9a825" stroke-width="1.8" opacity="1.0"/>
+<text x="320" y="2753" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="700" fill="#7a5300" text-anchor="middle">0.25° NOAA GFS</text>
+<text x="320" y="2770" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11" font-weight="normal" fill="#7a5300" text-anchor="middle">forecast semantics VERIFIED</text>
+<text x="320" y="2784" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11" font-weight="normal" fill="#7a5300" text-anchor="middle">122 runs / 854 records</text>
+<path d="M 320 2790 L 320 2810" fill="none" stroke="#546e7a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="100" y="2812" width="440" height="44" rx="7" fill="#f5f7f9" stroke="#90a4ae" stroke-width="1.8" opacity="1.0"/>
+<text x="320" y="2833" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="700" fill="#263238" text-anchor="middle">ERROR DECOMPOSITION</text>
+<text x="320" y="2850" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11" font-weight="normal" fill="#263238" text-anchor="middle">e = w + m, cross term ≡ 0</text>
+<path d="M 320 2856 L 320 2876" fill="none" stroke="#546e7a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="100" y="2878" width="440" height="44" rx="7" fill="#ffebee" stroke="#c62828" stroke-width="1.8" opacity="1.0"/>
+<text x="320" y="2899" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="700" fill="#b71c1c" text-anchor="middle">FAIL</text>
+<text x="320" y="2916" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11" font-weight="normal" fill="#b71c1c" text-anchor="middle">R_oos −2.25%  (gate: ≥10%)</text>
+<path d="M 320 2922 L 320 2942" fill="none" stroke="#546e7a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="100" y="2944" width="440" height="58" rx="7" fill="#fff8e1" stroke="#f9a825" stroke-width="1.8" opacity="1.0"/>
+<text x="320" y="2965" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="700" fill="#7a5300" text-anchor="middle">0.25° ECMWF IFS</text>
+<text x="320" y="2982" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11" font-weight="normal" fill="#7a5300" text-anchor="middle">semantics VERIFIED · matched slice</text>
+<text x="320" y="2996" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11" font-weight="normal" fill="#7a5300" text-anchor="middle">cell-mean MSE −32.2% — better forecast</text>
+<path d="M 320 3002 L 320 3022" fill="none" stroke="#546e7a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="100" y="3024" width="440" height="44" rx="7" fill="#f5f7f9" stroke="#90a4ae" stroke-width="1.8" opacity="1.0"/>
+<text x="320" y="3045" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="700" fill="#263238" text-anchor="middle">ERROR DECOMPOSITION</text>
+<text x="320" y="3062" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11" font-weight="normal" fill="#263238" text-anchor="middle">identical method, imported not rewritten</text>
+<path d="M 320 3068 L 320 3088" fill="none" stroke="#546e7a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="100" y="3090" width="440" height="44" rx="7" fill="#ffebee" stroke="#c62828" stroke-width="1.8" opacity="1.0"/>
+<text x="320" y="3111" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="700" fill="#b71c1c" text-anchor="middle">FAIL</text>
+<text x="320" y="3128" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11" font-weight="normal" fill="#b71c1c" text-anchor="middle">R_oos −2.94%  (worse, not better)</text>
+<rect x="100" y="3236" width="440" height="56" rx="7" fill="#ffebee" stroke="#c62828" stroke-width="2" opacity="1.0"/>
+<text x="320" y="3258" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#b71c1c" text-anchor="middle">within-cell MSE IDENTICAL: 83.789 mm²</text>
+<text x="320" y="3276" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="500" fill="#b71c1c" text-anchor="middle">w = y − ȳ contains no forecast term</text>
+<path d="M 580 2960 L 630 2960" fill="none" stroke="#c62828" stroke-width="3" marker-end="url(#arrowred)"/>
+<rect x="630" y="2672" width="540" height="640" rx="12" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.4" opacity="1.0"/>
+<rect x="630" y="2672" width="540" height="42" rx="12" fill="#37474f"/>
+<rect x="630" y="2702" width="540" height="12" fill="#37474f"/>
+<text x="648" y="2699" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start">INFORMATION BOTTLENECK</text>
+<text x="1152" y="2699" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="500" fill="#b0bec5" text-anchor="end">why swapping sources cannot help</text>
+<rect x="660" y="2732" width="480" height="96" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="2.2" opacity="1.0"/>
+<text x="900" y="2757" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#b71c1c" text-anchor="middle">THE BOTTLENECK</text>
+<text x="900" y="2777" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11" font-weight="normal" fill="#b71c1c" text-anchor="middle">At a FIXED 0.25° partition the within-cell branch is</text>
+<text x="900" y="2791" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11" font-weight="normal" fill="#b71c1c" text-anchor="middle">algebraically independent of the forecast. It is 31.2%</text>
+<text x="900" y="2805" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11" font-weight="normal" fill="#b71c1c" text-anchor="middle">of ECMWF total MSE and no 0.25° model can reduce it.</text>
+<text x="900" y="2856" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#263238" text-anchor="middle">TWO REMAINING HYPOTHESES</text>
+<rect x="660" y="2870" width="480" height="108" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8" opacity="1.0" stroke-dasharray="6 4"/>
+<text x="900" y="2892" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#0d47a1" text-anchor="middle">A · HIGHER-RESOLUTION NWP</text>
+<text x="900" y="2910.0" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="normal" fill="#0d47a1" text-anchor="middle">Measured ceiling from the gauge field:</text>
+<text x="900" y="2923.5" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="normal" fill="#0d47a1" text-anchor="middle">≤10.9% of total MSE reclassified at ~5.5 km</text>
+<text x="900" y="2937.0" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="normal" fill="#0d47a1" text-anchor="middle">95% CI [7.9, 13.2] — and that is an UPPER BOUND.</text>
+<text x="900" y="2950.5" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="normal" fill="#0d47a1" text-anchor="middle">65% of within-cell variance sits below 4.5 km.</text>
+<rect x="660" y="2992" width="480" height="120" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.8" opacity="1.0"/>
+<text x="900" y="3014" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20" text-anchor="middle">B · FORECAST-STATE-DEPENDENT SPREAD</text>
+<text x="900" y="3032.0" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">MEASURED, and it transfers out of sample:</text>
+<text x="900" y="3045.5" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">within-cell spread 2.39 → 21.64 mm  (9.05×)</text>
+<text x="900" y="3059.0" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">held-out Gaussian NLL +0.278 nats/obs vs constant σ</text>
+<text x="900" y="3072.5" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">SPREAD only — the point value stays unpredictable,</text>
+<text x="900" y="3086.0" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="normal" fill="#1b5e20" text-anchor="middle">and most of this is rainfall's mean–variance scaling.</text>
+<rect x="660" y="3126" width="480" height="54" rx="7" fill="#fff8e1" stroke="#f9a825" stroke-width="1.8" opacity="1.0"/>
+<text x="900" y="3147" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="700" fill="#7a5300" text-anchor="middle">B changes the PRODUCT, not the resolution:</text>
+<text x="900" y="3164" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11" font-weight="500" fill="#7a5300" text-anchor="middle">a calibrated distribution, not a sharper point value</text>
+<rect x="660" y="3194" width="480" height="98" rx="7" fill="#eceff1" stroke="#78909c" stroke-width="1.6" opacity="1.0" stroke-dasharray="5 4"/>
+<text x="900" y="3216" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="700" fill="#37474f" text-anchor="middle">NOT ESTABLISHED</text>
+<text x="900" y="3234.0" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="normal" fill="#37474f" text-anchor="middle">That the within-cell PATTERN is predictable from any</text>
+<text x="900" y="3247.5" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="normal" fill="#37474f" text-anchor="middle">atmospheric state. Terrain explains 4.6%; station offsets</text>
+<text x="900" y="3261.0" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="normal" fill="#37474f" text-anchor="middle">do not transfer across the season (0.897 → 0.641,</text>
+<text x="900" y="3274.5" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="normal" fill="#37474f" text-anchor="middle">amplitude 4.503 → 2.467 mm/day).</text>
+<path d="M 1170 2960 L 1220 2960" fill="none" stroke="#1565c0" stroke-width="3" marker-end="url(#arrowblue)"/>
+<rect x="1220" y="2672" width="560" height="664" rx="12" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.4" opacity="1.0"/>
+<rect x="1220" y="2672" width="560" height="42" rx="12" fill="#37474f"/>
+<rect x="1220" y="2702" width="560" height="12" fill="#37474f"/>
+<text x="1238" y="2699" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start">PRE-REGISTERED GATE</text>
+<text x="1762" y="2699" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="500" fill="#b0bec5" text-anchor="end">nothing downstream runs until this passes</text>
+<rect x="1250" y="2732" width="500" height="106" rx="8" fill="#fff8e1" stroke="#f9a825" stroke-width="2.2" opacity="1.0"/>
+<text x="1500" y="2756" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="700" fill="#7a5300" text-anchor="middle">NEW PRE-REGISTERED GATE</text>
+<text x="1500" y="2775.0" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11" font-weight="normal" fill="#7a5300" text-anchor="middle">A · forecast semantics   B · spatial validity</text>
+<text x="1500" y="2789.5" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11" font-weight="normal" fill="#7a5300" text-anchor="middle">C · information value    D · generalization</text>
+<text x="1500" y="2804.0" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11" font-weight="normal" fill="#7a5300" text-anchor="middle">THRESHOLD UNCHANGED:  R_oos ≥ 10% of MSE_total</text>
+<text x="1500" y="2818.5" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11" font-weight="normal" fill="#7a5300" text-anchor="middle">plus: must beat a σ = f(forecast rain) baseline</text>
+<path d="M 1500 2838 L 1500 2862" fill="none" stroke="#546e7a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1250" y="2862" width="500" height="34" rx="6" fill="#ffebee" stroke="#c62828" stroke-width="1.8" opacity="1.0"/>
+<text x="1500" y="2884" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#b71c1c" text-anchor="middle">ONLY IF PASSED — otherwise STOP</text>
+<rect x="1250" y="2916" width="500" height="56" rx="7" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.7" opacity="1.0" stroke-dasharray="6 4"/>
+<text x="1500" y="2939" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#0d47a1" text-anchor="middle">MULTI-SEASON ACQUISITION</text>
+<text x="1500" y="2957" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="500" fill="#0d47a1" text-anchor="middle">not started — 2021–2024 not downloaded</text>
+<path d="M 1500 2972 L 1500 2990" fill="none" stroke="#90a4ae" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<rect x="1250" y="2990" width="500" height="56" rx="7" fill="#ede7f6" stroke="#5e35b1" stroke-width="1.7" opacity="1.0" stroke-dasharray="6 4"/>
+<text x="1500" y="3013" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#311b92" text-anchor="middle">DIFFERENCE-AWARE GAT</text>
+<text x="1500" y="3031" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="500" fill="#311b92" text-anchor="middle">PLANNED — not justified by evidence today</text>
+<path d="M 1500 3046 L 1500 3064" fill="none" stroke="#90a4ae" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<rect x="1250" y="3064" width="500" height="56" rx="7" fill="#ede7f6" stroke="#5e35b1" stroke-width="1.7" opacity="1.0" stroke-dasharray="6 4"/>
+<text x="1500" y="3087" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#311b92" text-anchor="middle">3-COMPONENT MDN</text>
+<text x="1500" y="3105" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="500" fill="#311b92" text-anchor="middle">PLANNED — σ head has measured support (B)</text>
+<path d="M 1500 3120 L 1500 3138" fill="none" stroke="#90a4ae" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<rect x="1250" y="3138" width="500" height="56" rx="7" fill="#e0f7fa" stroke="#00838f" stroke-width="1.7" opacity="1.0" stroke-dasharray="6 4"/>
+<text x="1500" y="3161" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#004d55" text-anchor="middle">PANCHAYAT FORECAST</text>
+<text x="1500" y="3179" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="500" fill="#004d55" text-anchor="middle">future output — not produced today</text>
+<path d="M 1500 3194 L 1500 3212" fill="none" stroke="#90a4ae" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<rect x="1250" y="3212" width="500" height="56" rx="7" fill="#e0f7fa" stroke="#00838f" stroke-width="1.7" opacity="1.0" stroke-dasharray="6 4"/>
+<text x="1500" y="3235" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#004d55" text-anchor="middle">AGRO-ADVISORY</text>
+<text x="1500" y="3253" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="500" fill="#004d55" text-anchor="middle">future output — not produced today</text>
+<rect x="1250" y="3282" width="500" height="34" rx="6" fill="#eceff1" stroke="#78909c" stroke-width="1.6" opacity="1.0"/>
+<text x="1500" y="3304" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="700" fill="#37474f" text-anchor="middle">NO MODEL HAS BEEN TRAINED AT ANY POINT</text>
+<line x1="40" y1="3362" x2="1800" y2="3362" stroke="#cfd8dc"/>
+<text x="40" y="3386" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="400" fill="#78909c" text-anchor="start">Evidence: analysis/NEXT_RESEARCH_DIRECTION.md · analysis/ECMWF_GFS_COMPARISON_2025.md · analysis/spatial_information_budget.json · analysis/HIGHER_RESOLUTION_GATE_PREREGISTERED.md</text>
+<text x="1800" y="3386" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="700" fill="#c62828" text-anchor="end">No model has been trained. No synthetic data exists in this project.</text>
+</svg>

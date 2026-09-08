@@ -1,0 +1,276 @@
+{
+ "generated": "2026-09-08T12:49:30Z",
+ "split_date": "2025-08-01",
+ "alignments": {
+  "shift_0_utc_day": {
+   "meta": {
+    "name": "shift_0_utc_day",
+    "desc": "gauge date D treated as UTC day D (00Z-00Z). Naive alignment.",
+    "interval": "00:00 UTC D -> 00:00 UTC D+1 (assumed)"
+   },
+   "leads": {
+    "1": {
+     "lead": 1,
+     "n": 89914,
+     "mae": 8.812141099239211,
+     "rmse": 19.676128240332822,
+     "bias": 2.4461827396379565,
+     "corr": 0.45010035383241404,
+     "fc_spatial_sd": 11.371610641479492
+    },
+    "2": {
+     "lead": 2,
+     "n": 89177,
+     "mae": 8.624880908816108,
+     "rmse": 19.32680573539854,
+     "bias": 3.2007440242083414,
+     "corr": 0.4640336382109378,
+     "fc_spatial_sd": 11.521804809570312
+    },
+    "3": {
+     "lead": 3,
+     "n": 88440,
+     "mae": 8.684140346695264,
+     "rmse": 19.812742586817702,
+     "bias": 3.5883461934431784,
+     "corr": 0.4398675219807782,
+     "fc_spatial_sd": 11.859691619873047
+    },
+    "4": {
+     "lead": 4,
+     "n": 87703,
+     "mae": 8.503437422803428,
+     "rmse": 19.670393322812416,
+     "bias": 4.108777206534156,
+     "corr": 0.4474837854478486,
+     "fc_spatial_sd": 12.186650276184082
+    },
+    "5": {
+     "lead": 5,
+     "n": 86966,
+     "mae": 8.536296508417124,
+     "rmse": 19.873090005596342,
+     "bias": 4.018804617257351,
+     "corr": 0.44569683352009537,
+     "fc_spatial_sd": 12.414116859436035
+    },
+    "6": {
+     "lead": 6,
+     "n": 86229,
+     "mae": 8.919164082931243,
+     "rmse": 20.199335212028497,
+     "bias": 3.5665994021302323,
+     "corr": 0.43127819538851053,
+     "fc_spatial_sd": 12.877962112426758
+    },
+    "7": {
+     "lead": 7,
+     "n": 85492,
+     "mae": 8.95207852517031,
+     "rmse": 20.307574815324372,
+     "bias": 3.4021366016218733,
+     "corr": 0.4374454564424775,
+     "fc_spatial_sd": 13.025460243225098
+    }
+   },
+   "lead1": {
+    "label": "lead1_shift_0_utc_day",
+    "n_station_days": 89914,
+    "n_cell_days": 27816,
+    "n_cells": 228,
+    "obs_mean": 9.245867716393523,
+    "fc_mean": 6.799684976755566,
+    "mse_total": 387.15002253002285,
+    "mse_within": 83.22297624950146,
+    "mse_cellmean": 303.9270462805214,
+    "cross_term": 0.0,
+    "mae_total": 8.812141099239211,
+    "rmse_total": 19.676128240332822,
+    "bias_total": 2.4461827396379565,
+    "corr_total": 0.45010035383241404,
+    "mae_within_nonadditive": 3.895101490472735,
+    "mae_cellmean_nonadditive": 8.083313720624956,
+    "mse_within_persistent_insample": 9.980579984071309,
+    "mse_within_transient_insample": 73.24239626543013,
+    "mse_cell_bias_insample": 45.887295519464146,
+    "mse_cell_transient_insample": 258.03975076105723,
+    "out_of_sample": {
+     "n_train": 44957,
+     "n_test": 44957,
+     "mse_total_test": 286.2895356933788,
+     "mse_within_test": 71.4619743542553,
+     "mse_cellmean_test": 214.82756133912352,
+     "within_oos_n": 44957,
+     "within_oos_mse_before": 71.4619743542553,
+     "within_oos_mse_after": 77.14209828359593,
+     "within_oos_mse_removed": -5.680123929340624,
+     "within_oos_frac_of_total": -0.01984048741279925,
+     "cellbias_oos_n": 44957,
+     "cellbias_oos_mse_before": 214.82756133912352,
+     "cellbias_oos_mse_after": 210.25715366111527,
+     "cellbias_oos_mse_removed": 4.570407678008252,
+     "cellbias_oos_frac_of_total": 0.015964284782323444
+    },
+    "multi_gauge": {
+     "n_station_days": 84790,
+     "n_cell_days": 22692,
+     "mae": 4.130488918673965,
+     "rmse": 9.394268380844876,
+     "sd": 9.394323778600965,
+     "variance": 88.25331925718753,
+     "mean_gauges_per_cellday": 4.435971223021583
+    },
+    "cell_bias_distribution": {
+     "n_cells": 228,
+     "mean_bias": 2.1833412982035547,
+     "sd_bias": 6.901623065629225,
+     "mae_of_cell_bias": 3.388947494557579,
+     "rmse_of_cell_bias": 7.224296929477351,
+     "min_bias": -21.1469262349801,
+     "max_bias": 44.31270482097982,
+     "p10": -1.7118094300130575,
+     "p50": 0.22272882193245527,
+     "p90": 8.38847340147515,
+     "corr_cellmean_obs_vs_fc": 0.838897733536629,
+     "cells_wet_bias": 127,
+     "cells_dry_bias": 101
+    }
+   }
+  },
+  "shift_1_imd_convention": {
+   "meta": {
+    "name": "shift_1_imd_convention",
+    "desc": "gauge date D covers the 24 h ending 08:30 IST on D = 03:00 UTC D-1 -> 03:00 UTC D, matched to the GFS accumulation for UTC day D-1 (21 of 24 hours overlap).",
+    "interval": "03:00 UTC D-1 -> 03:00 UTC D (IMD/IARI convention)"
+   },
+   "leads": {
+    "1": {
+     "lead": 1,
+     "n": 89177,
+     "mae": 8.379277277245924,
+     "rmse": 18.88251465359098,
+     "bias": 2.4612778501948624,
+     "corr": 0.5045551174582673,
+     "fc_spatial_sd": 11.371610641479492
+    },
+    "2": {
+     "lead": 2,
+     "n": 88440,
+     "mae": 8.501625309041472,
+     "rmse": 18.960771094249438,
+     "bias": 3.212970232339605,
+     "corr": 0.49431245094025167,
+     "fc_spatial_sd": 11.521804809570312
+    },
+    "3": {
+     "lead": 3,
+     "n": 87703,
+     "mae": 8.591464486366535,
+     "rmse": 19.671461850983384,
+     "bias": 3.5883111164346153,
+     "corr": 0.45388214130730825,
+     "fc_spatial_sd": 11.859691619873047
+    },
+    "4": {
+     "lead": 4,
+     "n": 86966,
+     "mae": 8.546260202721953,
+     "rmse": 19.742727623878764,
+     "bias": 4.133409031626186,
+     "corr": 0.44721304359789055,
+     "fc_spatial_sd": 12.186650276184082
+    },
+    "5": {
+     "lead": 5,
+     "n": 86229,
+     "mae": 8.516575395953673,
+     "rmse": 19.699380669976208,
+     "bias": 4.0560417591099025,
+     "corr": 0.4634772033769131,
+     "fc_spatial_sd": 12.414116859436035
+    },
+    "6": {
+     "lead": 6,
+     "n": 85492,
+     "mae": 8.829625196581636,
+     "rmse": 19.852078889100294,
+     "bias": 3.6187592095851913,
+     "corr": 0.46048126604059275,
+     "fc_spatial_sd": 12.877962112426758
+    },
+    "7": {
+     "lead": 7,
+     "n": 84755,
+     "mae": 8.894682731284691,
+     "rmse": 20.044498774442392,
+     "bias": 3.4564881109274386,
+     "corr": 0.4595682523141018,
+     "fc_spatial_sd": 13.025460243225098
+    }
+   },
+   "lead1": {
+    "label": "lead1_shift_1_imd_convention",
+    "n_station_days": 89177,
+    "n_cell_days": 27588,
+    "n_cells": 228,
+    "obs_mean": 9.306034626045138,
+    "fc_mean": 6.844756775850275,
+    "mse_total": 356.5493596430781,
+    "mse_within": 83.78886636890807,
+    "mse_cellmean": 272.76049327417,
+    "cross_term": -3.263602773891665e-16,
+    "mae_total": 8.379277277245924,
+    "rmse_total": 18.88251465359098,
+    "bias_total": 2.4612778501948624,
+    "corr_total": 0.5045551174582673,
+    "mae_within_nonadditive": 3.918952767679143,
+    "mae_cellmean_nonadditive": 7.588180862044114,
+    "mse_within_persistent_insample": 10.096866759117953,
+    "mse_within_transient_insample": 73.69199960979013,
+    "mse_cell_bias_insample": 46.3980996572288,
+    "mse_cell_transient_insample": 226.36239361694123,
+    "out_of_sample": {
+     "n_train": 44220,
+     "n_test": 44957,
+     "mse_total_test": 267.61846836197884,
+     "mse_within_test": 71.4619743542553,
+     "mse_cellmean_test": 196.1564940077235,
+     "within_oos_n": 44957,
+     "within_oos_mse_before": 71.4619743542553,
+     "within_oos_mse_after": 77.49048675390208,
+     "within_oos_mse_removed": -6.028512399646772,
+     "within_oos_frac_of_total": -0.02252651857902665,
+     "cellbias_oos_n": 44957,
+     "cellbias_oos_mse_before": 196.1564940077235,
+     "cellbias_oos_mse_after": 192.64351189786527,
+     "cellbias_oos_mse_removed": 3.5129821098582283,
+     "cellbias_oos_frac_of_total": 0.013126829890927384
+    },
+    "multi_gauge": {
+     "n_station_days": 84095,
+     "n_cell_days": 22506,
+     "mae": 4.1557815680280985,
+     "rmse": 9.426153309119746,
+     "sd": 9.426209354291142,
+     "variance": 88.85342279092582,
+     "mean_gauges_per_cellday": 4.435971223021583
+    },
+    "cell_bias_distribution": {
+     "n_cells": 228,
+     "mean_bias": 2.197141133961348,
+     "sd_bias": 6.935213524073414,
+     "mae_of_cell_bias": 3.4101042071469023,
+     "rmse_of_cell_bias": 7.260417564721833,
+     "min_bias": -21.24628099725266,
+     "max_bias": 44.44793378013717,
+     "p10": -1.677700426871618,
+     "p50": 0.22508608492363255,
+     "p90": 8.449349214789295,
+     "corr_cellmean_obs_vs_fc": 0.838779960458442,
+     "cells_wet_bias": 126,
+     "cells_dry_bias": 102
+    }
+   }
+  }
+ }
+}

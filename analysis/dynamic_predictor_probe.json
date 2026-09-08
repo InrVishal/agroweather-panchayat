@@ -1,0 +1,139 @@
+{
+ "generated": "2026-09-08T14:18:05Z",
+ "script": "analysis/dynamic_predictor_probe.py",
+ "model_trained": false,
+ "question": "Does the within-cell SPREAD depend on the forecast state, out of sample?",
+ "forecast_source": "ECMWF IFS 0.25 deg, lead 1, JJAS 2025 (read-only)",
+ "split": {
+  "train": "Jun-Jul 2025",
+  "test": "Aug-Sep 2025",
+  "split_date": "2025-08-01",
+  "n_train": 44220,
+  "n_test": 44957,
+  "n_test_scored": 44957
+ },
+ "n_bins": 10,
+ "bins": [
+  {
+   "bin": 0,
+   "forecast_lo_mm": null,
+   "forecast_hi_mm": 0.458,
+   "n_train": 4374,
+   "n_test": 3418,
+   "mean_forecast_train_mm": 0.227,
+   "within_sd_train_mm": 2.393,
+   "within_sd_test_mm": 2.005,
+   "mean_abs_w_train_mm": 0.555
+  },
+  {
+   "bin": 1,
+   "forecast_lo_mm": 0.458,
+   "forecast_hi_mm": 0.923,
+   "n_train": 4429,
+   "n_test": 3184,
+   "mean_forecast_train_mm": 0.683,
+   "within_sd_train_mm": 3.292,
+   "within_sd_test_mm": 3.68,
+   "mean_abs_w_train_mm": 0.814
+  },
+  {
+   "bin": 2,
+   "forecast_lo_mm": 0.923,
+   "forecast_hi_mm": 1.457,
+   "n_train": 4431,
+   "n_test": 3606,
+   "mean_forecast_train_mm": 1.173,
+   "within_sd_train_mm": 3.849,
+   "within_sd_test_mm": 3.715,
+   "mean_abs_w_train_mm": 1.141
+  },
+  {
+   "bin": 3,
+   "forecast_lo_mm": 1.457,
+   "forecast_hi_mm": 2.251,
+   "n_train": 4446,
+   "n_test": 4131,
+   "mean_forecast_train_mm": 1.839,
+   "within_sd_train_mm": 3.444,
+   "within_sd_test_mm": 4.004,
+   "mean_abs_w_train_mm": 1.344
+  },
+  {
+   "bin": 4,
+   "forecast_lo_mm": 2.251,
+   "forecast_hi_mm": 3.357,
+   "n_train": 4419,
+   "n_test": 4072,
+   "mean_forecast_train_mm": 2.751,
+   "within_sd_train_mm": 3.745,
+   "within_sd_test_mm": 5.37,
+   "mean_abs_w_train_mm": 1.837
+  },
+  {
+   "bin": 5,
+   "forecast_lo_mm": 3.357,
+   "forecast_hi_mm": 5.287,
+   "n_train": 4426,
+   "n_test": 5242,
+   "mean_forecast_train_mm": 4.269,
+   "within_sd_train_mm": 6.448,
+   "within_sd_test_mm": 5.803,
+   "mean_abs_w_train_mm": 3.031
+  },
+  {
+   "bin": 6,
+   "forecast_lo_mm": 5.287,
+   "forecast_hi_mm": 8.377,
+   "n_train": 4425,
+   "n_test": 6355,
+   "mean_forecast_train_mm": 6.68,
+   "within_sd_train_mm": 8.566,
+   "within_sd_test_mm": 7.96,
+   "mean_abs_w_train_mm": 4.278
+  },
+  {
+   "bin": 7,
+   "forecast_lo_mm": 8.377,
+   "forecast_hi_mm": 13.435,
+   "n_train": 4425,
+   "n_test": 6593,
+   "mean_forecast_train_mm": 10.63,
+   "within_sd_train_mm": 11.146,
+   "within_sd_test_mm": 9.374,
+   "mean_abs_w_train_mm": 6.031
+  },
+  {
+   "bin": 8,
+   "forecast_lo_mm": 13.435,
+   "forecast_hi_mm": 23.178,
+   "n_train": 4421,
+   "n_test": 5159,
+   "mean_forecast_train_mm": 17.577,
+   "within_sd_train_mm": 14.071,
+   "within_sd_test_mm": 11.668,
+   "mean_abs_w_train_mm": 8.029
+  },
+  {
+   "bin": 9,
+   "forecast_lo_mm": 23.178,
+   "forecast_hi_mm": null,
+   "n_train": 4424,
+   "n_test": 3197,
+   "mean_forecast_train_mm": 42.095,
+   "within_sd_train_mm": 21.642,
+   "within_sd_test_mm": 18.222,
+   "mean_abs_w_train_mm": 13.867
+  }
+ ],
+ "constant_sigma_mm": 9.8143,
+ "state_sigma_range_mm": [
+  2.3927,
+  21.6424
+ ],
+ "state_sigma_ratio_max_over_min": 9.0453,
+ "nll_constant_sigma": 3.573739,
+ "nll_state_dependent_sigma": 3.295869,
+ "nll_improvement": 0.27787,
+ "nll_improvement_note": "positive means the forecast-conditioned spread is genuinely better calibrated on held-out data; this is a spread result only and says nothing about predicting the sign of w",
+ "variance_explained_in_w_squared": 0.022515
+}

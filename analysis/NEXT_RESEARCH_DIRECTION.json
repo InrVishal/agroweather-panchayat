@@ -1,0 +1,1031 @@
+{
+ "generated": "2026-09-08T14:25:15Z",
+ "project": "SIH26074 \u2014 Downscaling of Weather Forecast from Block Level to Panchayat Level, for Agro-Meteorological Advisory Services",
+ "document": "analysis/NEXT_RESEARCH_DIRECTION.md",
+ "phase": "spatial information-budget analysis",
+ "constraints_observed": {
+  "model_trained": false,
+  "models_explicitly_not_trained": [
+   "GAT",
+   "MDN",
+   "Ridge",
+   "XGBoost",
+   "Random Forest",
+   "CNN",
+   "Transformer"
+  ],
+  "hyperparameter_search": false,
+  "large_download": false,
+  "bytes_downloaded_this_phase": "documentation pages only (a few kB); no forecast or observation data acquired",
+  "additional_seasons_acquired": 0,
+  "synthetic_data": false,
+  "fabricated_panchayat_values": false,
+  "fabricated_boundaries": false,
+  "panchayat_polygons_used": false,
+  "reanalysis_used_as_forecast": false,
+  "gfs_cube_modified": false,
+  "ecmwf_cube_modified": false,
+  "decomposition_methodology_changed": false,
+  "r_oos_threshold_changed": false
+ },
+ "prior_results": {
+  "gfs_0p25": {
+   "forecast_semantics": "VERIFIED",
+   "lead1_mae_mm": 8.379,
+   "lead1_rmse_mm": 18.883,
+   "lead1_corr": 0.505,
+   "mse_total_mm2": 356.549,
+   "mse_within_mm2": 83.789,
+   "mse_cellmean_mm2": 272.76,
+   "r_oos_pct": -2.25,
+   "information_value_gate": "FAILED"
+  },
+  "ecmwf_ifs_0p25": {
+   "forecast_semantics": "VERIFIED",
+   "lead1_mae_mm": 8.045,
+   "lead1_rmse_mm": 16.396,
+   "lead1_corr": 0.644,
+   "mse_total_mm2": 268.83,
+   "mse_within_mm2": 83.789,
+   "mse_cellmean_mm2": 185.041,
+   "r_oos_pct": -2.94,
+   "information_value_gate": "FAILED"
+  },
+  "within_cell_identity": {
+   "gfs_mse_within_full_precision": 83.78886636890807,
+   "ecmwf_mse_within_full_precision": 83.78886636890807,
+   "reason": "w = y - ybar contains no forecast term; the forecast enters only through m = ybar - f",
+   "scope_limit": "Holds ONLY for forecasts evaluated on the SAME spatial cell partition and the same observation field. A finer-grid forecast changes the cells, so the decomposition changes and this identity does not apply to it."
+  }
+ },
+ "task1_spatial_scale": {
+  "forecast_cell_geometry_wgs84": {
+   "south": {
+    "latitude": 11.6661,
+    "cell_ns_km": 27.655,
+    "cell_ew_km": 27.259,
+    "cell_area_km2": 753.8
+   },
+   "centre": {
+    "latitude": 14.5086,
+    "cell_ns_km": 27.661,
+    "cell_ew_km": 26.948,
+    "cell_area_km2": 745.4
+   },
+   "north": {
+    "latitude": 18.3717,
+    "cell_ns_km": 27.671,
+    "cell_ew_km": 26.42,
+    "cell_area_km2": 731.1
+   }
+  },
+  "gauge_spacing_km": {
+   "n_gauges": 1054,
+   "nearest_neighbour_min": 0.0,
+   "nearest_neighbour_p25": 6.305,
+   "nearest_neighbour_median": 8.501,
+   "nearest_neighbour_mean": 8.78,
+   "nearest_neighbour_p75": 10.907,
+   "nearest_neighbour_p95": 15.303,
+   "nearest_neighbour_max": 22.634,
+   "measurement": "haversine, WGS84 mean radius, from the 1054 QC-passed gauge coordinates; measured, not assumed"
+  },
+  "administrative": {
+   "karnataka_area_km2": 191791.0,
+   "grama_panchayats": 6022,
+   "taluk_panchayats": 176,
+   "zilla_panchayats": 30,
+   "source": "CAG of India, Annual Technical Inspection Report 2019 & 2020, Chapter I (Grama Panchayats in Karnataka), sourced to RDPR Annual Report 2018-19",
+   "evidence_class": "VERIFIED ADMINISTRATIVE STATISTIC",
+   "mean_gp_area_km2": 31.848,
+   "mean_gp_equivalent_square_side_km": 5.643,
+   "forecast_cell_area_km2": 745.4,
+   "panchayats_per_025deg_cell": 23.4,
+   "area_ratio_cell_to_gp": 23.4,
+   "gauges_available": 1054,
+   "distinct_gp_codes_with_a_gauge": 969,
+   "pct_of_gps_with_a_qc_passed_gauge": 16.09,
+   "polygons_used": false,
+   "caveat": "GPs cover rural area only, so this OVERSTATES mean GP area and UNDERSTATES Panchayats per cell. No GP polygon geometry was used, fabricated, or inferred."
+  },
+  "scale_separation": "forecast cell ~745 km2 :: gauge spacing ~8.5 km :: Panchayat ~31.85 km2 \u2014 roughly an order of magnitude apart"
+ },
+ "task2_information_budget": {
+  "sample": {
+   "station_days": 89177,
+   "gauges": 737,
+   "days": 121,
+   "season": "JJAS 2025",
+   "alignment": "shift_1_imd_convention"
+  },
+  "self_check": "the 0.25 deg naive within-cell MSE reproduces the published 83.789 mm2 exactly, confirming an identical cell partition",
+  "scales": [
+   {
+    "resolution_deg": 0.25,
+    "cell_ns_km": 27.661,
+    "cell_ew_km": 26.923,
+    "cell_area_km2": 744.72,
+    "n_cells_occupied": 228,
+    "n_cell_days": 27588,
+    "n_station_days": 89177,
+    "gauges_per_occupied_cell": 3.2325,
+    "gauges_per_cellday_mean": 3.2325,
+    "gauges_per_cellday_max": 9,
+    "pct_cell_days_singleton": 18.42,
+    "pct_station_days_in_multigauge_cellday": 94.3,
+    "n_station_days_multigauge": 84095,
+    "within_mse_naive": 83.78886636890807,
+    "within_mse_multigauge": 88.85236620702914,
+    "within_variance_unbiased": 121.32101083278046,
+    "within_sd_unbiased": 11.01458173662443,
+    "within_mae_naive": 3.918952767679143,
+    "within_mae_multigauge": 4.1557815680280985,
+    "dof_multigauge": 61589
+   },
+   {
+    "resolution_deg": 0.125,
+    "cell_ns_km": 13.831,
+    "cell_ew_km": 13.461,
+    "cell_area_km2": 186.18,
+    "n_cells_occupied": 554,
+    "n_cell_days": 67034,
+    "n_station_days": 89177,
+    "gauges_per_occupied_cell": 1.3303,
+    "gauges_per_cellday_mean": 1.3303,
+    "gauges_per_cellday_max": 4,
+    "pct_cell_days_singleton": 72.2,
+    "pct_station_days_in_multigauge_cellday": 45.73,
+    "n_station_days_multigauge": 40777,
+    "within_mse_naive": 23.569708449584798,
+    "within_mse_multigauge": 51.54562352327594,
+    "within_variance_unbiased": 94.92281490351908,
+    "within_sd_unbiased": 9.742834028326618,
+    "within_mae_naive": 1.4057695361794331,
+    "within_mae_multigauge": 3.0743387185882565,
+    "dof_multigauge": 22143
+   },
+   {
+    "resolution_deg": 0.1,
+    "cell_ns_km": 11.065,
+    "cell_ew_km": 10.769,
+    "cell_area_km2": 119.16,
+    "n_cells_occupied": 632,
+    "n_cell_days": 76472,
+    "n_station_days": 89177,
+    "gauges_per_occupied_cell": 1.1661,
+    "gauges_per_cellday_mean": 1.1661,
+    "gauges_per_cellday_max": 3,
+    "pct_cell_days_singleton": 85.13,
+    "pct_station_days_in_multigauge_cellday": 27.0,
+    "n_station_days_multigauge": 24079,
+    "within_mse_naive": 18.277234292283577,
+    "within_mse_multigauge": 67.69005866036682,
+    "within_variance_unbiased": 128.28877784202854,
+    "within_sd_unbiased": 11.326463607058848,
+    "within_mae_naive": 0.9579800471570347,
+    "within_mae_multigauge": 3.547895953541379,
+    "dof_multigauge": 12705
+   },
+   {
+    "resolution_deg": 0.05,
+    "cell_ns_km": 5.532,
+    "cell_ew_km": 5.385,
+    "cell_area_km2": 29.79,
+    "n_cells_occupied": 723,
+    "n_cell_days": 87483,
+    "n_station_days": 89177,
+    "gauges_per_occupied_cell": 1.0194,
+    "gauges_per_cellday_mean": 1.0194,
+    "gauges_per_cellday_max": 2,
+    "pct_cell_days_singleton": 98.06,
+    "pct_station_days_in_multigauge_cellday": 3.8,
+    "n_station_days_multigauge": 3388,
+    "within_mse_naive": 2.0873034955810303,
+    "within_mse_multigauge": 54.94080986582927,
+    "within_variance_unbiased": 109.88161973165855,
+    "within_sd_unbiased": 10.482443404648485,
+    "within_mae_naive": 0.10450116040188583,
+    "within_mae_multigauge": 2.7506198291496373,
+    "dof_multigauge": 1694
+   },
+   {
+    "resolution_deg": 0.025,
+    "cell_ns_km": 2.766,
+    "cell_ew_km": 2.692,
+    "cell_area_km2": 7.45,
+    "n_cells_occupied": 734,
+    "n_cell_days": 88814,
+    "n_station_days": 89177,
+    "gauges_per_occupied_cell": 1.0041,
+    "gauges_per_cellday_mean": 1.0041,
+    "gauges_per_cellday_max": 2,
+    "pct_cell_days_singleton": 99.59,
+    "pct_station_days_in_multigauge_cellday": 0.81,
+    "n_station_days_multigauge": 726,
+    "within_mse_naive": 0.28282019385518126,
+    "within_mse_multigauge": 34.739747145211446,
+    "within_variance_unbiased": 69.47949429042289,
+    "within_sd_unbiased": 8.335436058804776,
+    "within_mae_naive": 0.0183497987779825,
+    "within_mae_multigauge": 2.253966949895517,
+    "dof_multigauge": 363
+   }
+  ],
+  "estimator_warning": "The 'naive' column collapses from 83.789 to 0.283 mm2 as cells shrink. This is an ARTEFACT of singleton cells, where a lone gauge's deviation from its own mean is zero by construction \u2014 not a reduction in rainfall variability. At 0.025 deg only 0.8% of station-days have any companion gauge. Do not quote that column as a finding.",
+  "gauge_density_limit": "At and below 0.10 deg this network cannot support a partition-based estimate; the partition-free semivariogram is the defensible estimator at those scales.",
+  "semivariogram": [
+   {
+    "bin_lo_km": 0.0,
+    "bin_hi_km": 2.0,
+    "mean_separation_km": 1.179,
+    "n_station_pairs": 3,
+    "n_pair_days": 363,
+    "semivariance_mm2": 69.4795,
+    "rms_difference_mm": 11.7881,
+    "mean_abs_difference_mm": 4.5079
+   },
+   {
+    "bin_lo_km": 2.0,
+    "bin_hi_km": 4.0,
+    "mean_separation_km": 3.08,
+    "n_station_pairs": 17,
+    "n_pair_days": 2057,
+    "semivariance_mm2": 49.7227,
+    "rms_difference_mm": 9.9722,
+    "mean_abs_difference_mm": 4.5466
+   },
+   {
+    "bin_lo_km": 4.0,
+    "bin_hi_km": 6.0,
+    "mean_separation_km": 5.01,
+    "n_station_pairs": 56,
+    "n_pair_days": 6776,
+    "semivariance_mm2": 124.3832,
+    "rms_difference_mm": 15.7723,
+    "mean_abs_difference_mm": 6.6223
+   },
+   {
+    "bin_lo_km": 6.0,
+    "bin_hi_km": 8.0,
+    "mean_separation_km": 7.078,
+    "n_station_pairs": 118,
+    "n_pair_days": 14278,
+    "semivariance_mm2": 115.4088,
+    "rms_difference_mm": 15.1927,
+    "mean_abs_difference_mm": 6.7067
+   },
+   {
+    "bin_lo_km": 8.0,
+    "bin_hi_km": 10.0,
+    "mean_separation_km": 9.102,
+    "n_station_pairs": 175,
+    "n_pair_days": 21175,
+    "semivariance_mm2": 124.6362,
+    "rms_difference_mm": 15.7884,
+    "mean_abs_difference_mm": 6.8487
+   },
+   {
+    "bin_lo_km": 10.0,
+    "bin_hi_km": 12.5,
+    "mean_separation_km": 11.353,
+    "n_station_pairs": 337,
+    "n_pair_days": 40777,
+    "semivariance_mm2": 135.1217,
+    "rms_difference_mm": 16.4391,
+    "mean_abs_difference_mm": 7.1782
+   },
+   {
+    "bin_lo_km": 12.5,
+    "bin_hi_km": 15.0,
+    "mean_separation_km": 13.727,
+    "n_station_pairs": 376,
+    "n_pair_days": 45496,
+    "semivariance_mm2": 108.2296,
+    "rms_difference_mm": 14.7126,
+    "mean_abs_difference_mm": 6.4921
+   },
+   {
+    "bin_lo_km": 15.0,
+    "bin_hi_km": 20.0,
+    "mean_separation_km": 17.579,
+    "n_station_pairs": 972,
+    "n_pair_days": 117612,
+    "semivariance_mm2": 138.9624,
+    "rms_difference_mm": 16.6711,
+    "mean_abs_difference_mm": 7.1943
+   },
+   {
+    "bin_lo_km": 20.0,
+    "bin_hi_km": 25.0,
+    "mean_separation_km": 22.641,
+    "n_station_pairs": 1248,
+    "n_pair_days": 151008,
+    "semivariance_mm2": 166.2066,
+    "rms_difference_mm": 18.2322,
+    "mean_abs_difference_mm": 8.0145
+   },
+   {
+    "bin_lo_km": 25.0,
+    "bin_hi_km": 30.0,
+    "mean_separation_km": 27.525,
+    "n_station_pairs": 1397,
+    "n_pair_days": 169037,
+    "semivariance_mm2": 157.8959,
+    "rms_difference_mm": 17.7705,
+    "mean_abs_difference_mm": 7.8376
+   },
+   {
+    "bin_lo_km": 30.0,
+    "bin_hi_km": 40.0,
+    "mean_separation_km": 35.153,
+    "n_station_pairs": 3296,
+    "n_pair_days": 398816,
+    "semivariance_mm2": 192.3895,
+    "rms_difference_mm": 19.6158,
+    "mean_abs_difference_mm": 8.7225
+   },
+   {
+    "bin_lo_km": 40.0,
+    "bin_hi_km": 50.0,
+    "mean_separation_km": 45.084,
+    "n_station_pairs": 3950,
+    "n_pair_days": 477950,
+    "semivariance_mm2": 218.1597,
+    "rms_difference_mm": 20.8883,
+    "mean_abs_difference_mm": 9.2827
+   },
+   {
+    "bin_lo_km": 50.0,
+    "bin_hi_km": 65.0,
+    "mean_separation_km": 57.618,
+    "n_station_pairs": 6793,
+    "n_pair_days": 821953,
+    "semivariance_mm2": 247.3032,
+    "rms_difference_mm": 22.2397,
+    "mean_abs_difference_mm": 9.9262
+   },
+   {
+    "bin_lo_km": 65.0,
+    "bin_hi_km": 80.0,
+    "mean_separation_km": 72.564,
+    "n_station_pairs": 7880,
+    "n_pair_days": 953480,
+    "semivariance_mm2": 270.0768,
+    "rms_difference_mm": 23.2412,
+    "mean_abs_difference_mm": 10.4556
+   },
+   {
+    "bin_lo_km": 80.0,
+    "bin_hi_km": 100.0,
+    "mean_separation_km": 90.116,
+    "n_station_pairs": 11479,
+    "n_pair_days": 1388959,
+    "semivariance_mm2": 303.9986,
+    "rms_difference_mm": 24.6576,
+    "mean_abs_difference_mm": 11.237
+   }
+  ],
+  "anchored_semivariogram": [
+   {
+    "band_lo_km": 0.0,
+    "band_hi_km": 5.0,
+    "mean_separation_km": 3.677,
+    "n_station_pairs": 26,
+    "n_pair_days": 3146,
+    "semivariance_mm2": 116.3597,
+    "rms_difference_mm": 15.2551,
+    "mean_abs_difference_mm": 6.8263
+   },
+   {
+    "band_lo_km": 5.0,
+    "band_hi_km": 10.0,
+    "mean_separation_km": 8.084,
+    "n_station_pairs": 45,
+    "n_pair_days": 5445,
+    "semivariance_mm2": 187.6508,
+    "rms_difference_mm": 19.3727,
+    "mean_abs_difference_mm": 8.9148
+   },
+   {
+    "band_lo_km": 10.0,
+    "band_hi_km": 15.0,
+    "mean_separation_km": 12.599,
+    "n_station_pairs": 61,
+    "n_pair_days": 7381,
+    "semivariance_mm2": 175.4583,
+    "rms_difference_mm": 18.7328,
+    "mean_abs_difference_mm": 9.5633
+   },
+   {
+    "band_lo_km": 15.0,
+    "band_hi_km": 25.0,
+    "mean_separation_km": 20.643,
+    "n_station_pairs": 203,
+    "n_pair_days": 24563,
+    "semivariance_mm2": 230.749,
+    "rms_difference_mm": 21.4825,
+    "mean_abs_difference_mm": 10.4286
+   },
+   {
+    "band_lo_km": 25.0,
+    "band_hi_km": 40.0,
+    "mean_separation_km": 32.674,
+    "n_station_pairs": 398,
+    "n_pair_days": 48158,
+    "semivariance_mm2": 221.5162,
+    "rms_difference_mm": 21.0483,
+    "mean_abs_difference_mm": 9.9553
+   }
+  ],
+  "anchored_meta": {
+   "n_anchor_gauges": 49,
+   "n_gauges_in_sample": 737,
+   "bands_km": [
+    [
+     0.0,
+     5.0
+    ],
+    [
+     5.0,
+     10.0
+    ],
+    [
+     10.0,
+     15.0
+    ],
+    [
+     15.0,
+     25.0
+    ],
+    [
+     25.0,
+     40.0
+    ]
+   ],
+   "method": "gauges with at least one partner in every distance band; the same anchors contribute to every band, so lags are geographically comparable"
+  },
+  "ratio_profiles": {
+   "primary": {
+    "bands": [
+     [
+      0.0,
+      5.0
+     ],
+     [
+      5.0,
+      10.0
+     ],
+     [
+      10.0,
+      15.0
+     ],
+     [
+      15.0,
+      25.0
+     ],
+     [
+      25.0,
+      40.0
+     ]
+    ],
+    "meta": {
+     "n_anchor_gauges": 49,
+     "n_gauges_in_sample": 737,
+     "n_days": 121,
+     "n_bootstrap": 400,
+     "bootstrap_unit": "day (whole-day resampling, because pairs sharing a day are driven by the same weather and are not independent)"
+    },
+    "profile": [
+     {
+      "band_lo_km": 0.0,
+      "band_hi_km": 5.0,
+      "mean_separation_km": 3.677,
+      "n_pair_days": 3146,
+      "semivariance_mm2": 116.3597,
+      "ratio_to_longest_band": 0.5253,
+      "ratio_ci95": [
+       0.4282,
+       0.6605
+      ]
+     },
+     {
+      "band_lo_km": 5.0,
+      "band_hi_km": 10.0,
+      "mean_separation_km": 8.084,
+      "n_pair_days": 5445,
+      "semivariance_mm2": 187.6508,
+      "ratio_to_longest_band": 0.8471,
+      "ratio_ci95": [
+       0.7322,
+       0.9837
+      ]
+     },
+     {
+      "band_lo_km": 10.0,
+      "band_hi_km": 15.0,
+      "mean_separation_km": 12.599,
+      "n_pair_days": 7381,
+      "semivariance_mm2": 175.4583,
+      "ratio_to_longest_band": 0.7921,
+      "ratio_ci95": [
+       0.7103,
+       0.8753
+      ]
+     },
+     {
+      "band_lo_km": 15.0,
+      "band_hi_km": 25.0,
+      "mean_separation_km": 20.643,
+      "n_pair_days": 24563,
+      "semivariance_mm2": 230.749,
+      "ratio_to_longest_band": 1.0417,
+      "ratio_ci95": [
+       0.9693,
+       1.1304
+      ]
+     },
+     {
+      "band_lo_km": 25.0,
+      "band_hi_km": 40.0,
+      "mean_separation_km": 32.674,
+      "n_pair_days": 48158,
+      "semivariance_mm2": 221.5162,
+      "ratio_to_longest_band": 1.0,
+      "ratio_ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    ]
+   },
+   "wide_bands": {
+    "bands": [
+     [
+      0.0,
+      6.0
+     ],
+     [
+      6.0,
+      12.0
+     ],
+     [
+      12.0,
+      20.0
+     ],
+     [
+      20.0,
+      35.0
+     ]
+    ],
+    "meta": {
+     "n_anchor_gauges": 118,
+     "n_gauges_in_sample": 737,
+     "n_days": 121,
+     "n_bootstrap": 400,
+     "bootstrap_unit": "day (whole-day resampling, because pairs sharing a day are driven by the same weather and are not independent)"
+    },
+    "profile": [
+     {
+      "band_lo_km": 0.0,
+      "band_hi_km": 6.0,
+      "mean_separation_km": 4.543,
+      "n_pair_days": 7986,
+      "semivariance_mm2": 113.2855,
+      "ratio_to_longest_band": 0.6202,
+      "ratio_ci95": [
+       0.539,
+       0.7317
+      ]
+     },
+     {
+      "band_lo_km": 6.0,
+      "band_hi_km": 12.0,
+      "mean_separation_km": 9.447,
+      "n_pair_days": 13915,
+      "semivariance_mm2": 145.5899,
+      "ratio_to_longest_band": 0.7971,
+      "ratio_ci95": [
+       0.7117,
+       0.9022
+      ]
+     },
+     {
+      "band_lo_km": 12.0,
+      "band_hi_km": 20.0,
+      "mean_separation_km": 16.324,
+      "n_pair_days": 31460,
+      "semivariance_mm2": 184.6149,
+      "ratio_to_longest_band": 1.0108,
+      "ratio_ci95": [
+       0.9441,
+       1.0809
+      ]
+     },
+     {
+      "band_lo_km": 20.0,
+      "band_hi_km": 35.0,
+      "mean_separation_km": 27.658,
+      "n_pair_days": 98978,
+      "semivariance_mm2": 182.6475,
+      "ratio_to_longest_band": 1.0,
+      "ratio_ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "task3_required_resolution": {
+  "reference_cell_side_km": 27.66,
+  "measured_within_cell_mse_mm2": 83.7889,
+  "reference_total_mse_mm2": 268.83,
+  "reference_total_mse_source": "ECMWF IFS 0.25 deg lead-1, JJAS 2025 (analysis/ECMWF_ERROR_DECOMPOSITION_2025.json)",
+  "interpretation": "UPPER BOUND on the within-cell MSE a finer forecast grid could reclassify as resolved. Not an achievable skill figure, and not comparable to R_oos.",
+  "by_cell_side": [
+   {
+    "cell_side_km": 27.66,
+    "mean_intra_cell_separation_km": 14.423,
+    "below_shortest_measured_lag": false,
+    "ratio_to_reference": 1.0,
+    "ratio_ci95": [
+     1.0,
+     1.0
+    ],
+    "projected_within_cell_mse_mm2": 83.789,
+    "projected_within_cell_mse_ci95": [
+     83.789,
+     83.789
+    ],
+    "within_cell_mse_reclassified_mm2": 0.0,
+    "pct_of_reference_total_mse": 0.0,
+    "pct_of_reference_total_mse_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "cell_side_km": 13.83,
+    "mean_intra_cell_separation_km": 7.212,
+    "below_shortest_measured_lag": false,
+    "ratio_to_reference": 0.753,
+    "ratio_ci95": [
+     0.6963,
+     0.8195
+    ],
+    "projected_within_cell_mse_mm2": 63.095,
+    "projected_within_cell_mse_ci95": [
+     58.34,
+     68.661
+    ],
+    "within_cell_mse_reclassified_mm2": 20.694,
+    "pct_of_reference_total_mse": 7.698,
+    "pct_of_reference_total_mse_ci95": [
+     5.627,
+     9.467
+    ]
+   },
+   {
+    "cell_side_km": 11.06,
+    "mean_intra_cell_separation_km": 5.769,
+    "below_shortest_measured_lag": false,
+    "ratio_to_reference": 0.6977,
+    "ratio_ci95": [
+     0.6324,
+     0.7763
+    ],
+    "projected_within_cell_mse_mm2": 58.462,
+    "projected_within_cell_mse_ci95": [
+     52.987,
+     65.041
+    ],
+    "within_cell_mse_reclassified_mm2": 25.327,
+    "pct_of_reference_total_mse": 9.421,
+    "pct_of_reference_total_mse_ci95": [
+     6.974,
+     11.458
+    ]
+   },
+   {
+    "cell_side_km": 5.53,
+    "mean_intra_cell_separation_km": 2.884,
+    "below_shortest_measured_lag": true,
+    "ratio_to_reference": 0.6509,
+    "ratio_ci95": [
+     0.5758,
+     0.7472
+    ],
+    "projected_within_cell_mse_mm2": 54.542,
+    "projected_within_cell_mse_ci95": [
+     48.245,
+     62.61
+    ],
+    "within_cell_mse_reclassified_mm2": 29.247,
+    "pct_of_reference_total_mse": 10.879,
+    "pct_of_reference_total_mse_ci95": [
+     7.878,
+     13.222
+    ]
+   },
+   {
+    "cell_side_km": 2.77,
+    "mean_intra_cell_separation_km": 1.442,
+    "below_shortest_measured_lag": true,
+    "ratio_to_reference": 0.6509,
+    "ratio_ci95": [
+     0.5758,
+     0.7472
+    ],
+    "projected_within_cell_mse_mm2": 54.542,
+    "projected_within_cell_mse_ci95": [
+     48.245,
+     62.61
+    ],
+    "within_cell_mse_reclassified_mm2": 29.247,
+    "pct_of_reference_total_mse": 10.879,
+    "pct_of_reference_total_mse_ci95": [
+     7.878,
+     13.222
+    ]
+   }
+  ],
+  "headline": {
+   "max_reclassifiable_at_5p5km_pct_of_total_mse": 10.88,
+   "ci95": [
+    7.88,
+    13.22
+   ],
+   "is_upper_bound": true,
+   "upper_bound_reason": "assumes a forecast resolves PERFECTLY every scale between its grid spacing and 27.7 km; real models resolve considerably less than their grid spacing",
+   "within_cell_variance_below_4p5km_mm2": 54.542,
+   "within_cell_variance_below_4p5km_pct_of_current_within_cell": 65.1,
+   "diminishing_returns": "0.125 deg already captures 7.70 of the 10.88 percentage points; 0.10 -> 0.05 deg adds only ~1.5 pp"
+  }
+ },
+ "task4_scale_distinction": {
+  "observation_scale": "where gauges physically are: median 8.50 km apart, 969 of 6022 GPs covered. NOT a gridded truth field.",
+  "forecast_grid_scale": "the NWP model's own mesh, read from the file. NOT its effective resolution, which is coarser.",
+  "administrative_scale": "a legal boundary, mean 31.85 km2. NOT a meteorological scale.",
+  "critical_warning": "A 0.05 deg aggregation of this gauge network is NOT 0.05 deg ground truth. And refining the forecast grid RELOCATES the boundary between resolved and unresolved error; it does not by itself reduce total error, because finer cell means are harder to predict and MSE_cellmean would rise as MSE_within falls."
+ },
+ "task5_candidate_sources": {
+  "VERIFIED_FACT": [
+   {
+    "source": "ECMWF open data",
+    "resolution": "0.25 deg only",
+    "note": "9 km HRES requires a Real-time Dissemination Service Agreement; the ECMWF-hosted endpoint keeps only the most recent 12 runs (~2-3 days)",
+    "licence": "CC-BY-4.0"
+   },
+   {
+    "source": "ECMWF via AWS Open Data (ecmwf-forecasts.s3.amazonaws.com)",
+    "resolution": "0.25 deg",
+    "note": "retains far more history than the ECMWF-hosted rolling archive \u2014 this project retrieved all 122 JJAS 2025 runs from it in Sept 2026"
+   },
+   {
+    "source": "NCMRWF NCUM-R",
+    "resolution": "4.4 km",
+    "note": "regional Unified Model, operational since 2012, domain ~6S-41N / 62-106E, run to 3 days; covers Karnataka",
+    "status": "resolution and domain VERIFIED; archive access NOT verified"
+   },
+   {
+    "source": "IMDAA / NGFS (rds.ncmrwf.gov.in)",
+    "resolution": "12 km (IMDAA)",
+    "note": "REANALYSIS \u2014 excluded by project rule. A reanalysis is not a forecast.",
+    "admissible": false
+   },
+   {
+    "source": "Karnataka administrative statistics",
+    "note": "6,022 Grama Panchayats \u2014 CAG of India ATIR 2019 & 2020 Chapter I"
+   }
+  ],
+  "POTENTIAL_CANDIDATE": [
+   {
+    "source": "NCMRWF NCUM-R",
+    "native_resolution_km": 4.4,
+    "type": "regional deterministic NWP",
+    "global_or_regional": "regional",
+    "operational": true,
+    "resolves_panchayat_scale": "plausibly \u2014 4.4 km vs 5.64 km mean GP side",
+    "unknown": [
+     "whether archived past FORECAST runs are downloadable",
+     "registration and licence terms",
+     "precipitation accumulation semantics",
+     "whether run/valid/lead metadata is exposed"
+    ],
+    "priority": 1
+   },
+   {
+    "source": "IMD Mausamgram / Gram Panchayat-level forecast",
+    "native_resolution_km": "reported 6 km \u2014 UNVERIFIED (secondary reporting)",
+    "type": "operational service",
+    "operational": true,
+    "note": "IMD + Ministry of Panchayati Raj launched GP-level forecasts on 2024-10-24 for ~2.5 lakh GPs via Mausamgram and Meri Panchayat. This is the INCUMBENT system for exactly this problem statement.",
+    "unknown": [
+     "underlying model and true resolution",
+     "dynamical downscaling vs statistical post-processing",
+     "whether any archive exists",
+     "programmatic retrievability"
+    ],
+    "priority": 2,
+    "role": "likely a BENCHMARK TO BEAT rather than a data source"
+   },
+   {
+    "source": "ECMWF HRES 9 km",
+    "native_resolution_km": 9,
+    "type": "global deterministic",
+    "operational": true,
+    "note": "same semantics and parser as the verified ECMWF path",
+    "unknown": [
+     "licensed dissemination agreement required"
+    ],
+    "caveat": "a 9 km grid's ceiling sits below the 0.10 deg row (~9.4%), i.e. likely BELOW the gate before the experiment even starts",
+    "priority": 3
+   },
+   {
+    "source": "ECMWF AIFS",
+    "native_resolution_km": "0.25 deg",
+    "admissible": false,
+    "reason": "0.25 deg \u2014 fails gate B2; a third 0.25 deg swap is ruled out"
+   }
+  ],
+  "UNKNOWN_NEEDS_VERIFICATION": [
+   "Whether ANY freely accessible archive of past convection-permitting forecast runs covering Karnataka exists. This single question decides Hypothesis A's feasibility and is unresolved. ncmrwf.gov.in refused connection this session; rds.ncmrwf.gov.in needs interactive login to enumerate holdings.",
+   "Whether IMD's GP-level product should be treated as a benchmark to beat, which would reframe the project's contribution.",
+   "IndiaWeatherBench (arXiv 2509.00653) \u2014 likely IMDAA-based (reanalysis, therefore excluded as a forecast source), but may document access routes."
+  ]
+ },
+ "task6_gate": {
+  "document": "analysis/HIGHER_RESOLUTION_GATE_PREREGISTERED.md",
+  "git_commit": "38a3dc7",
+  "pre_registered_before_data": true,
+  "threshold": "R_oos >= 10% of MSE_total",
+  "threshold_changed": false,
+  "threshold_note": "The measured ceiling of 10.88% sits just above the threshold. The threshold is NOT moved in either direction \u2014 arguing to lower it because the ceiling is close, or raise it because the ceiling is optimistic, would both be reasoning backwards from a number measured after the threshold was set.",
+  "sections": {
+   "A_semantics": 11,
+   "B_spatial": 5,
+   "C_information_value": 6,
+   "D_generalization": 5
+  },
+  "new_requirement_C4": "any state-dependent SPREAD claim must beat BOTH a constant sigma AND a sigma that is a smooth function of forecast rainfall alone, out of sample, in NLL and CRPS \u2014 because rainfall's mean-variance scaling supplies the latter free",
+  "sequencing": [
+   "small semantic probe (MB)",
+   "matched one-season slice",
+   "decomposition",
+   "multi-season ONLY on a pass"
+  ]
+ },
+ "task7_dynamic_predictor": {
+  "question": "Does the within-cell SPREAD depend on the forecast state, out of sample?",
+  "model_trained": false,
+  "method": "10 quantile bins of ECMWF lead-1 forecast rainfall; bin edges and per-bin within-cell spread estimated on Jun-Jul ONLY and applied unchanged to Aug-Sep; scored by Gaussian NLL",
+  "split": {
+   "train": "Jun-Jul 2025",
+   "test": "Aug-Sep 2025",
+   "split_date": "2025-08-01",
+   "n_train": 44220,
+   "n_test": 44957,
+   "n_test_scored": 44957
+  },
+  "constant_sigma_mm": 9.8143,
+  "state_sigma_range_mm": [
+   2.3927,
+   21.6424
+  ],
+  "state_sigma_ratio": 9.0453,
+  "nll_constant": 3.573739,
+  "nll_state_dependent": 3.295869,
+  "nll_improvement_nats_per_obs": 0.27787,
+  "r2_of_sigma2_against_individual_w2": 0.022515,
+  "bins": [
+   {
+    "bin": 0,
+    "forecast_lo_mm": null,
+    "forecast_hi_mm": 0.458,
+    "n_train": 4374,
+    "n_test": 3418,
+    "mean_forecast_train_mm": 0.227,
+    "within_sd_train_mm": 2.393,
+    "within_sd_test_mm": 2.005,
+    "mean_abs_w_train_mm": 0.555
+   },
+   {
+    "bin": 1,
+    "forecast_lo_mm": 0.458,
+    "forecast_hi_mm": 0.923,
+    "n_train": 4429,
+    "n_test": 3184,
+    "mean_forecast_train_mm": 0.683,
+    "within_sd_train_mm": 3.292,
+    "within_sd_test_mm": 3.68,
+    "mean_abs_w_train_mm": 0.814
+   },
+   {
+    "bin": 2,
+    "forecast_lo_mm": 0.923,
+    "forecast_hi_mm": 1.457,
+    "n_train": 4431,
+    "n_test": 3606,
+    "mean_forecast_train_mm": 1.173,
+    "within_sd_train_mm": 3.849,
+    "within_sd_test_mm": 3.715,
+    "mean_abs_w_train_mm": 1.141
+   },
+   {
+    "bin": 3,
+    "forecast_lo_mm": 1.457,
+    "forecast_hi_mm": 2.251,
+    "n_train": 4446,
+    "n_test": 4131,
+    "mean_forecast_train_mm": 1.839,
+    "within_sd_train_mm": 3.444,
+    "within_sd_test_mm": 4.004,
+    "mean_abs_w_train_mm": 1.344
+   },
+   {
+    "bin": 4,
+    "forecast_lo_mm": 2.251,
+    "forecast_hi_mm": 3.357,
+    "n_train": 4419,
+    "n_test": 4072,
+    "mean_forecast_train_mm": 2.751,
+    "within_sd_train_mm": 3.745,
+    "within_sd_test_mm": 5.37,
+    "mean_abs_w_train_mm": 1.837
+   },
+   {
+    "bin": 5,
+    "forecast_lo_mm": 3.357,
+    "forecast_hi_mm": 5.287,
+    "n_train": 4426,
+    "n_test": 5242,
+    "mean_forecast_train_mm": 4.269,
+    "within_sd_train_mm": 6.448,
+    "within_sd_test_mm": 5.803,
+    "mean_abs_w_train_mm": 3.031
+   },
+   {
+    "bin": 6,
+    "forecast_lo_mm": 5.287,
+    "forecast_hi_mm": 8.377,
+    "n_train": 4425,
+    "n_test": 6355,
+    "mean_forecast_train_mm": 6.68,
+    "within_sd_train_mm": 8.566,
+    "within_sd_test_mm": 7.96,
+    "mean_abs_w_train_mm": 4.278
+   },
+   {
+    "bin": 7,
+    "forecast_lo_mm": 8.377,
+    "forecast_hi_mm": 13.435,
+    "n_train": 4425,
+    "n_test": 6593,
+    "mean_forecast_train_mm": 10.63,
+    "within_sd_train_mm": 11.146,
+    "within_sd_test_mm": 9.374,
+    "mean_abs_w_train_mm": 6.031
+   },
+   {
+    "bin": 8,
+    "forecast_lo_mm": 13.435,
+    "forecast_hi_mm": 23.178,
+    "n_train": 4421,
+    "n_test": 5159,
+    "mean_forecast_train_mm": 17.577,
+    "within_sd_train_mm": 14.071,
+    "within_sd_test_mm": 11.668,
+    "mean_abs_w_train_mm": 8.029
+   },
+   {
+    "bin": 9,
+    "forecast_lo_mm": 23.178,
+    "forecast_hi_mm": null,
+    "n_train": 4424,
+    "n_test": 3197,
+    "mean_forecast_train_mm": 42.095,
+    "within_sd_train_mm": 21.642,
+    "within_sd_test_mm": 18.222,
+    "mean_abs_w_train_mm": 13.867
+   }
+  ],
+  "verdict": "SUPPORTED FOR SPREAD, NOT ESTABLISHED FOR PATTERN",
+  "interpretation": "The within-cell SPREAD is strongly forecast-dependent and transfers out of sample (9.05x range, +0.278 nats/obs). The within-cell POINT VALUE remains unpredictable (R^2 0.0225 against individual w^2; R_oos unchanged at -2.94%).",
+  "honest_caveat": "Most of this effect is probably rainfall's mean-variance scaling, not atmospheric insight: precipitation is non-negative and right-skewed, so variance rises with the mean almost mechanically. Gate C4 exists precisely to test that."
+ },
+ "task8_gat_mdn_status": {
+  "status": "PLANNED ARCHITECTURE \u2014 NOT VALIDATED, NOT TRAINED",
+  "gat_justified": false,
+  "gat_reason": "the GAT predicts within-cell PATTERN, and nothing has established that the pattern is predictable: terrain reaches R^2 0.0455, station offsets do not transfer across the season, and terrain x flow interactions previously failed permutation tests",
+  "mdn_sigma_head_supported": "PROMISING, NOT YET PASSED \u2014 see task7 and gate C4",
+  "statement": "The model is not yet justified for training because the required information pathway has not passed the information-value gate."
+ },
+ "decision": {
+  "primary_next_step": "B \u2014 INVESTIGATE FORECAST-STATE-DEPENDENT SUB-GRID INFORMATION (distributional), with A pursued only as a cheap bounded probe",
+  "choice": "C \u2014 BOTH, WITH B CLEARLY PRIMARY",
+  "rationale": "B has a MEASURED, out-of-sample, transferable positive result (+0.278 nats/obs) obtainable from data already held, at zero acquisition cost. A has a MEASURED CEILING of 10.88% of total MSE that is an upper bound, straddles the gate, and depends on an archive whose existence is unverified.",
+  "stop_swapping_0p25_sources": true,
+  "adopt_ecmwf_as_baseline": true
+ }
+}
