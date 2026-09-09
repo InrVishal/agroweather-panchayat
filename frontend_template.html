@@ -1,0 +1,1151 @@
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IMD Rainfall Field Instrument</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#070a0c; --panel:rgba(11,16,19,.88); --panel2:rgba(14,20,23,.94);
+  --rule:rgba(150,180,175,.14); --rule2:rgba(150,180,175,.07);
+  --ink:#e8eeeb; --ink2:#93a49f; --ink3:#5b6b67; --ink4:#3d4a47;
+  --ochre:#d9a520; --rust:#c2562a; --ice:#6fa8bd; --sage:#7fae7a;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,Segoe UI,sans-serif;
+  --cond:'IBM Plex Sans Condensed','IBM Plex Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--void);color:var(--ink);font-family:var(--sans);
+  font-size:13px;line-height:1.45;overflow:hidden;-webkit-font-smoothing:antialiased}
+.mi{font-family:var(--cond);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink3);font-weight:600}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ============ shell ============ */
+#app{position:absolute;inset:0;display:flex;flex-direction:column}
+#mid{position:relative;flex:1;min-height:0;display:flex}
+#stage{position:relative;flex:1;min-width:0;min-height:0;overflow:hidden}
+canvas#gl{display:block;width:100%;height:100%;touch-action:none}
+
+/* ============ status banner ============ */
+#banner{position:relative;z-index:60;flex:none;display:flex;background:#15100c;
+  border-bottom:1px solid rgba(217,165,32,.28)}
+#banner .hz{width:5px;flex:none;
+  background:repeating-linear-gradient(135deg,var(--ochre) 0 6px,#15100c 6px 12px)}
+#banner .in{flex:1;min-width:0;padding:9px 18px 10px;display:flex;gap:8px 26px;
+  flex-wrap:wrap;align-items:baseline}
+#banner .t{font-family:var(--cond);font-size:11px;letter-spacing:.19em;text-transform:uppercase;
+  color:var(--ochre);font-weight:700;white-space:nowrap}
+#banner .m{margin:0;font-size:12.5px;color:#ded6c6;max-width:118ch;line-height:1.5}
+#banner .m b{color:#fff;font-weight:600}
+#banner .neg{color:var(--ochre);font-weight:600}
+
+/* ============ floating overlays ============ */
+.ov{position:absolute;z-index:20}
+.pnl{background:var(--panel);border:1px solid var(--rule);backdrop-filter:blur(9px);
+  -webkit-backdrop-filter:blur(9px)}
+
+#tl{top:14px;left:14px;pointer-events:none}
+#yr{font-family:var(--mono);font-size:52px;font-weight:500;letter-spacing:-.03em;
+  line-height:.94;color:var(--ink);text-shadow:0 2px 22px rgba(0,0,0,.8)}
+#yrrow{display:flex;gap:8px;align-items:center;margin-top:8px}
+#chip{padding:2px 9px;border:1px solid var(--rule);font-family:var(--cond);font-size:9px;
+  letter-spacing:.17em;text-transform:uppercase;font-weight:600}
+#chip.test{color:var(--ochre);border-color:rgba(217,165,32,.45);background:rgba(217,165,32,.1)}
+#chip.train{color:var(--ink3)}
+#src{margin-top:9px;max-width:250px}
+#src .mi{display:block;margin-bottom:2px}
+#src p{margin:0;font-size:11px;color:var(--ink2);line-height:1.5}
+#src em{color:var(--rust);font-style:normal;font-weight:600}
+
+#tr{top:14px;right:14px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.grp{display:flex;gap:0}
+.btn{font-family:var(--cond);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+  font-weight:600;background:var(--panel);color:var(--ink2);border:1px solid var(--rule);
+  padding:7px 11px;cursor:pointer;white-space:nowrap;backdrop-filter:blur(9px);
+  -webkit-backdrop-filter:blur(9px);transition:color .13s,border-color .13s,background .13s}
+.grp .btn+.btn{border-left:0}
+.btn:hover{color:var(--ink);border-color:var(--ink4)}
+/* visible keyboard focus on every interactive control */
+.btn:focus-visible,#bc .step:focus-visible,#close:focus-visible,#slider:focus-visible{
+  outline:2px solid var(--ochre);outline-offset:2px;color:var(--ink)}
+.btn:focus,#bc .step:focus,#close:focus{color:var(--ink)}
+.btn.on{color:var(--ochre);border-color:rgba(217,165,32,.5);background:rgba(217,165,32,.13)}
+.btn.aid.on{color:var(--rust);border-color:rgba(194,86,42,.55);background:rgba(194,86,42,.13)}
+#aidnote{max-width:214px;padding:7px 10px;font-size:10.5px;color:#c4b0a4;line-height:1.5;
+  text-align:right;border-color:rgba(194,86,42,.4);background:rgba(194,86,42,.1);display:none}
+#aidnote.show{display:block}
+
+#bl{left:14px;bottom:14px;pointer-events:none;width:230px}
+#bl .mi{display:block}
+#ramp{height:10px;margin:6px 0 3px;border:1px solid var(--rule)}
+#ticks{position:relative;height:13px}
+#ticks span{position:absolute;top:0;font-family:var(--mono);font-size:9.5px;color:var(--ink3);
+  transform:translateX(-50%);white-space:nowrap}
+#ticks span:before{content:'';position:absolute;left:50%;top:-4px;width:1px;height:3px;
+  background:rgba(150,180,175,.4)}
+#scalenote{margin-top:3px;font-size:9.5px;color:var(--ink4);letter-spacing:.02em}
+#keys{margin-top:11px;display:flex;flex-direction:column;gap:5px}
+.key{display:flex;gap:7px;align-items:center;font-size:10.5px;color:var(--ink2)}
+.key i{flex:none;width:15px;height:0;border-top:1px solid;display:block}
+.key .sw{flex:none;width:15px;height:9px;display:block}
+
+#br{right:14px;bottom:14px;text-align:right;pointer-events:none}
+#compass{width:52px;height:52px;margin-left:auto;position:relative}
+#geo{margin-top:7px;font-family:var(--mono);font-size:10px;color:var(--ink3);line-height:1.55}
+
+#bc{left:50%;transform:translateX(-50%);bottom:14px;z-index:25}
+#bc .in{display:flex;align-items:center;gap:11px;padding:8px 12px}
+#bc .step{font-family:var(--mono);font-size:13px;background:transparent;border:1px solid var(--rule);
+  color:var(--ink2);width:26px;height:26px;cursor:pointer;line-height:1;padding:0}
+#bc .step:hover{color:var(--ink);border-color:var(--ink4)}
+#slider{width:330px;accent-color:var(--ochre);height:3px}
+#bc .ends{font-family:var(--mono);font-size:10.5px;color:var(--ink3)}
+
+/* hover tooltip */
+#tip{position:absolute;z-index:30;pointer-events:none;opacity:0;transition:opacity .12s;
+  padding:7px 10px;min-width:150px}
+#tip.on{opacity:1}
+#tip .n{font-family:var(--cond);font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.25}
+#tip .r{display:flex;justify-content:space-between;gap:14px;margin-top:4px;
+  font-family:var(--mono);font-size:10.5px}
+#tip .r span:first-child{color:var(--ink3)}
+#tip .r span:last-child{color:var(--ink)}
+
+/* ============ inspector ============ */
+#insp{position:absolute;top:0;right:0;bottom:0;width:352px;z-index:40;
+  background:var(--panel2);border-left:1px solid var(--rule);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  transform:translateX(100%);transition:transform .26s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain}
+#insp.open{transform:none}
+#insp sec{display:block;border-bottom:1px solid var(--rule2);padding:13px 16px}
+#insp sec:last-child{border-bottom:0}
+#ihead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#iname{font-family:var(--cond);font-size:20px;font-weight:700;line-height:1.15;letter-spacing:.005em}
+#icoord{margin-top:3px;font-family:var(--mono);font-size:10.5px;color:var(--ink3)}
+#close{flex:none;background:transparent;border:1px solid var(--rule);color:var(--ink3);
+  width:24px;height:24px;cursor:pointer;font-size:14px;line-height:1;padding:0}
+#close:hover{color:var(--ink);border-color:var(--ink4)}
+.r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:5px 0;
+  border-bottom:1px dotted var(--rule2)}
+.r:last-child{border-bottom:0}
+.r .k{font-size:11.5px;color:var(--ink2)}
+.r .v{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.r .v.big{font-size:15px;font-weight:600}
+.r .v.dim{color:var(--ink3)}
+.r .v.off{color:var(--rust)}
+.r .v.obs{color:var(--sage)}
+.r.tot{border-top:1px solid var(--rule);border-bottom:0;margin-top:3px;padding-top:7px}
+.warn{margin-top:9px;border:1px solid rgba(194,86,42,.42);background:rgba(194,86,42,.09);
+  padding:9px 11px}
+.warn .h{font-family:var(--cond);font-size:9px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--rust);font-weight:700}
+.warn p{margin:5px 0 0;font-size:11px;color:#c8b6ac;line-height:1.55}
+#mdn{width:100%;height:172px;display:block}
+#mdnc{margin-top:8px}
+.cmp{display:flex;justify-content:space-between;gap:8px;padding:4px 0;
+  font-family:var(--mono);font-size:10.5px;border-bottom:1px dotted var(--rule2)}
+.cmp:last-child{border-bottom:0}
+.cmp .w{color:var(--ink)}
+.cmp .p{color:var(--ink3)}
+.cmp .flag{color:var(--rust)}
+#mdnnote{margin-top:7px;font-size:10.5px;color:var(--ink3);line-height:1.55}
+#attsec{display:none}
+#attsec.show{display:block}
+.att{display:flex;justify-content:space-between;gap:8px;padding:4px 0;
+  font-family:var(--mono);font-size:10.5px;border-bottom:1px dotted var(--rule2)}
+.att .w{color:var(--ice)}
+.att .nm{color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ============ metadata strip ============ */
+#meta{flex:none;z-index:50;display:flex;gap:0;background:#0a0e10;
+  border-top:1px solid var(--rule);overflow-x:auto}
+#meta div{display:flex;gap:7px;align-items:baseline;padding:7px 15px;
+  border-right:1px solid var(--rule2);white-space:nowrap}
+#meta .v{font-family:var(--mono);font-size:11.5px;color:var(--ink2)}
+#meta .v.good{color:var(--sage)}
+#meta .v.off{color:var(--rust)}
+
+/* ============ failure state ============ */
+#fail,#dataerr{position:absolute;inset:0;z-index:45;display:none;align-items:center;
+  justify-content:center;padding:26px}
+#fail.show,#dataerr.show{display:flex}
+#dataerr > div{max-width:60ch;border:1px solid rgba(194,86,42,.55);background:rgba(20,12,9,.96);padding:18px 20px}
+#dataerr .h{font-family:var(--cond);font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--rust);font-weight:700}
+#dataerr p{margin:9px 0 0;font-size:12.5px;color:#c8b6ac;line-height:1.6}
+#dataerr ul{margin:10px 0 0;padding-left:18px;font-family:var(--mono);font-size:11px;
+  color:#d8b6a6;line-height:1.7}
+#fail > div{max-width:56ch;border:1px solid rgba(194,86,42,.5);background:rgba(20,12,9,.95);padding:18px 20px}
+#fail .h{font-family:var(--cond);font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--rust);font-weight:700}
+#fail p{margin:9px 0 0;font-size:12.5px;color:#c8b6ac;line-height:1.6}
+
+/* ============ responsive ============ */
+@media(max-width:1120px){#insp{width:320px}#slider{width:250px}}
+
+/* Below 860px the composition is rebuilt rather than shrunk: the inspector stops
+   overlaying and stacks beneath, and the controls + time scrubber leave the canvas
+   to become real rows. As overlays they collided with the legend (the scrubber went
+   full-width) and, at 390px, with the year block. The canvas still flexes to take
+   all remaining height, so the 3D field stays the largest element. */
+@media(max-width:860px){
+  body{overflow:auto}
+  #app{position:static;min-height:100%}
+  #mid{flex:1;flex-direction:column;min-height:0}
+  #stage{flex:1;height:auto;min-height:330px;display:flex;flex-direction:column}
+  canvas#gl{width:100%;height:auto;flex:1;min-height:300px}
+  #yr{font-size:38px}
+  #src,#br{display:none}
+  #bl{position:static;width:auto;padding:9px 12px 0;pointer-events:auto}
+  #ramp{width:210px}
+  #ticks{width:210px}
+  #keys{flex-direction:row;flex-wrap:wrap;gap:4px 16px;margin-top:8px}
+  #tr{position:static;flex-direction:row;flex-wrap:wrap;align-items:flex-start;
+    justify-content:flex-start;gap:5px;padding:10px 12px 0}
+  #aidnote{max-width:none;text-align:left}
+  .grp .btn+.btn{border-left:0}
+  #bc{position:static;transform:none;width:100%;padding:10px 12px 12px}
+  #bc .in{padding:8px 10px}
+  #slider{flex:1;min-width:0;width:auto}
+  #insp{position:static;width:100%;transform:none;border-left:0;
+    border-top:1px solid var(--rule);display:none;max-height:none;overflow:visible}
+  #insp.open{display:block}
+  #banner .in{padding:9px 14px 10px}
+  .btn{padding:6px 9px;font-size:9px}
+}
+@media(max-width:620px){
+  #bl{display:none}
+  #yr{font-size:34px}
+  canvas#gl{min-height:280px}
+}
+@media(max-width:400px){
+  #yr{font-size:28px}
+  .btn{padding:6px 8px;font-size:8.5px;letter-spacing:.1em}
+}
+</style>
+
+<div id="app">
+  <header id="banner">
+    <div class="hz"></div>
+    <div class="in">
+      <span class="t">Validated&nbsp;Scope</span>
+      <p class="m"><b>Validated at IMD subdivision scale — 36 regions — historical
+      1901–2017 data.</b> <span class="neg">Panchayat-level accuracy has NOT been
+      validated</span>, because real fine-resolution rainfall ground truth is not
+      available. The residual downscaling term is <span class="neg">disabled</span> —
+      no covariate has passed validation. Historical model output; not a forecast.</p>
+    </div>
+  </header>
+
+  <div id="mid">
+  <div id="stage">
+    <canvas id="gl" role="img" tabindex="0" aria-label="Three-dimensional rainfall field:
+      36 IMD subdivisions at their real coordinates. Column height and colour both encode
+      predicted annual rainfall on a square-root scale; they do not represent elevation.
+      Every value is also available as text in the region inspector."></canvas>
+
+    <div class="ov" id="tl">
+      <div class="num" id="yr">—</div>
+      <div id="yrrow"><span id="chip" class="train">—</span>
+        <span class="mi">Historical model output</span></div>
+      <div id="src" class="pnl" style="padding:9px 11px">
+        <span class="mi">Vertical axis</span>
+        <p>Predicted annual rainfall. <em>Not elevation</em> — no elevation raster
+        exists, so no terrain is represented.</p>
+      </div>
+    </div>
+
+    <div class="ov" id="tr">
+      <div class="grp">
+        <button class="btn" id="bReset" title="Frame all 36 subdivisions">Reset view</button>
+        <button class="btn" id="bSpin" aria-pressed="false" title="Slow orbit">Auto-rotate</button>
+      </div>
+      <div class="grp">
+        <button class="btn on" id="bSurf" aria-pressed="false" title="Delaunay field between real nodes">Field</button>
+        <button class="btn on" id="bCol" aria-pressed="false" title="Rainfall columns">Columns</button>
+        <button class="btn" id="bAtt" aria-pressed="false" title="Reveal attention structure">Attention</button>
+      </div>
+      <div class="grp">
+        <button class="btn aid" id="bAmp" aria-pressed="false">Amplify — inspection aid</button>
+      </div>
+      <div id="aidnote" class="pnl">Edge opacity is exaggerated for inspection.
+        This changes rendering only — attention weights and every model value are
+        unchanged.</div>
+    </div>
+
+    <div class="ov" id="bl">
+      <span class="mi">Predicted annual rainfall</span>
+      <div id="ramp"></div>
+      <div id="ticks"></div>
+      <div id="scalenote">square-root scale · exact mm in inspector</div>
+      <div id="keys">
+        <div class="key"><span class="sw" style="background:rgba(111,168,189,.30)"></span>
+          uncertainty — MDN ±1σ</div>
+        <div class="key"><i style="border-color:rgba(111,168,189,.5)"></i>
+          graph edge — true attention</div>
+        <div class="key"><span class="sw" style="background:rgba(140,170,160,.16);border:1px solid rgba(150,180,175,.3)"></span>
+          field — drawn between real nodes</div>
+        <div class="key"><span class="sw" style="background:rgba(217,165,32,.22);border:1px solid rgba(217,165,32,.5)"></span>
+          held-out year — see chip, top left</div>
+      </div>
+    </div>
+
+    <div class="ov" id="br">
+      <svg id="compass" viewBox="0 0 52 52" aria-label="north indicator">
+        <circle cx="26" cy="26" r="19" fill="none" stroke="rgba(150,180,175,.2)"/>
+        <path d="M26 8 L30.4 26 L26 22.4 L21.6 26 Z" fill="#d9a520"/>
+        <path d="M26 44 L21.6 26 L26 29.6 L30.4 26 Z" fill="rgba(150,180,175,.28)"/>
+        <text x="26" y="6.4" text-anchor="middle" font-family="IBM Plex Mono, monospace"
+          font-size="7.5" fill="#93a49f">N</text>
+      </svg>
+      <div id="geo">—</div>
+    </div>
+
+    <div class="ov pnl" id="bc">
+      <div class="in">
+        <button class="step" id="prev" title="Previous year">‹</button>
+        <button class="btn" id="play" style="border:1px solid var(--rule)">▶ Play</button>
+        <span class="ends" id="y0">—</span>
+        <label for="slider" class="mi" style="position:absolute;left:-9999px">Historical year</label>
+        <input type="range" id="slider" min="0" max="92" value="0"
+          aria-label="Historical year" aria-valuemin="0" aria-valuemax="92">
+        <span class="ends" id="y1">—</span>
+        <button class="step" id="next" title="Next year">›</button>
+      </div>
+    </div>
+
+    <div id="tip" class="pnl"></div>
+
+    <div id="dataerr">
+      <div>
+        <div class="h">Data integrity error</div>
+        <p>The model payload failed runtime validation, so the visualization was not
+        rendered. Scientific values are never silently repaired or substituted.
+        Regenerate with <span class="num">py build_frontend.py</span>.</p>
+        <ul></ul>
+      </div>
+    </div>
+
+    <div id="fail">
+      <div>
+        <div class="h">3D visualization unavailable</div>
+        <p>Required visualization dependency could not be loaded. <b>Model data is
+        not necessarily missing</b> — the fitted weights and the figures below are
+        intact and still shown.</p>
+        <p>Reconnect, or serve three.js locally, then reload.</p>
+      </div>
+    </div>
+  </div>
+
+  <aside id="insp">
+    <sec>
+      <div id="ihead">
+        <div><div id="iname">—</div><div id="icoord">—</div></div>
+        <button id="close" title="Close">×</button>
+      </div>
+    </sec>
+    <sec>
+      <span class="mi">Prediction chain</span>
+      <div style="margin-top:8px">
+        <div class="r"><span class="k">Ridge backbone (coarse)</span><span class="v" id="pCoarse">—</span></div>
+        <div class="r"><span class="k">GAT contribution</span><span class="v dim" id="pGat">—</span></div>
+        <div class="r"><span class="k">Residual term</span><span class="v off" id="pRes">disabled</span></div>
+        <div class="r tot"><span class="k"><b>Combined prediction</b></span><span class="v big" id="pComb">—</span></div>
+      </div>
+      <div class="warn">
+        <div class="h">Residual disabled</div>
+        <p>No elevation or other validated unseen-location covariate has passed the
+        required validation. Latitude/longitude offsets failed their permutation test
+        (scrambled coordinates scored better, p = 0.96) and made unseen subdivisions
+        worse by 119 mm.</p>
+      </div>
+    </sec>
+    <sec>
+      <span class="mi">Observation &amp; model state</span>
+      <div style="margin-top:8px">
+        <div class="r"><span class="k">Observed (real IMD)</span><span class="v obs" id="pObs">—</span></div>
+        <div class="r"><span class="k">Error</span><span class="v" id="pErr">—</span></div>
+        <div class="r"><span class="k">JJAS monsoon input</span><span class="v dim" id="pMon">—</span></div>
+        <div class="r"><span class="k">Year</span><span class="v dim" id="pYear">—</span></div>
+        <div class="r"><span class="k">Split</span><span class="v dim" id="pSplit">—</span></div>
+      </div>
+    </sec>
+    <sec>
+      <span class="mi">Uncertainty (fitted MDN)</span>
+      <div style="margin-top:8px">
+        <div class="r"><span class="k">&plusmn;1&sigma;</span><span class="v" id="uSig">&mdash;</span></div>
+        <div class="r"><span class="k">68% interval</span><span class="v dim" id="uInt">&mdash;</span></div>
+        <div class="r"><span class="k">Observed within &plusmn;1&sigma;</span><span class="v" id="uIn">&mdash;</span></div>
+      </div>
+    </sec>
+    <sec>
+      <span class="mi">MDN predictive distribution</span>
+      <canvas id="mdn"></canvas>
+      <div id="mdnc"></div>
+      <div id="mdnnote"></div>
+    </sec>
+    <sec id="attsec">
+      <span class="mi">Attention (fitted operator)</span>
+      <div style="margin-top:8px">
+        <div class="r"><span class="k">Self-attention</span><span class="v" id="aSelf">—</span></div>
+        <div class="r"><span class="k">Neighbour total</span><span class="v dim" id="aNb">—</span></div>
+      </div>
+      <div id="alist" style="margin-top:7px"></div>
+      <div id="anote" style="margin-top:8px;font-size:10.5px;color:var(--ink3);line-height:1.55"></div>
+    </sec>
+  </aside>
+  </div>
+
+  <div id="meta">
+    <div><span class="mi">Held-out MAE</span><span class="v good" id="mMae">—</span></div>
+    <div><span class="mi">RMSE</span><span class="v" id="mRmse">—</span></div>
+    <div><span class="mi">Naive baseline</span><span class="v" id="mBase">—</span></div>
+    <div><span class="mi">GAT self-bias</span><span class="v" id="mSb">—</span></div>
+    <div><span class="mi">Self-attention</span><span class="v" id="mSw">—</span></div>
+    <div><span class="mi">Max off-diagonal</span><span class="v" id="mEw">—</span></div>
+    <div><span class="mi">Residual</span><span class="v off">disabled</span></div>
+    <div><span class="mi">Source</span><span class="v" id="mSrc">model_artifacts.npz</span></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const DATA = /*__SCENE_DATA__*/;
+</script>
+<script>
+(function(){
+"use strict";
+const D = DATA, N = D.subdivisions.length, $ = s => document.querySelector(s);
+
+/* ===================== runtime data-integrity validation =====================
+   The payload is generated by build_frontend.py from model_artifacts.npz. If it is
+   ever malformed the correct behaviour is to STOP and say so -- never to silently
+   repair, interpolate or substitute scientific values. */
+function validatePayload(D){
+  const e=[];
+  const isNum = v => typeof v==='number' && isFinite(v);
+  const arr = (v,name) => { if(!Array.isArray(v)) e.push(name+' is not an array'); return Array.isArray(v); };
+
+  if(!arr(D.subdivisions,'subdivisions')) return e;
+  const n=D.subdivisions.length, ny=Array.isArray(D.years)?D.years.length:0;
+  if(n===0) e.push('subdivisions is empty');
+  if(ny===0) e.push('years is empty');
+  if(arr(D.coords,'coords')){
+    if(D.coords.length!==n) e.push('coords length '+D.coords.length+' != '+n);
+    if(D.coords.some(c=>!Array.isArray(c)||!isNum(c[0])||!isNum(c[1]))) e.push('coords contain non-finite values');
+  }
+  for(const k of ['monsoon','actual','coarse','attended','gatDelta']){
+    if(!arr(D[k],k)) continue;
+    if(D[k].length!==ny) e.push(k+' has '+D[k].length+' rows, expected '+ny);
+    else if(D[k].some(r=>!Array.isArray(r)||r.length!==n)) e.push(k+' row width != '+n);
+    else if(D[k].some(r=>r.some(v=>!isNum(v)))) e.push(k+' contains non-finite values');
+  }
+  if(arr(D.mdnWeights,'mdnWeights') && arr(D.mdnStds,'mdnStds') && arr(D.mdnMeans,'mdnMeans')){
+    if(D.mdnWeights.length!==n||D.mdnStds.length!==n||D.mdnMeans.length!==n) e.push('MDN arrays length != '+n);
+    else for(let i=0;i<n;i++){
+      const w=D.mdnWeights[i], sd=D.mdnStds[i], mu=D.mdnMeans[i];
+      if(!Array.isArray(w)||!Array.isArray(sd)||!Array.isArray(mu)||w.length!==sd.length||w.length!==mu.length){
+        e.push('MDN component mismatch at node '+i); continue;
+      }
+      if(w.some(v=>!isNum(v))||sd.some(v=>!isNum(v))||mu.some(v=>!isNum(v))) e.push('MDN non-finite at node '+i);
+      if(sd.some(v=>!(v>0))) e.push('MDN sigma <= 0 at node '+i);
+      const sum=w.reduce((a,b)=>a+b,0);
+      if(Math.abs(sum-1)>1e-3) e.push('MDN weights sum '+sum.toFixed(4)+' at node '+i);
+    }
+  }
+  if(arr(D.edges,'edges') && D.edges.some(p=>!Array.isArray(p)||p.length!==2||
+      !Number.isInteger(p[0])||!Number.isInteger(p[1])||p[0]<0||p[1]<0||p[0]>=n||p[1]>=n))
+    e.push('edge index out of bounds');
+  if(arr(D.edgeWeight,'edgeWeight') && Array.isArray(D.edges) && D.edgeWeight.length!==D.edges.length)
+    e.push('edgeWeight length != edges length');
+  if(arr(D.tris,'tris') && D.tris.some(t=>!Array.isArray(t)||t.length!==3||
+      t.some(v=>!Number.isInteger(v)||v<0||v>=n)))
+    e.push('triangle index out of bounds');
+  if(arr(D.attnRows,'attnRows')){
+    if(D.attnRows.length!==n) e.push('attnRows length != '+n);
+    else if(D.attnRows.some(r=>!r||!isNum(r.self)||!Array.isArray(r.nb)||
+        r.nb.some(x=>!Array.isArray(x)||!Number.isInteger(x[0])||x[0]<0||x[0]>=n||!isNum(x[1]))))
+      e.push('attnRows malformed');
+  }
+  if(arr(D.trainYears,'trainYears') && arr(D.testYears,'testYears') && Array.isArray(D.years)){
+    const ys=new Set(D.years);
+    if(D.trainYears.some(y=>D.testYears.indexOf(y)>=0)) e.push('train/test years overlap');
+    if(D.trainYears.length+D.testYears.length!==ny)
+      e.push('train('+D.trainYears.length+')+test('+D.testYears.length+') != years('+ny+')');
+    if(D.trainYears.concat(D.testYears).some(y=>!ys.has(y))) e.push('train/test year not present in years');
+  }
+  if(!D.metrics||!isNum(D.metrics.mae)||!isNum(D.metrics.rmse)||!isNum(D.metrics.baseline))
+    e.push('metrics missing or non-finite');
+  if(D.residualEnabled!==false) e.push('residualEnabled must be false (no validated covariate)');
+  if(D.elevationAvailable!==false) e.push('elevationAvailable must be false (no elevation data exists)');
+  return e;
+}
+
+const DATA_ERRORS = validatePayload(D);
+if(DATA_ERRORS.length){
+  /* This path runs precisely when something is already wrong, so it must not throw:
+     every lookup is guarded and the panel is shown even if the list cannot be filled. */
+  try{
+    const box=$('#dataerr');
+    if(box){
+      box.classList.add('show');
+      const ul=box.querySelector('ul');
+      if(ul){
+        DATA_ERRORS.slice(0,8).forEach(m=>ul.appendChild(elem('li',null,String(m))));
+        if(DATA_ERRORS.length>8) ul.appendChild(elem('li',null,'... and '+(DATA_ERRORS.length-8)+' more'));
+      }
+    }
+  }catch(_){}
+  const st=$('#stage'); if(st) st.setAttribute('aria-invalid','true');
+  return;   // never render a scene from a payload that failed validation
+}
+
+/* ================= meteorological ramp: dry/cool/dark -> wet/warm/bright ======== */
+const STOPS=[[0,[22,35,46]],[.14,[29,74,92]],[.30,[36,112,95]],[.47,[77,138,74]],
+             [.63,[150,154,53]],[.78,[201,139,43]],[.90,[221,106,38]],[1,[240,118,60]]];
+const _rampScratch=[0,0,0], _sceneScratch=[0,0,0];
+function ramp(t,out){
+  out = out || _rampScratch;
+  t = t<0?0:t>1?1:t;
+  for(let i=0;i<STOPS.length-1;i++){
+    const a=STOPS[i], b=STOPS[i+1];
+    if(t>=a[0]&&t<=b[0]){
+      const f=(t-a[0])/((b[0]-a[0])||1);
+      out[0]=a[1][0]+(b[1][0]-a[1][0])*f;
+      out[1]=a[1][1]+(b[1][1]-a[1][1])*f;
+      out[2]=a[1][2]+(b[1][2]-a[1][2])*f;
+      return out;
+    }
+  }
+  const L=STOPS[STOPS.length-1][1];
+  out[0]=L[0]; out[1]=L[1]; out[2]=L[2];
+  return out;
+}
+const rgb = c => `rgb(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])})`;
+
+/* --- DOM helpers -----------------------------------------------------------
+   Everything derived from model_artifacts.npz is treated as untrusted at the DOM
+   boundary: subdivision names reach the page only via textContent, never through
+   innerHTML. No eval / new Function / dynamic script anywhere in this file. */
+function elem(tag, cls, txt){
+  const e=document.createElement(tag);
+  if(cls) e.className=cls;
+  if(txt!=null) e.textContent=txt;
+  return e;
+}
+function clearNode(n){ while(n.firstChild) n.removeChild(n.firstChild); }
+const mm = (v,d) => v.toFixed(d==null?1:d)+' mm';
+
+/* global rainfall range across all years -> stable colour + height mapping */
+let RMIN=Infinity,RMAX=-Infinity;
+for(const row of D.attended) for(const v of row){ if(v<RMIN)RMIN=v; if(v>RMAX)RMAX=v; }
+/* Annual rainfall here is strongly right-skewed: median ~1123 mm, max 6218 mm.
+   On a linear scale the interquartile range occupies only ~14% of the colour ramp
+   and almost every node renders the same colour. A square-root transform is applied
+   to BOTH colour and height, so the two encodings always agree and the legend's
+   non-linear ticks make the compression self-evident. No value is clipped, and
+   exact millimetres are always shown in the tooltip and inspector. */
+const SQ0=Math.sqrt(RMIN), SQ1=Math.sqrt(RMAX);
+const nrm = v => (Math.sqrt(Math.max(v,0))-SQ0)/((SQ1-SQ0)||1);
+const invNrm = t => Math.pow(SQ0+t*(SQ1-SQ0),2);
+
+/* weighted sigma per node (uncertainty magnitude) */
+const SIG = D.mdnStds.map((s,i)=>s.reduce((a,v,k)=>a+D.mdnWeights[i][k]*v,0));
+const SIGMAX = Math.max.apply(null,SIG);
+
+/* ================= geographic projection (real lat/lon) ================= */
+const lat=D.coords.map(c=>c[0]), lon=D.coords.map(c=>c[1]);
+const laMin=Math.min.apply(null,lat), laMax=Math.max.apply(null,lat);
+const loMin=Math.min.apply(null,lon), loMax=Math.max.apply(null,lon);
+const cLa=(laMin+laMax)/2, cLo=(loMin+loMax)/2;
+const K=2.9, COSL=Math.cos(cLa*Math.PI/180), HMAX=30;
+const PX = i => (D.coords[i][1]-cLo)*K*COSL;
+const PZ = i => -(D.coords[i][0]-cLa)*K;
+const PY = v => 0.5 + nrm(v)*HMAX;
+
+/* ================= renderer / scene ================= */
+const canvas=$('#gl');
+let renderer;
+try{
+  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
+}catch(e){ $('#fail').classList.add('show'); throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=false;
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x070a0c);
+scene.fog=new THREE.FogExp2(0x070a0c,0.0034);
+const camera=new THREE.PerspectiveCamera(38,1,0.5,2000);
+
+scene.add(new THREE.AmbientLight(0x9fb4b0,0.62));
+const key=new THREE.DirectionalLight(0xfff3e0,0.78); key.position.set(-52,86,44); scene.add(key);
+const fill=new THREE.DirectionalLight(0x6fa8bd,0.30); fill.position.set(58,26,-46); scene.add(fill);
+const under=new THREE.DirectionalLight(0x24424a,0.20); under.position.set(0,-40,0); scene.add(under);
+
+const world=new THREE.Group(); scene.add(world);
+
+/* ---- graticule: real 5-degree lat/lon grid ---- */
+(function(){
+  const pos=[],col=[], minor=new THREE.Color(0x1b2a2d), major=new THREE.Color(0x2c4247);
+  const a0=Math.floor(laMin/5)*5, a1=Math.ceil(laMax/5)*5;
+  const o0=Math.floor(loMin/5)*5, o1=Math.ceil(loMax/5)*5;
+  const X=o=>(o-cLo)*K*COSL, Z=a=>-(a-cLa)*K;
+  for(let a=a0;a<=a1;a+=5){ const c=(a%10===0)?major:minor;
+    pos.push(X(o0),0,Z(a),X(o1),0,Z(a)); col.push(c.r,c.g,c.b,c.r,c.g,c.b); }
+  for(let o=o0;o<=o1;o+=5){ const c=(o%10===0)?major:minor;
+    pos.push(X(o),0,Z(a0),X(o),0,Z(a1)); col.push(c.r,c.g,c.b,c.r,c.g,c.b); }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+  world.add(new THREE.LineSegments(g,new THREE.LineBasicMaterial({vertexColors:true,
+    transparent:true,opacity:.62,depthWrite:false})));
+  $('#geo').innerHTML = `${a0}°–${a1}°N &nbsp; ${o0}°–${o1}°E<br>graticule 5°`;
+})();
+
+/* ---- rainfall field: Delaunay over REAL node coords (visualisation aid) ---- */
+const fieldGeo=new THREE.BufferGeometry();
+const fPos=new Float32Array(N*3), fCol=new Float32Array(N*3);
+fieldGeo.setAttribute('position',new THREE.BufferAttribute(fPos,3));
+fieldGeo.setAttribute('color',new THREE.BufferAttribute(fCol,3));
+fieldGeo.setIndex(D.tris.flat());
+const fieldMat=new THREE.MeshStandardMaterial({vertexColors:true,transparent:true,
+  opacity:.52,roughness:.78,metalness:0,side:THREE.DoubleSide,depthWrite:false});
+const field=new THREE.Mesh(fieldGeo,fieldMat); world.add(field);
+
+const wireGeo=new THREE.BufferGeometry();
+wireGeo.setAttribute('position',new THREE.BufferAttribute(fPos,3));
+const wSeg=[]; for(const t of D.tris){ wSeg.push(t[0],t[1],t[1],t[2],t[2],t[0]); }
+wireGeo.setIndex(wSeg);
+const wire=new THREE.LineSegments(wireGeo,new THREE.LineBasicMaterial({color:0x8fb0a8,
+  transparent:true,opacity:.20,depthWrite:false})); world.add(wire);
+
+/* ---- graph edges at TRUE attention weight ---- */
+const edgeGeo=new THREE.BufferGeometry();
+const ePos=new Float32Array(D.edges.length*6);
+edgeGeo.setAttribute('position',new THREE.BufferAttribute(ePos,3));
+const EWMAX=Math.max.apply(null,D.edgeWeight);
+const edgeMat=new THREE.LineBasicMaterial({color:0x6fa8bd,transparent:true,opacity:.055,depthWrite:false});
+world.add(new THREE.LineSegments(edgeGeo,edgeMat));
+
+/* ---- attention-inspection edges (selected node only) ---- */
+const attGeo=new THREE.BufferGeometry();
+attGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(12*6),3));
+const attMat=new THREE.LineBasicMaterial({color:0xd9a520,transparent:true,opacity:.85,depthWrite:false});
+const attLines=new THREE.LineSegments(attGeo,attMat); attLines.visible=false; world.add(attLines);
+
+/* ---- rainfall columns + caps + uncertainty whiskers (shared geometry) ---- */
+const colGeo=new THREE.CylinderGeometry(0.80,0.62,1,6,1,false);
+const capGeo=new THREE.SphereGeometry(1,20,14);
+const cols=[],caps=[],whis=[];
+for(let i=0;i<N;i++){
+  const m=new THREE.Mesh(colGeo,new THREE.MeshStandardMaterial({
+    color:0x666666,roughness:.72,metalness:.04,transparent:true,opacity:.93}));
+  m.userData.i=i; cols.push(m); world.add(m);
+
+  const c=new THREE.Mesh(capGeo,new THREE.MeshStandardMaterial({
+    color:0x888888,roughness:.44,metalness:.1,emissive:0x000000}));
+  c.userData.i=i; caps.push(c); world.add(c);
+
+  const wg=new THREE.BufferGeometry();
+  wg.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(18),3));
+  const w=new THREE.Line(wg,new THREE.LineBasicMaterial({color:0x6fa8bd,
+    transparent:true,opacity:.42,depthWrite:false}));
+  whis.push(w); world.add(w);
+}
+const ring=new THREE.Mesh(new THREE.TorusGeometry(1,.085,10,56),
+  new THREE.MeshBasicMaterial({color:0xd9a520}));
+ring.rotation.x=Math.PI/2; ring.visible=false; world.add(ring);
+
+/* ================= camera: damped orbit / pan / zoom ================= */
+const EXT=Math.max((loMax-loMin)*K*COSL,(laMax-laMin)*K)||60;
+
+/* Automatic framing.
+
+   A bounding sphere is not enough: the scene is viewed from a fixed elevation, so
+   near-side column bases project below the frustum even when the sphere fits. This
+   projects every extreme point (each node's base at y=0 and its tallest top across
+   all 93 years) through the real camera and scales distance until everything sits
+   inside +/-MARGIN in NDC.
+
+   Convergence: the camera looks AT the centre, so projected extent is measured as
+   max|ndc| about the origin and shrinks monotonically as distance grows. Iterating
+   d *= (need / MARGIN) therefore converges instead of oscillating -- an earlier
+   version also nudged the target vertically each pass and diverged, emptying the
+   frame. Uses each node's all-time maximum, so changing year never re-frames. */
+const FIT={az:-0.42,el:0.50,dist:EXT*1.5,cx:0,cy:HMAX*0.45,cz:0};
+const _pt=new THREE.Vector3(), _cam=new THREE.PerspectiveCamera(38,1.6,0.5,6000);
+
+function fitToView(){
+  const pts=[];
+  let hi=0, cx=0, cz=0;
+  for(let i=0;i<N;i++){
+    let m=0;
+    for(let y=0;y<D.attended.length;y++) if(D.attended[y][i]>m) m=D.attended[y][i];
+    const x=PX(i), z=PZ(i), h=PY(m);
+    if(h>hi) hi=h;
+    cx+=x; cz+=z;
+    pts.push([x,0,z],[x,h,z]);
+  }
+  cx/=N; cz/=N;
+  const cy=hi*0.45;
+
+  _cam.fov=camera.fov;
+  _cam.aspect=(camera.aspect&&isFinite(camera.aspect))?camera.aspect:1.6;
+  const LOD=EXT*0.5, HID=EXT*10, MARGIN=0.88;
+  let d=EXT*1.5;
+
+  for(let it=0; it<28; it++){
+    const ce=Math.cos(FIT.el);
+    _cam.position.set(cx+d*ce*Math.sin(FIT.az), cy+d*Math.sin(FIT.el), cz+d*ce*Math.cos(FIT.az));
+    _cam.lookAt(cx,cy,cz);
+    _cam.updateMatrixWorld(true);
+    _cam.updateProjectionMatrix();
+    let need=0;
+    for(const q of pts){
+      _pt.set(q[0],q[1],q[2]).project(_cam);
+      if(!isFinite(_pt.x)||!isFinite(_pt.y)) continue;
+      need=Math.max(need,Math.abs(_pt.x),Math.abs(_pt.y));
+    }
+    if(!(need>0)) break;
+    const k=need/MARGIN;
+    if(Math.abs(k-1)<0.006) break;
+    d=Math.min(HID,Math.max(LOD,d*k));
+  }
+  FIT.cx=cx; FIT.cy=cy; FIT.cz=cz;
+  FIT.dist=(isFinite(d)&&d>0)?d:EXT*1.5;
+  return FIT;
+}
+fitToView();
+const HOME={az:FIT.az,el:FIT.el};
+let az=HOME.az, el=HOME.el, dist=FIT.dist;
+const tgt=new THREE.Vector3(FIT.cx,FIT.cy,FIT.cz);
+let dAz=0,dEl=0,dDist=0; const dPan=new THREE.Vector3();
+let want={az:HOME.az,el:HOME.el,dist:FIT.dist};
+let spin=false, userActive=0;
+
+function applyCam(){
+  const ce=Math.cos(el);
+  camera.position.set(tgt.x+dist*ce*Math.sin(az), tgt.y+dist*Math.sin(el), tgt.z+dist*ce*Math.cos(az));
+  camera.lookAt(tgt);
+}
+function stepCam(dt){
+  if(spin && performance.now()-userActive>2200) want.az-=dt*0.055;
+  az   += (want.az-az)*Math.min(1,dt*7.5);
+  el   += (want.el-el)*Math.min(1,dt*7.5);
+  dist += (want.dist-dist)*Math.min(1,dt*7.5);
+  el=Math.max(0.06,Math.min(1.46,el));
+  dist=Math.max(FIT.dist*0.28,Math.min(FIT.dist*2.6,dist));
+  applyCam();
+}
+function resetView(){
+  fitToView();
+  want={az:HOME.az,el:HOME.el,dist:FIT.dist};
+  tgt.set(FIT.cx,FIT.cy,FIT.cz);
+  userActive=performance.now();
+}
+
+let drag=null, lx=0, ly=0, moved=0;
+canvas.addEventListener('pointerdown',e=>{
+  drag = (e.button===2||e.shiftKey) ? 'pan' : 'orbit';
+  lx=e.clientX; ly=e.clientY; moved=0; userActive=performance.now();
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointerup',e=>{
+  if(drag && moved<5) pick(e);
+  drag=null;
+});
+canvas.addEventListener('pointercancel',()=>{drag=null});
+canvas.addEventListener('contextmenu',e=>e.preventDefault());
+canvas.addEventListener('pointermove',e=>{
+  if(!drag){ hover(e); return; }
+  const dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY;
+  moved+=Math.abs(dx)+Math.abs(dy); userActive=performance.now();
+  if(drag==='orbit'){ want.az-=dx*0.0052; want.el+=dy*0.0044; }
+  else{
+    const s=dist*0.0013;
+    const right=new THREE.Vector3().setFromMatrixColumn(camera.matrix,0);
+    const up=new THREE.Vector3().setFromMatrixColumn(camera.matrix,1);
+    tgt.addScaledVector(right,-dx*s).addScaledVector(up,dy*s);
+  }
+});
+canvas.addEventListener('wheel',e=>{
+  e.preventDefault(); userActive=performance.now();
+  want.dist *= 1+Math.sign(e.deltaY)*0.085;
+},{passive:false});
+
+/* ================= picking / hover ================= */
+const ray=new THREE.Raycaster(), ndc=new THREE.Vector2();
+let sel=-1, hov=-1;
+function castAt(e){
+  const r=canvas.getBoundingClientRect();
+  ndc.x=((e.clientX-r.left)/r.width)*2-1;
+  ndc.y=-((e.clientY-r.top)/r.height)*2+1;
+  ray.setFromCamera(ndc,camera);
+  const hit=ray.intersectObjects(caps.concat(cols),false);
+  return hit.length?hit[0].object.userData.i:-1;
+}
+function pick(e){
+  const i=castAt(e);
+  sel=i;
+  if(i<0){ $('#insp').classList.remove('open'); attLines.visible=false; }
+  else { const ip=$('#insp'); ip.classList.add('open'); renderInspector(); ip.scrollTop=0; }
+}
+const tip=$('#tip');
+function hover(e){
+  const i=castAt(e);
+  if(i!==hov){ hov=i; canvas.style.cursor=i>=0?'pointer':'grab'; }
+  if(i<0){ tip.classList.remove('on'); return; }
+  const y=+$('#slider').value, yr=D.years[y], isTest=D.testYears.indexOf(yr)>=0;
+  clearNode(tip);
+  tip.appendChild(elem('div','n',D.subdivisions[i]));
+  const row=(k,v)=>{ const r=elem('div','r'); r.appendChild(elem('span',null,k));
+    r.appendChild(elem('span',null,v)); tip.appendChild(r); };
+  row('year', yr+(isTest?'  ·  held-out':'  ·  training'));
+  row('predicted', mm(D.attended[y][i]));
+  row('observed',  mm(D.actual[y][i]));
+  row('\u00b11\u03c3 (MDN)', mm(SIG[i],0));
+  const r=canvas.getBoundingClientRect();
+  const v=caps[i].position.clone().project(camera);
+  let sx=(v.x*0.5+0.5)*r.width, sy=(-v.y*0.5+0.5)*r.height;
+  const tw=tip.offsetWidth||170, th=tip.offsetHeight||80;
+  sx=Math.min(Math.max(8,sx+16), r.width-tw-8);
+  sy=Math.min(Math.max(8,sy-th-14), r.height-th-8);
+  tip.style.left=sx+'px'; tip.style.top=sy+'px';
+  tip.classList.add('on');
+}
+
+/* ================= temporal state with smooth interpolation ================= */
+/* Geometry eases between years. Printed numbers do NOT tween -- an interpolated
+   figure was never a real model output, so every displayed value snaps exactly. */
+const cur=new Float32Array(N), tgtV=new Float32Array(N);
+const curO=new Float32Array(N), tgtO=new Float32Array(N);
+let firstFrame=true;
+
+function setYear(y){
+  for(let i=0;i<N;i++){ tgtV[i]=D.attended[y][i]; tgtO[i]=D.actual[y][i]; }
+  if(firstFrame){ cur.set(tgtV); curO.set(tgtO); firstFrame=false; }
+  const yr=D.years[y], isTest=D.testYears.indexOf(yr)>=0;
+  $('#yr').textContent=yr;
+  const chip=$('#chip');
+  chip.textContent = isTest?'held-out · test':'training';
+  chip.className = isTest?'test':'train';
+  if(sel>=0) renderInspector();
+}
+
+const vTmp=new THREE.Vector3();
+function updateScene(dt){
+  const k=Math.min(1,dt*6.2);
+  let moving=false;
+  for(let i=0;i<N;i++){
+    if(Math.abs(tgtV[i]-cur[i])>0.02){ cur[i]+=(tgtV[i]-cur[i])*k; moving=true; } else cur[i]=tgtV[i];
+    if(Math.abs(tgtO[i]-curO[i])>0.02){ curO[i]+=(tgtO[i]-curO[i])*k; } else curO[i]=tgtO[i];
+  }
+  for(let i=0;i<N;i++){
+    const x=PX(i), z=PZ(i), h=PY(cur[i]), t=nrm(cur[i]), c=ramp(t,_sceneScratch);
+    const col=cols[i];
+    col.position.set(x,h/2,z); col.scale.set(1,h,1);
+    col.material.color.setRGB(c[0]/255,c[1]/255,c[2]/255);
+    const cap=caps[i], r=0.86+t*0.86;
+    cap.position.set(x,h,z); cap.scale.setScalar(r);
+    cap.material.color.setRGB(Math.min(1,c[0]/255*1.22),Math.min(1,c[1]/255*1.22),Math.min(1,c[2]/255*1.22));
+    const em=(i===sel)?0x3a2f10:(i===hov?0x232c2e:0x000000);
+    cap.material.emissive.setHex(em);
+    /* uncertainty whisker: +/-1 sigma in rainfall units, drawn on the height axis */
+    const s=SIG[i], hi=PY(cur[i]+s), lo=PY(Math.max(RMIN,cur[i]-s)), a=whis[i].geometry.attributes.position.array;
+    const cw=0.52;
+    a[0]=x;a[1]=lo;a[2]=z;      a[3]=x;a[4]=hi;a[5]=z;
+    a[6]=x-cw;a[7]=hi;a[8]=z;   a[9]=x+cw;a[10]=hi;a[11]=z;
+    a[12]=x-cw;a[13]=lo;a[14]=z;a[15]=x+cw;a[16]=lo;a[17]=z;
+    whis[i].geometry.attributes.position.needsUpdate=true;
+    /* field vertex */
+    fPos[i*3]=x; fPos[i*3+1]=h; fPos[i*3+2]=z;
+    fCol[i*3]=c[0]/255; fCol[i*3+1]=c[1]/255; fCol[i*3+2]=c[2]/255;
+  }
+  fieldGeo.attributes.position.needsUpdate=true;
+  fieldGeo.attributes.color.needsUpdate=true;
+  wireGeo.attributes.position.needsUpdate=true;
+  if(moving||firstFrame) fieldGeo.computeVertexNormals();
+
+  for(let e=0;e<D.edges.length;e++){
+    const i=D.edges[e][0], j=D.edges[e][1];
+    ePos[e*6]=PX(i); ePos[e*6+1]=PY(cur[i]); ePos[e*6+2]=PZ(i);
+    ePos[e*6+3]=PX(j); ePos[e*6+4]=PY(cur[j]); ePos[e*6+5]=PZ(j);
+  }
+  edgeGeo.attributes.position.needsUpdate=true;
+
+  if(sel>=0){
+    ring.visible=true;
+    ring.position.set(PX(sel),PY(cur[sel]),PZ(sel));
+    ring.scale.setScalar(caps[sel].scale.x*2.35);
+  } else ring.visible=false;
+
+  if(attMode && sel>=0){
+    const nb=D.attnRows[sel].nb, ap=attGeo.attributes.position.array;
+    let n2=0;
+    for(let q=0;q<nb.length && q<12;q++){
+      const j=nb[q][0];
+      ap[n2++]=PX(sel); ap[n2++]=PY(cur[sel]); ap[n2++]=PZ(sel);
+      ap[n2++]=PX(j);   ap[n2++]=PY(cur[j]);   ap[n2++]=PZ(j);
+    }
+    for(;n2<ap.length;n2++) ap[n2]=0;
+    attGeo.attributes.position.needsUpdate=true;
+    attLines.visible=true;
+  } else attLines.visible=false;
+}
+
+/* ================= MDN chart ================= */
+const DEGEN=1.0;
+function mixture(i,point){
+  const w=D.mdnWeights[i],m=D.mdnMeans[i],s=D.mdnStds[i],o=[];
+  for(let k=0;k<w.length;k++) o.push({w:w[k],mu:point+m[k],sd:s[k]});
+  return o.sort((a,b)=>b.w-a.w);
+}
+const gauss=(x,g)=>Math.exp(-0.5*((x-g.mu)/g.sd)**2)/(g.sd*Math.sqrt(2*Math.PI));
+const dens=(x,cs)=>cs.reduce((a,g)=>a+g.w*gauss(x,g),0);
+
+function drawMDN(i,point,obs){
+  const cv=$('#mdn'), W=cv.clientWidth||300, H=172, dpr=Math.min(devicePixelRatio,2);
+  cv.width=W*dpr; cv.height=H*dpr;
+  const g=cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
+  const cs=mixture(i,point), solid=cs.filter(c=>c.sd>=DEGEN);
+  const sd=Math.max.apply(null,cs.map(c=>c.sd));
+  let lo=Math.min.apply(null,cs.map(c=>c.mu))-3.2*sd, hi=Math.max.apply(null,cs.map(c=>c.mu))+3.2*sd;
+  if(obs!=null){ lo=Math.min(lo,obs-0.06*(hi-lo)); hi=Math.max(hi,obs+0.06*(hi-lo)); }
+  const PL=0, PR=0, PB=20, PT=22, PW=W-PL-PR, PH=H-PB-PT;
+  const X=v=>PL+((v-lo)/((hi-lo)||1))*PW;
+  const M=320, xs=[], ys=[];
+  for(let b=0;b<=M;b++){ const x=lo+(b/M)*(hi-lo); xs.push(x); ys.push(dens(x,cs)); }
+  /* scale to the non-degenerate mass so a variance-floor spike cannot flatten the plot */
+  let vmax=0;
+  if(solid.length){ for(let b=0;b<=M;b++) vmax=Math.max(vmax,dens(xs[b],solid)); }
+  else vmax=Math.max.apply(null,ys);
+  vmax=vmax||1;
+  const Y=v=>PT+PH-Math.min(v/vmax,1)*PH;
+
+  /* filled combined density */
+  g.beginPath(); g.moveTo(X(lo),PT+PH);
+  for(let b=0;b<=M;b++) g.lineTo(X(xs[b]),Y(ys[b]));
+  g.lineTo(X(hi),PT+PH); g.closePath();
+  const grd=g.createLinearGradient(0,0,W,0);
+  for(let q=0;q<=6;q++){ const c=ramp(nrm(lo+(q/6)*(hi-lo))); grd.addColorStop(q/6,`rgba(${c[0]|0},${c[1]|0},${c[2]|0},.62)`); }
+  g.fillStyle=grd; g.fill();
+  g.beginPath();
+  for(let b=0;b<=M;b++){ const x=X(xs[b]),y=Y(ys[b]); b?g.lineTo(x,y):g.moveTo(x,y); }
+  g.strokeStyle='rgba(232,238,235,.72)'; g.lineWidth=1.25; g.stroke();
+
+  /* individual components, dashed */
+  g.setLineDash([3,3]); g.lineWidth=1;
+  cs.forEach(c=>{
+    g.beginPath();
+    for(let b=0;b<=M;b++){ const y=Y(c.w*gauss(xs[b],c)); b?g.lineTo(X(xs[b]),y):g.moveTo(X(xs[b]),y); }
+    g.strokeStyle = c.sd<DEGEN ? 'rgba(194,86,42,.9)' : 'rgba(147,164,159,.55)';
+    g.stroke();
+  });
+  g.setLineDash([]);
+
+  /* markers */
+  const mark=(v,col,dash,lab,ty)=>{
+    if(v==null||v<lo||v>hi) return;
+    g.strokeStyle=col; g.lineWidth=1.4; if(dash) g.setLineDash(dash);
+    g.beginPath(); g.moveTo(X(v),ty+1); g.lineTo(X(v),PT+PH); g.stroke(); g.setLineDash([]);
+    g.fillStyle=col; g.font='500 9.5px IBM Plex Mono, monospace';
+    const tw=g.measureText(lab).width;
+    g.fillText(lab, Math.min(Math.max(2,X(v)-tw/2), W-tw-2), ty);
+  };
+  /* stacked on separate rows: pred and obs collide when the model is accurate */
+  mark(point,'#e8eeeb',null,'pred',9);
+  mark(obs,'#7fae7a',[4,3],'obs',19);
+
+  /* axis */
+  g.strokeStyle='rgba(150,180,175,.22)'; g.lineWidth=1;
+  g.beginPath(); g.moveTo(0,PT+PH); g.lineTo(W,PT+PH); g.stroke();
+  g.fillStyle='#5b6b67'; g.font='400 9.5px IBM Plex Mono, monospace';
+  for(let q=0;q<=3;q++){
+    const v=lo+(q/3)*(hi-lo), x=X(v);
+    g.beginPath(); g.moveTo(x,PT+PH); g.lineTo(x,PT+PH+3); g.stroke();
+    const lb=Math.round(v)+'';
+    const tw=g.measureText(lb).width;
+    g.fillText(lb, Math.min(Math.max(0,x-tw/2), W-tw-14), PT+PH+14);
+  }
+  g.fillStyle='#3d4a47';
+  g.fillText('mm', W-g.measureText('mm').width, PT+PH+14);
+
+  /* component table + degeneracy disclosure */
+  const mc=$('#mdnc'); clearNode(mc);
+  cs.forEach(c=>{
+    const d=elem('div','cmp');
+    d.appendChild(elem('span','w',(c.w*100).toFixed(1)+'%'));
+    d.appendChild(elem('span','p','\u03bc '+c.mu.toFixed(0)+' mm  \u00b7  \u03c3 '+
+      (c.sd<1?c.sd.toFixed(2):c.sd.toFixed(0))+' mm'));
+    d.appendChild(c.sd<DEGEN ? elem('span','flag','degenerate') : elem('span','p','\u2014'));
+    mc.appendChild(d);
+  });
+  const deg=cs.filter(c=>c.sd<DEGEN);
+  $('#mdnnote').innerHTML = deg.length
+    ? `<span style="color:var(--rust)">Degenerate component.</span> σ ≈
+       ${deg[0].sd.toFixed(2)} mm at ${(deg[0].w*100).toFixed(1)}% weight sits on the
+       GaussianMixture <span class="num">reg_covar = 1e-3</span> variance floor. This is a
+       <b>fitted-model defect, not evidence of genuine bimodality</b>. It is retained and
+       labelled rather than removed; the plot is scaled to the non-degenerate mass so the
+       real distribution stays legible.`
+    : `Mixture from the fitted MDN. Dashed lines are individual components; the solid
+       curve is their weighted sum.`;
+}
+
+/* ================= inspector ================= */
+function renderInspector(){
+  if(sel<0) return;
+  const y=+$('#slider').value, i=sel;
+  const co=D.coarse[y][i], at=D.attended[y][i], ob=D.actual[y][i], mo=D.monsoon[y][i];
+  const yr=D.years[y], isTest=D.testYears.indexOf(yr)>=0;
+  $('#iname').textContent=D.subdivisions[i];
+  $('#icoord').textContent=`${D.coords[i][0].toFixed(3)}° N   ${D.coords[i][1].toFixed(3)}° E`;
+  $('#pCoarse').textContent=co.toFixed(1)+' mm';
+  const gd=D.gatDelta[y][i];
+  $('#pGat').textContent=(gd>=0?'+':'')+gd.toFixed(2)+' mm';
+  $('#pComb').textContent=at.toFixed(1)+' mm';
+  $('#pObs').textContent=ob.toFixed(1)+' mm';
+  const er=at-ob;
+  const pe=$('#pErr'); pe.textContent=(er>=0?'+':'')+er.toFixed(1)+' mm';
+  pe.style.color = Math.abs(er)<100?'var(--sage)':(Math.abs(er)<300?'var(--ochre)':'var(--rust)');
+  $('#pMon').textContent=mo.toFixed(1)+' mm';
+  $('#pYear').textContent=yr;
+  $('#pSplit').textContent=isTest?'held-out (test)':'training';
+  const sg=SIG[i];
+  $('#uSig').textContent='\u00b1'+sg.toFixed(0)+' mm';
+  $('#uInt').textContent=(at-sg).toFixed(0)+' \u2013 '+(at+sg).toFixed(0)+' mm';
+  const inside=Math.abs(ob-at)<=sg;
+  $('#uIn').textContent=inside?'yes':'no';
+  $('#uIn').style.color=inside?'var(--sage)':'var(--ochre)';
+  drawMDN(i,at,ob);
+
+  const row=D.attnRows[i], nbSum=1-row.self;
+  $('#aSelf').textContent=(row.self*100).toFixed(3)+'%';
+  $('#aNb').textContent=nbSum.toExponential(2);
+  const al=$('#alist'); clearNode(al);
+  row.nb.forEach(([j,w])=>{
+    const d=elem('div','att');
+    d.appendChild(elem('span','nm',D.subdivisions[j]));
+    d.appendChild(elem('span','w',w.toExponential(2)));
+    al.appendChild(d);
+  });
+  $('#anote').innerHTML=`Self-attention is <b>${(row.self*100).toFixed(2)}%</b>; every neighbour
+    combined contributes ${nbSum.toExponential(1)}. The fitted GAT is operating as an
+    <b>identity map</b> — its contribution to this node is
+    ${(gd>=0?'+':'')+gd.toFixed(2)} mm. Edge brightness in the scene reflects these
+    true weights.`;
+}
+$('#close').addEventListener('click',()=>{ sel=-1; $('#insp').classList.remove('open'); });
+
+/* ================= controls ================= */
+let attMode=false, ampOn=false;
+const toggle=(el,on)=>{ el.classList.toggle('on',on); el.setAttribute('aria-pressed',on?'true':'false'); };
+$('#bReset').addEventListener('click',resetView);
+$('#bSpin').addEventListener('click',e=>{ spin=!spin; toggle(e.currentTarget,spin); });
+$('#bSurf').addEventListener('click',e=>{ field.visible=!field.visible; wire.visible=field.visible;
+  toggle(e.currentTarget,field.visible); });
+$('#bCol').addEventListener('click',e=>{ const v=!cols[0].visible;
+  cols.forEach(c=>c.visible=v); whis.forEach(w=>w.visible=v); toggle(e.currentTarget,v); });
+$('#bAtt').addEventListener('click',e=>{ attMode=!attMode; toggle(e.currentTarget,attMode);
+  $('#attsec').classList.toggle('show',attMode); });
+$('#bAmp').addEventListener('click',e=>{
+  ampOn=!ampOn; toggle(e.currentTarget,ampOn);
+  edgeMat.opacity = ampOn?0.55:0.055;
+  edgeMat.color.setHex(ampOn?0xc2562a:0x6fa8bd);
+  $('#aidnote').classList.toggle('show',ampOn);
+});
+
+const slider=$('#slider');
+slider.addEventListener('input',()=>setYear(+slider.value));
+$('#prev').addEventListener('click',()=>{ slider.value=Math.max(0,+slider.value-1); setYear(+slider.value); });
+$('#next').addEventListener('click',()=>{ slider.value=Math.min(D.years.length-1,+slider.value+1); setYear(+slider.value); });
+let timer=null;
+$('#play').addEventListener('click',e=>{
+  const b=e.currentTarget;
+  if(timer){ clearInterval(timer); timer=null; b.textContent='▶ Play'; b.classList.remove('on'); return; }
+  b.textContent='❚❚ Pause'; b.classList.add('on');
+  timer=setInterval(()=>{ slider.value=(+slider.value+1)%D.years.length; setYear(+slider.value); },620);
+});
+
+/* ================= legend ================= */
+(function(){
+  const c=document.createElement('canvas'); c.width=228; c.height=10;
+  const x=c.getContext('2d');
+  for(let i=0;i<228;i++){ x.fillStyle=rgb(ramp(i/227)); x.fillRect(i,0,1,10); }
+  $('#ramp').style.background=`url(${c.toDataURL()}) center/100% 100%`;
+  /* ticks sit at their true sqrt-scale positions, so the ramp is self-documenting */
+  const marks=[100,500,1500,3000,5000].filter(v=>v>=RMIN&&v<=RMAX);
+  $('#ticks').innerHTML = marks.map(v=>{
+    const t=nrm(v)*100;
+    return `<span style="left:${Math.min(96,Math.max(4,t))}%">${v>=1000?(v/1000)+'k':v}</span>`;
+  }).join('') + `<span style="left:100%;transform:translateX(-100%)">mm</span>`;
+})();
+
+/* ================= resize ================= */
+let rw=0,rh=0;
+function resize(){
+  const r=canvas.getBoundingClientRect();
+  const w=Math.max(1,Math.round(r.width)), h=Math.max(1,Math.round(r.height));
+  if(w===rw&&h===rh) return;
+  rw=w; rh=h;
+  renderer.setSize(w,h,false);
+  camera.aspect=w/h; camera.updateProjectionMatrix();
+  const prev=FIT.dist; fitToView();
+  if(prev>0){ const k=FIT.dist/prev; want.dist*=k; dist*=k; }
+  if(sel>=0) drawMDN(sel,D.attended[+slider.value][sel],D.actual[+slider.value][sel]);
+}
+addEventListener('resize',resize);
+
+/* ================= boot ================= */
+slider.max=D.years.length-1;
+$('#y0').textContent=D.years[0];
+$('#y1').textContent=D.years[D.years.length-1];
+$('#mMae').textContent=D.metrics.mae.toFixed(1)+' mm';
+$('#mRmse').textContent=D.metrics.rmse.toFixed(1)+' mm';
+$('#mBase').textContent=D.metrics.baseline.toFixed(1)+' mm';
+$('#mSb').textContent=D.gat.selfBias.toFixed(2);
+$('#mSw').textContent=(Math.min.apply(null,D.selfWeight)*100).toFixed(2)+'%';
+$('#mEw').textContent=EWMAX.toExponential(1);
+canvas.style.cursor='grab';
+setYear(0);
+applyCam();
+resize();
+
+let last=performance.now();
+(function loop(now){
+  requestAnimationFrame(loop);
+  const dt=Math.min(0.05,((now||performance.now())-last)/1000); last=now||performance.now();
+  resize();
+  stepCam(dt);
+  updateScene(dt);
+  renderer.render(scene,camera);
+})(last);
+})();
+</script>
+
+<script>
+/* Dependency-failure state. If three.js did not load, the main script throws at
+   `THREE is not defined` and the canvas stays empty. Say so explicitly and keep the
+   real metrics visible -- a blank scene must never read as "the model has no data".
+   No fallback CDN is fetched. */
+(function(){
+  if (typeof THREE !== 'undefined') return;
+  try{
+    var f=document.getElementById('fail'); if(f) f.classList.add('show');
+    var d=(typeof DATA!=='undefined')?DATA:null; if(!d) return;
+    var set=function(id,v){ var e=document.getElementById(id); if(e) e.textContent=v; };
+    set('mMae', d.metrics.mae.toFixed(1)+' mm');
+    set('mRmse',d.metrics.rmse.toFixed(1)+' mm');
+    set('mBase',d.metrics.baseline.toFixed(1)+' mm');
+    set('mSb',  d.gat.selfBias.toFixed(2));
+    set('mSw',  (Math.min.apply(null,d.selfWeight)*100).toFixed(2)+'%');
+    set('mEw',  Math.max.apply(null,d.edgeWeight).toExponential(1));
+    set('yr',   d.years[0]);
+    set('y0',   d.years[0]); set('y1', d.years[d.years.length-1]);
+    var t=d.testYears.indexOf(d.years[0])>=0, c=document.getElementById('chip');
+    if(c){ c.textContent=t?'held-out · test':'training'; c.className=t?'test':'train'; }
+  }catch(e){}
+})();
+</script>

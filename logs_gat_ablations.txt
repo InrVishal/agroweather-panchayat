@@ -1,0 +1,16 @@
+C:\Users\visha\OneDrive\Desktop\folder\models\gat_mdn\model.py:62: UserWarning: index_reduce() is in beta and the API may change at any time. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\TensorAdvancedIndexing.cpp:1513.)
+  m = m.index_reduce(0, dst, logit, "amax", include_self=True)
+A5_full            NLL 2.7752  CRPS 5.0576  MAE 7.682
+state_P_only       NLL 2.6094  CRPS 5.2545  MAE 8.001
+no_terrain         NLL 2.8285  CRPS 5.309  MAE 8.331
+no_graph           NLL 2.7783  CRPS 5.2827  MAE 8.155
+perm_dynamic       NLL 2.5848  CRPS 5.1388  MAE 7.981
+perm_terrain       NLL 2.7519  CRPS 5.384  MAE 8.311
+k1_gaussian        NLL 4.4917  CRPS 5.8795  MAE 7.978
+k5                 NLL 2.7073  CRPS 5.0527  MAE 7.578
+
+total gain A1->A5            +0.9216 nats
+  of which mixture SHAPE     +1.0874 nats
+  of which extra INFORMATION -0.1658 nats
+
+wrote analysis/GAT_MDN_ABLATIONS.json

@@ -1,0 +1,56 @@
+==============================================================================
+SIH26074 GAT+MDN VERIFICATION  --  genuine subset only
+==============================================================================
+rows in file            : 636,454
+genuine (lead==1) rows  : 90,922
+years present           : [2021]
+NOTE: temporal and spatiotemporal holdout are NOT RUN -- one season exists.
+nodes (stations)        : 767   blocks: 202
+usable rows             : 90,922
+observed mean 5.465 mm, zeros 61.9%, max 436.6
+block forecast mean 6.832 mm
+graph edges             : 6,862
+
+==============================================================================
+BLOCK HOLDOUT (229 real blocks)
+==============================================================================
+C:\Users\visha\OneDrive\Desktop\folder\verify_gat_mdn_real.py:82: UserWarning: index_reduce() is in beta and the API may change at any time. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\TensorAdvancedIndexing.cpp:1513.)
+  m = m.index_reduce(0, dst, logit, "amax", include_self=True)
+  fold 0: train rows 73,720 test rows 17,202  edges kept 4,943/6,862
+  fold 1: train rows 71,431 test rows 19,491  edges kept 4,710/6,862
+  fold 2: train rows 73,261 test rows 17,661  edges kept 4,933/6,862
+  fold 3: train rows 72,440 test rows 18,482  edges kept 4,890/6,862
+  fold 4: train rows 72,836 test rows 18,086  edges kept 4,782/6,862
+
+model                             MAE     RMSE     bias    corr    vs A1
+------------------------------------------------------------------------
+A0                              7.428   15.318   -1.368   0.332   +0.565
+A1                              6.863   14.258    0.006   0.327   +0.000
+B                               6.707   13.988   -0.240   0.375   -0.156
+C                               6.873   15.228   -0.245   0.333   +0.010
+D                               6.745   15.271    0.190   0.317   -0.118
+
+  MDN NLL 3.3796   nominal 90% interval empirical coverage 90.0%
+  node-shuffle (features permuted across nodes, topology fixed): +-0.214 +/- 0.043 mm over 25 reps
+
+==============================================================================
+SPATIAL HOLDOUT (0.5 deg blocks)
+==============================================================================
+  fold 0: train rows 76,617 test rows 14,305  edges kept 5,433/6,862
+  fold 1: train rows 69,937 test rows 20,985  edges kept 4,689/6,862
+  fold 2: train rows 72,012 test rows 18,910  edges kept 5,056/6,862
+  fold 3: train rows 70,579 test rows 20,343  edges kept 4,787/6,862
+  fold 4: train rows 74,543 test rows 16,379  edges kept 5,214/6,862
+
+model                             MAE     RMSE     bias    corr    vs A1
+------------------------------------------------------------------------
+A0                              7.428   15.318   -1.368   0.332   +0.553
+A1                              6.875   14.298    0.015   0.319   +0.000
+B                               6.659   13.997   -0.138   0.373   -0.216
+C                               6.813   15.163   -0.160   0.336   -0.062
+D                               6.764   15.286    0.124   0.316   -0.112
+
+  MDN NLL 3.3774   nominal 90% interval empirical coverage 89.9%
+  node-shuffle (features permuted across nodes, topology fixed): +-0.204 +/- 0.065 mm over 25 reps
+
+wrote gat_mdn_verification_results.json

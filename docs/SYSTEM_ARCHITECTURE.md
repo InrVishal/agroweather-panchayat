@@ -419,6 +419,12 @@ uncertainty and heavy-rain probability, inspect the map location, receive an adv
 - The current frontend is a **prototype shell** — not proof of operational forecasting
   capability.
 
+**Hackathon product (2026-09-08):** `product/` + `backend/product_server.py`.
+Map-first dashboard with Real Data vs labelled Demo scenario. Real Data samples
+verified ECMWF 0.25° cells and never emits a Panchayat rainfall number.
+See [DEMO_DATA_CONTRACT.md](DEMO_DATA_CONTRACT.md),
+[HACKATHON_PRODUCT_FLOW.svg](HACKATHON_PRODUCT_FLOW.svg).
+
 ---
 
 ## 9. Language rules enforced throughout
@@ -451,3 +457,6 @@ uncertainty, forecast accuracy or advisory accuracy.
 | [analysis/HIGHER_RESOLUTION_GATE_PREREGISTERED.md](../analysis/HIGHER_RESOLUTION_GATE_PREREGISTERED.md) | the next gate, fixed before any higher-resolution data exists (git `38a3dc7`) |
 | [analysis/spatial_information_budget.py](../analysis/spatial_information_budget.py) | scale-resolved within-cell budget and semivariogram |
 | [analysis/dynamic_predictor_probe.py](../analysis/dynamic_predictor_probe.py) | out-of-sample test of forecast-state-dependent within-cell spread |
+| [DEMO_DATA_CONTRACT.md](DEMO_DATA_CONTRACT.md) | What the product UI may show as real vs demo vs pending |
+| [HACKATHON_PITCH.md](HACKATHON_PITCH.md) | Judge slides — no fabricated metrics |
+| [HACKATHON_DEMO_SCRIPT.md](HACKATHON_DEMO_SCRIPT.md) | 3-minute walkthrough |

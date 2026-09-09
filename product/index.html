@@ -3,145 +3,191 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>AgroWeather Panchayat</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <title>AgroWeather Panchayat — Forecast Downscaling Workstation</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="/product/styles.css">
 </head>
 <body>
-  <div id="app">
-    <header>
-      <div class="brand">
-        <h1>AgroWeather Panchayat</h1>
-        <p>Probabilistic Weather Intelligence for Local Agricultural Decisions</p>
-      </div>
-      <div class="pills">
-        <span class="pill live" id="mode-pill">RESEARCH PROTOTYPE</span>
-        <span class="pill">SIH26074</span>
-      </div>
-      <nav id="nav">
-        <button data-view="dashboard" class="on">Dashboard</button>
-        <button data-view="map">Map</button>
-        <button data-view="forecast">Forecast</button>
-        <button data-view="advisory">Advisory</button>
-        <button data-view="data">Data &amp; Methodology</button>
-        <button data-view="architecture">Architecture</button>
-      </nav>
-      <div class="modes">
-        <button type="button" id="btn-real" class="mode-btn on">Real data</button>
-        <button type="button" id="btn-demo" class="mode-btn">Demo scenario</button>
-      </div>
-    </header>
-    <div class="demo-banner" id="demo-banner">
-      <strong>DEMONSTRATION SCENARIO — NOT A LIVE FORECAST.</strong>
-      Illustrated values show the product workflow. They are not measurements and not operational forecasts.
+<div id="app">
+
+  <!-- title bar ------------------------------------------------------------ -->
+  <header id="titlebar">
+    <div class="tb-id">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="tb-name">Rainfall Intelligence</span>
     </div>
-
-    <div id="body">
-      <section id="dash">
-        <div id="stage">
-          <div id="map" role="application" aria-label="Karnataka rainfall gauges map"></div>
-          <div id="map-fallback" aria-hidden="true"></div>
-          <div class="crumb">
-            <span class="kicker">Location</span>
-            <ol id="crumb"></ol>
-            <div class="kicker" style="margin-top:6px">Panchayat boundary data pending integration.</div>
-          </div>
-          <div class="search">
-            <input id="search" type="search" placeholder="Search Panchayat" autocomplete="off">
-            <ul id="search-results"></ul>
-          </div>
-          <div class="hero" id="hero">
-            <h2>Panchayat-level weather intelligence</h2>
-            <p>Agricultural decisions depend on rainfall uncertainty. Operational forecast + local observations + probabilistic modelling + GIS — without inventing unvalidated precision.</p>
-          </div>
-          <div class="layers">
-            <span class="kicker">Map layers</span>
-            <label><input type="checkbox" id="ly-gauges" checked> Gauge locations (verified)</label>
-            <label><input type="checkbox" id="ly-grid" checked> Selected 0.25° forecast cell</label>
-            <label><input type="checkbox" id="ly-fine" disabled> Fine-resolution forecast</label>
-            <p class="empty-layer">Fine-resolution forecast layer will appear after validated downscaling deployment.</p>
-            <p class="empty-layer">Uncertainty surface pending validated distributional model.</p>
-          </div>
-        </div>
-        <aside id="side">
-          <div class="card">
-            <h3>Navigate</h3>
-            <label class="kicker">State</label>
-            <select id="sel-state"></select>
-            <label class="kicker">District</label>
-            <select id="sel-district"><option value="">Select district</option></select>
-            <label class="kicker">Block</label>
-            <select id="sel-block"><option value="">Select block</option></select>
-            <label class="kicker">Panchayat (gauge-attached name)</label>
-            <select id="sel-pan"><option value="">Select Panchayat</option></select>
-          </div>
-          <div class="card" id="card-forecast">
-            <h3>Forecast</h3>
-            <div class="grid2">
-              <div>
-                <label class="kicker">Date (dd / mm / yyyy)</label>
-                <input type="date" id="sel-date" />
-                <div id="date-range" class="hint"></div>
-              </div>
-              <div>
-                <label class="kicker">Lead (days)</label>
-                <select id="sel-lead">
-                  <option value="1">1</option>
-                  <option value="2">2</option>
-                  <option value="3">3</option>
-                  <option value="4">4</option>
-                  <option value="5">5</option>
-                  <option value="6">6</option>
-                  <option value="7">7</option>
-                </select>
-              </div>
-            </div>
-            <div id="forecast-body"></div>
-          </div>
-          <div class="card" id="card-unc">
-            <h3>Distribution &amp; uncertainty</h3>
-            <div id="unc-body"></div>
-          </div>
-          <div class="card" id="card-adv">
-            <h3>Agro-meteorological advisory</h3>
-            <div class="adv" id="adv-body"></div>
-          </div>
-          <div class="card">
-            <h3>Scientific validation status</h3>
-            <div id="val-body"></div>
-          </div>
-        </aside>
-      </section>
-    </div>
-
-    <section class="page" id="page-data">
-      <h2>Data &amp; Methodology</h2>
-      <p class="note">Every number in Real Data mode traces to a verified source. IMD 0.25° historical rainfall is gauge-derived/interpolated and is <strong>not</strong> Panchayat ground truth.</p>
-      <div class="two" id="prov-body"></div>
-    </section>
-
-    <section class="page" id="page-architecture">
-      <h2>Architecture</h2>
-      <p class="note">Deployed infrastructure versus research roadmap. MDN is a planned research component — not trained for this prototype.</p>
-      <div class="two">
-        <div>
-          <h3 class="kicker">Deployed pathway</h3>
-          <div class="arch" id="arch-now"></div>
-        </div>
-        <div>
-          <h3 class="kicker">Research roadmap — not yet deployed</h3>
-          <div class="arch" id="arch-next"></div>
-        </div>
+    <ol id="crumb" class="hdr-crumb"></ol>
+    <nav id="nav" role="tablist">
+      <button data-view="workstation" class="on">Workstation</button>
+      <button data-view="data">Data &amp; methodology</button>
+      <button data-view="architecture">Architecture</button>
+    </nav>
+    <div class="tb-right">
+      <div class="seg" role="group" aria-label="Data mode">
+        <button type="button" id="btn-real" class="on">Real data</button>
+        <button type="button" id="btn-demo">Demo scenario</button>
       </div>
-      <p><a href="/docs/SYSTEM_ARCHITECTURE.svg">System architecture diagram</a> ·
-         <a href="/docs/HACKATHON_PRODUCT_FLOW.svg">Product flow</a> ·
-         <a href="/instrument">Historical 3D field instrument</a></p>
-    </section>
+      <span class="tag" id="mode-pill">RESEARCH PROTOTYPE</span>
+      <span class="tag muted">SIH26074</span>
+    </div>
+  </header>
+
+  <div class="demo-banner" id="demo-banner">
+    <strong>DEMONSTRATION SCENARIO &mdash; NOT A LIVE FORECAST.</strong>
+    Illustrated values show the product workflow. They are not measurements and not operational forecasts.
   </div>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="/product/app.js"></script>
+
+  <!-- main three-column workstation ---------------------------------------- -->
+  <main id="workstation">
+
+    <!-- left: navigation + layers ------------------------------------------ -->
+    <aside id="left">
+      <section class="panel">
+        <h2>Location</h2>
+        <ol id="georail" class="georail"></ol>
+        <div class="search">
+          <input id="search" type="search" placeholder="Search state, district or Panchayat" autocomplete="off" spellcheck="false">
+          <ul id="search-results"></ul>
+        </div>
+        <div class="fields">
+          <label for="sel-state">State / UT</label>
+          <select id="sel-state"></select>
+          <label for="sel-district">District</label>
+          <select id="sel-district"><option value="">&mdash;</option></select>
+          <label for="sel-block">Block <span class="lvl" id="lvl-block"></span></label>
+          <select id="sel-block"><option value="">&mdash;</option></select>
+          <label for="sel-pan">Panchayat <span class="lvl" id="lvl-pan"></span></label>
+          <select id="sel-pan"><option value="">&mdash;</option></select>
+        </div>
+        <div id="loc-status" class="notes"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Layers</h2>
+        <ul class="layers" id="layer-list"></ul>
+        <div class="basemap">
+          <span class="lbl">Base map</span>
+          <div class="seg sm" id="basetype"></div>
+          <div class="prov-line" id="base-provider"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Data coverage <span class="h2-tag" id="cov-tag"></span></h2>
+        <div id="coverage"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Rainfall scale</h2>
+        <div id="rain-scale"></div>
+        <p class="notes">mm/day in the ECMWF 0.25&deg; forecast cell. A grid-cell
+          quantity, <strong>not</strong> a Panchayat prediction.</p>
+      </section>
+    </aside>
+
+    <!-- centre: map -------------------------------------------------------- -->
+    <section id="stage">
+      <div id="map" role="application" aria-label="India administrative and forecast map"></div>
+      <div id="map-fallback" aria-hidden="true"></div>
+      <div class="map-status" id="map-status"></div>
+      <div class="map-legend" id="legend-wrap">
+        <div class="lg-h">Data layers</div>
+        <div id="legend"></div>
+      </div>
+      <div class="hover-tip" id="hover-tip"></div>
+    </section>
+
+    <!-- right: forecast / distribution / provenance / advisory -------------- -->
+    <aside id="right">
+      <section class="panel" id="card-forecast">
+        <h2>Forecast</h2>
+        <div class="fields two">
+          <div>
+            <label for="sel-date">Date <span class="date-kind" id="date-kind"></span></label>
+            <input type="date" id="sel-date">
+          </div>
+          <div>
+            <label for="sel-lead">Lead (days)</label>
+            <select id="sel-lead">
+              <option value="1">1</option><option value="2">2</option>
+              <option value="3">3</option><option value="4">4</option>
+              <option value="5">5</option><option value="6">6</option>
+              <option value="7">7</option>
+            </select>
+          </div>
+        </div>
+        <div id="date-range" class="notes"></div>
+        <div id="forecast-body"></div>
+      </section>
+
+      <!-- DISTRIBUTION & UNCERTAINTY ------------------------------------------
+           Populated by renderDistribution() from the API's `distribution` object.
+           While that object reports pending_validation every value row reads
+           "Awaiting validated forecast" / "—". Nothing here is ever derived from the
+           deterministic ECMWF cell value. -->
+      <section class="panel" id="card-unc">
+        <h2>Distribution &amp; uncertainty
+          <span class="h2-tag" id="dist-tag"></span>
+        </h2>
+        <div id="unc-body"></div>
+      </section>
+
+      <section class="panel" id="card-prov">
+        <h2>Provenance</h2>
+        <div id="prov-side"></div>
+      </section>
+
+      <section class="panel" id="card-adv">
+        <h2>Agro-meteorological advisory</h2>
+        <div class="adv" id="adv-body"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Scientific validation status</h2>
+        <div id="val-body"></div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- secondary pages ------------------------------------------------------- -->
+  <section class="page" id="page-data">
+    <h2>Data &amp; methodology</h2>
+    <p class="notes">Every number in Real Data mode traces to a verified source. IMD 0.25&deg;
+      historical rainfall is gauge-derived/interpolated and is <strong>not</strong> Panchayat ground truth.</p>
+    <div class="two-col" id="prov-body"></div>
+  </section>
+
+  <section class="page" id="page-architecture">
+    <h2>Architecture</h2>
+    <p class="notes">Deployed infrastructure versus research roadmap. MDN is a planned research
+      component &mdash; not trained for this prototype.</p>
+    <div class="two-col">
+      <div><h3>Deployed pathway</h3><div class="arch" id="arch-now"></div></div>
+      <div><h3>Research roadmap &mdash; not yet deployed</h3><div class="arch" id="arch-next"></div></div>
+    </div>
+    <p class="links"><a href="/docs/SYSTEM_ARCHITECTURE.svg">System architecture diagram</a> &middot;
+       <a href="/docs/HACKATHON_PRODUCT_FLOW.svg">Product flow</a> &middot;
+       <a href="/instrument">Historical 3D field instrument</a></p>
+  </section>
+
+  <!-- status bar ------------------------------------------------------------ -->
+  <footer id="statusbar">
+    <span id="st-coords" class="mono">&mdash;</span>
+    <span class="sep"></span>
+    <span id="st-scope">India</span>
+    <span class="sep"></span>
+    <span id="st-grid">grid: &mdash;</span>
+    <span class="sep"></span>
+    <span id="st-stations">stations: &mdash;</span>
+    <span class="sep"></span>
+    <span id="st-boundary" class="warn-txt">Panchayat boundaries: GIS boundary verification pending</span>
+    <span class="grow"></span>
+    <span id="st-source" class="mono muted">&mdash;</span>
+  </footer>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="/product/mapadapter.js"></script>
+<script src="/product/app.js"></script>
 </body>
 </html>

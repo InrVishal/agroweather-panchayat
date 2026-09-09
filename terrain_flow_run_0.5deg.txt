@@ -1,0 +1,106 @@
+==============================================================================
+TERRAIN x MONSOON-FLOW TRANSFERABILITY TEST
+version terrain-flow-1.0.0 | seed 20260907 | coarse unit 0.5 deg | ridge alpha 10.0
+==============================================================================
+
+fine cells (land)      : 4,940  (24 structurally-unobserved excluded)
+coarse units           : 1,330  (3.9 fine cells per unit)
+usable cell-years      : 612,560  (1901-2024)
+target within-unit std : 218.2 mm
+
+flow field: NCEP/NCAR R1 850 hPa JJAS climatology 1981-2010, speed 0.1-14.6 m/s
+upslope range  : -0.0478 .. +0.0747 m/m
+w_orog range   : -0.228 .. +0.275 m/s
+
+==============================================================================
+LEAKAGE AUDIT
+==============================================================================
+banned features present in the model: NONE
+
+correlation of each covariate with raw coordinates and with the
+coarse-unit mean rainfall (a high |r| with a coordinate is allowed for a
+physical field, but it must still survive spatial holdout):
+
+covariate            r(lat)   r(lon)  r(coarse rain)
+------------------------------------------------------------------------------
+   [elev_mean: 2108 rows (0.34%) with no DEM sample -> filled at 0 m sea level]
+elev_mean             0.549    0.017          -0.050
+   [elev_std: 2108 rows (0.34%) with no DEM sample -> filled at 0 m sea level]
+elev_std              0.444    0.184           0.194
+   [elev_relief: 2108 rows (0.34%) with no DEM sample -> filled at 0 m sea level]
+elev_relief           0.441    0.193           0.205
+slope_mag             0.326    0.251           0.318
+laplacian            -0.011    0.028           0.064
+aspect_cos            0.110   -0.009           0.199
+aspect_sin           -0.005    0.082           0.132
+upslope               0.002    0.218           0.296
+w_orog                0.080    0.197           0.398
+curv_flow             0.001    0.039           0.062
+upwind_rise_50        0.012    0.183           0.241
+upwind_rise_100       0.006    0.207           0.233
+land_fetch           -0.068    0.273           0.006
+
+==============================================================================
+TEMPORAL HOLDOUT (held-out years)
+==============================================================================
+model                                       MAE      RMSE  pred w/in  var expl
+------------------------------------------------------------------------------
+A  coarse-only baseline              106.04    213.85         0.0       0.0%  
+E  IDW interpolation                 106.96    208.17        55.7       5.2%  
+B  coarse + elevation/terrain        106.81    213.26         8.1       0.6%  dA   +0.77  dIDW   -0.15
+C  coarse + terrain-flow             106.95    212.33        15.6       1.4%  dA   +0.91  dIDW   -0.01
+D  coarse + elevation + flow         107.26    212.22        16.0       1.5%  dA   +1.23  dIDW   +0.30
+
+==============================================================================
+LEAVE-COARSE-UNITS-OUT (5 fold)
+==============================================================================
+model                                       MAE      RMSE  pred w/in  var expl
+------------------------------------------------------------------------------
+A  coarse-only baseline              104.80    218.15         0.0       0.0%  
+E  IDW interpolation                 105.70    211.80        56.1       5.7%  
+B  coarse + elevation/terrain        105.93    217.95         9.0       0.2%  dA   +1.13  dIDW   +0.23
+C  coarse + terrain-flow             106.09    217.30        16.3       0.8%  dA   +1.29  dIDW   +0.39
+D  coarse + elevation + flow         106.65    217.54        17.3       0.6%  dA   +1.86  dIDW   +0.96
+
+==============================================================================
+SPATIAL BLOCK CV (5 deg blocks)
+==============================================================================
+model                                       MAE      RMSE  pred w/in  var expl
+------------------------------------------------------------------------------
+A  coarse-only baseline              104.80    218.15         0.0       0.0%  
+E  IDW interpolation                 105.70    211.80        56.1       5.7%  
+B  coarse + elevation/terrain        106.47    218.13         9.9       0.0%  dA   +1.67  dIDW   +0.77
+C  coarse + terrain-flow             106.61    217.65        17.2       0.5%  dA   +1.81  dIDW   +0.92
+D  coarse + elevation + flow         109.59    219.51        22.0      -1.3%  dA   +4.79  dIDW   +3.89
+
+==============================================================================
+PERMUTATION TESTS  (20 spatial scrambles per feature,
+   full feature set D, scored on held-out MAE under spatial block CV)
+==============================================================================
+covariate           real MAE  scrambled  best scr    delta       p  verdict
+------------------------------------------------------------------------------
+elev_mean             109.59     109.08    108.97    +0.50   1.000  SCRAMBLED BETTER
+elev_std              109.59     109.68    109.55    -0.09   0.238  indistinguishable
+elev_relief           109.59     109.75    109.61    -0.16   0.048  real better
+slope_mag             109.59     109.02    108.87    +0.57   1.000  SCRAMBLED BETTER
+laplacian             109.59     109.68    109.61    -0.09   0.048  real better
+aspect_cos            109.59     109.46    109.34    +0.13   0.857  indistinguishable
+aspect_sin            109.59     109.76    109.61    -0.17   0.048  real better
+upslope               109.59     108.54    108.41    +1.05   1.000  SCRAMBLED BETTER
+w_orog                109.59     108.08    107.97    +1.50   1.000  SCRAMBLED BETTER
+curv_flow             109.59     109.46    109.40    +0.13   1.000  SCRAMBLED BETTER
+upwind_rise_50        109.59     109.62    109.50    -0.03   0.667  indistinguishable
+upwind_rise_100       109.59     109.28    109.15    +0.31   1.000  SCRAMBLED BETTER
+land_fetch            109.59     109.70    109.54    -0.12   0.286  indistinguishable
+
+p = P(scrambled MAE <= real MAE).  p<=0.05 real signal; p>=0.95 none.
+
+==============================================================================
+CONTROLLED NONLINEAR FORMULATION (single fixed config, no search)
+==============================================================================
+model                                       MAE      RMSE  pred w/in  var expl
+------------------------------------------------------------------------------
+A  coarse-only baseline              104.80    218.15         0.0       0.0%  
+N  depth-4 tree residual             107.85    219.65        52.1      -1.4%  dA   +3.05
+
+wrote terrain_flow_results_0.5deg.json

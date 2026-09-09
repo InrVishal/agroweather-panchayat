@@ -1,0 +1,78 @@
+
+==========================================================================
+1. RAW DATA INTEGRITY
+==========================================================================
+grid                 : 129 lat x 135 lon = 17,415 cells
+latitude             : 6.50 .. 38.50  step 0.25  (ascending)
+longitude            : 66.50 .. 100.00  step 0.25  (ascending)
+years                : 1901 .. 2024  n=124
+year continuity      : continuous
+duplicate years      : 0
+time steps total     : 45,291 days
+leap years seen      : 31
+duplicate coords     : 0
+
+land (in-domain) cells: 4,964 of 17,415 (28.5%) -- the rest is sea/outside India
+missing days, land cell-years:
+   mean 0.00   median 0   max 1
+   cell-years with 0 missing : 99.99%
+   cell-years with >5 missing: 0.000%
+   overall missing-data fraction: 0.0000%
+
+anomaly probes (reported, NOT silently cleaned):
+   negative annual totals   : 0
+   exactly-zero annual totals: 4245 (0.6896% of land cell-years)
+     -> years involved: [1901, 1902, 1903, 1904, 1905, 1906, 1907, 1908, 1909, 1910, 1911, 1912] ...
+   annual total > 12,000 mm : 40
+   max annual total         : 20,754.4 mm
+   JJAS > annual (impossible): 0
+
+negative DAILY values (non-missing), all years: 0
+max daily rainfall in record: 979.1 mm
+
+usable cell-years: 615,536 of 615,536 (100.00%)  [rule: <=5 missing days/yr, <=2 missing JJAS days]
+land cells: 4,964
+
+==========================================================================
+2. DOES FINE-SCALE VARIATION SURVIVE AGGREGATION?
+==========================================================================
+Spatial statistics of ANNUAL rainfall at 0.25 deg, per year (usable cells):
+
+  year      n      mean      std      min      p10      p50      p90       max
+  1901   4964    1007.0    762.0      0.0    142.4    888.8   1979.6    5807.3
+  1932   4964    1137.5    961.5      0.0    280.6    896.8   2376.4    5854.2
+  1963   4964    1107.3    822.1      0.0    191.1    970.6   2069.7    6083.4
+  1994   4964    1252.4    822.2      0.0    465.1   1116.7   2079.3   10975.5
+  2024   4964    1215.3    846.9      0.0    442.9   1055.7   2094.2   11407.8
+
+across all 124 years: mean spatial std = 844.9 mm (range 577.8 - 1188.1)
+
+Variance decomposition -- how much 0.25 deg spatial variance is LOST
+when cells are aggregated into coarser units:
+
+   coarse unit   units  cells/unit    between     within  % within
+       1.0 deg     369        13.5     582350     138181     19.2%
+       2.0 deg     109        45.5     476594     243937     33.9%
+       3.0 deg      57        87.1     415874     304657     42.3%
+
+'% within' is the share of total spatial variance that lies INSIDE coarse
+units -- exactly the variance a coarse-only model must discard, and the
+variance a downscaler would have to recover. Std equivalents:
+   1.0 deg: within-unit std =   371.7 mm   between-unit std =   763.1 mm
+   2.0 deg: within-unit std =   493.9 mm   between-unit std =   690.4 mm
+   3.0 deg: within-unit std =   552.0 mm   between-unit std =   644.9 mm
+
+==========================================================================
+3. COMPARISON WITH THE FROZEN 36-SUBDIVISION DATASET
+==========================================================================
+36-subdivision annual rainfall, 117 years:
+   mean spatial std across 36 units :    892.0 mm
+0.25 deg grid, same 117 years:
+   mean spatial std across cells    :    843.9 mm
+
+ratio (grid std / subdivision std) :     0.95x
+
+Note: these are different spatial supports, so this is a scale comparison,
+not a like-for-like error metric. The 36 subdivisions are area aggregates;
+the grid cells are ~700 km2 each.
+

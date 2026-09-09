@@ -1,0 +1,188 @@
+==========================================================================
+TERRAIN-FLOW PHYSICAL DIAGNOSTICS   coarse unit 2.0 deg
+==========================================================================
+
+cells: 4,940   persistent residual std: 365.4 mm
+range: -1960 .. +3095 mm
+
+==========================================================================
+1. PERSISTENT RESIDUAL vs EACH PHYSICAL FEATURE
+==========================================================================
+If a feature carries orographic signal, the residual should vary
+systematically and monotonically across its range.
+
+residual vs ELEVATION (m)
+                   bin range   n cells   mean residual
+  ------------------------------------------------------
+            0 .. 49.27             494          84.8 mm
+        49.27 .. 110.1             494          21.2 mm
+        110.1 .. 176.5             494          28.9 mm
+        176.5 .. 236.9             494         -13.3 mm
+        236.9 .. 311.1             494          13.6 mm
+        311.1 .. 410.9             494           4.5 mm
+        410.9 .. 513.2             494          20.9 mm
+        513.2 .. 684.3             494         -75.9 mm
+        684.3 .. 2653              494         -55.6 mm
+         2653 .. 5796              494         -29.1 mm
+  -> lowest bin +84.8 mm, highest bin -29.1 mm, spread -113.9 mm, NON-MONOTONE
+
+residual vs SLOPE MAGNITUDE (m/m)
+                   bin range   n cells   mean residual
+  ------------------------------------------------------
+    3.111e-06 .. 0.0003254         494         -37.1 mm
+    0.0003254 .. 0.0007219         494         -26.7 mm
+    0.0007219 .. 0.001205          494          -8.5 mm
+     0.001205 .. 0.001681          494         -51.2 mm
+     0.001681 .. 0.002265          494         -31.5 mm
+     0.002265 .. 0.003183          494         -33.8 mm
+     0.003183 .. 0.004684          494         -10.2 mm
+     0.004684 .. 0.007918          494           7.8 mm
+     0.007918 .. 0.01629           494          66.3 mm
+      0.01629 .. 0.07886           494         125.0 mm
+  -> lowest bin -37.1 mm, highest bin +125.0 mm, spread +162.1 mm, increasing
+
+residual vs WINDWARD COMPONENT  cos(aspect-flow)
+                   bin range   n cells   mean residual
+  ------------------------------------------------------
+           -1 .. -0.9596           494         -95.6 mm
+      -0.9596 .. -0.8136           494         -87.4 mm
+      -0.8136 .. -0.5825           494         -69.1 mm
+      -0.5825 .. -0.3153           494         -40.9 mm
+      -0.3153 .. -0.0103           494         -30.2 mm
+      -0.0103 .. 0.2889            494           7.5 mm
+       0.2889 .. 0.5761            494          38.4 mm
+       0.5761 .. 0.7997            494          34.1 mm
+       0.7997 .. 0.9518            494         124.9 mm
+       0.9518 .. 1                 494         118.3 mm
+  -> lowest bin -95.6 mm, highest bin +118.3 mm, spread +213.9 mm, increasing
+
+residual vs UPSLOPE  grad.flow (m/m)
+                   bin range   n cells   mean residual
+  ------------------------------------------------------
+     -0.04783 .. -0.004056         494         -65.3 mm
+    -0.004056 .. -0.001788         494         -75.9 mm
+    -0.001788 .. -0.0008677        494         -68.8 mm
+   -0.0008677 .. -0.0002767        494         -72.3 mm
+   -0.0002767 .. -6.304e-06        494         -40.1 mm
+   -6.304e-06 .. 0.0002709         494         -24.2 mm
+    0.0002709 .. 0.0008491         494           7.1 mm
+    0.0008491 .. 0.001988          494          18.7 mm
+     0.001988 .. 0.005831          494         113.6 mm
+     0.005831 .. 0.06585           494         207.3 mm
+  -> lowest bin -65.3 mm, highest bin +207.3 mm, spread +272.6 mm, increasing
+
+residual vs OROGRAPHIC UPLIFT  speed*upslope (m/s)
+                   bin range   n cells   mean residual
+  ------------------------------------------------------
+      -0.2276 .. -0.01624          494        -159.1 mm
+     -0.01624 .. -0.007697         494         -59.8 mm
+    -0.007697 .. -0.003524         494         -42.1 mm
+    -0.003524 .. -0.0008546        494         -19.6 mm
+   -0.0008546 .. -1.835e-05        494         -41.5 mm
+   -1.835e-05 .. 0.0007507         494         -41.2 mm
+    0.0007507 .. 0.003223          494          13.6 mm
+     0.003223 .. 0.007917          494           1.2 mm
+     0.007917 .. 0.02275           494          71.0 mm
+      0.02275 .. 0.2612            494         277.5 mm
+  -> lowest bin -159.1 mm, highest bin +277.5 mm, spread +436.5 mm, increasing
+
+residual vs TERRAIN CONVERGENCE along flow
+                   bin range   n cells   mean residual
+  ------------------------------------------------------
+   -1.994e-06 .. -1.417e-07        494         -31.7 mm
+   -1.417e-07 .. -5.109e-08        494         -33.2 mm
+   -5.109e-08 .. -1.585e-08        494         -38.3 mm
+   -1.585e-08 .. -1.691e-09        494         -37.8 mm
+   -1.691e-09 .. 3.152e-09         494         -39.3 mm
+    3.152e-09 .. 1.316e-08         494         -27.0 mm
+    1.316e-08 .. 2.852e-08         494          -1.9 mm
+    2.852e-08 .. 5.691e-08         494          22.8 mm
+    5.691e-08 .. 1.417e-07         494         100.8 mm
+    1.417e-07 .. 1.851e-06         494          85.9 mm
+  -> lowest bin -31.7 mm, highest bin +85.9 mm, spread +117.6 mm, NON-MONOTONE
+
+residual vs UPWIND RISE over 100 km (m)
+                   bin range   n cells   mean residual
+  ------------------------------------------------------
+        -3155 .. -301              494         -28.6 mm
+         -301 .. -134.5            494         -13.9 mm
+       -134.5 .. -62.9             494         -25.8 mm
+        -62.9 .. -17.01            494         -33.0 mm
+       -17.01 .. 4.384             494          -7.2 mm
+        4.384 .. 27.07             494          34.1 mm
+        27.07 .. 69.72             494          22.7 mm
+        69.72 .. 153.7             494          56.5 mm
+        153.7 .. 449.9             494          64.3 mm
+        449.9 .. 5015              494         -69.1 mm
+  -> lowest bin -28.6 mm, highest bin -69.1 mm, spread -40.5 mm, NON-MONOTONE
+
+residual vs LAND FETCH upwind (km)
+                   bin range   n cells   mean residual
+  ------------------------------------------------------
+            0 .. 75                411         312.3 mm
+           75 .. 175               487        -114.2 mm
+          175 .. 275               523        -140.4 mm
+          275 .. 375               496         -36.4 mm
+          375 .. 475               531          -9.8 mm
+          475 .. 575               508          -5.1 mm
+          575 .. 700               444          31.0 mm
+          700 .. 975               536          10.7 mm
+          975 .. 1275              476          -6.8 mm
+         1275 .. 1500              528          19.4 mm
+  -> lowest bin +312.3 mm, highest bin +19.4 mm, spread -292.9 mm, NON-MONOTONE
+
+==========================================================================
+2. WINDWARD vs LEEWARD  (the central physical claim)
+==========================================================================
+
+all cells:
+   windward (upslope>0): n= 2451  mean residual    +65.6 mm
+   leeward  (upslope<0): n= 2489  mean residual    -64.6 mm
+   difference          :   +130.1 mm   (physically expected sign)
+
+steep cells only (top 30% slope):
+   windward (upslope>0): n=  817  mean residual   +161.0 mm
+   leeward  (upslope<0): n=  665  mean residual    -50.0 mm
+   difference          :   +211.0 mm   (physically expected sign)
+
+==========================================================================
+3. FLAT-TERRAIN BEHAVIOUR  (a terrain model must not run wild here)
+==========================================================================
+   flattest 25% of rows     correction  mean    -34.6  std    91.6  |max|    813.4 mm
+   steepest 10% of rows     correction  mean   +171.2  std   309.8  |max|   2508.2 mm
+
+   A physically sensible terrain model applies small corrections on flat
+   ground and large ones in mountains. If the flat-terrain std is
+   comparable to the mountain std, the model is not doing orography.
+
+==========================================================================
+4. PERFORMANCE BY TERRAIN REGIME  (is skill carried by one regime?)
+==========================================================================
+   regime                          n rows  MAE coarse  MAE model    delta
+   ----------------------------------------------------------------------
+   plains   relief < 100 m         213652      191.37     198.24    +6.87
+   low hills 100-400 m             216256      230.06     222.97    -7.09
+   hills    400-1000 m              76880      392.51     377.56   -14.95
+   mountains >= 1000 m             105772      390.92     428.90   +37.99
+
+==========================================================================
+5. PERFORMANCE BY MONSOON-FLOW REGIME
+==========================================================================
+   flow toward                     n rows  MAE coarse  MAE model    delta
+   ----------------------------------------------------------------------
+   NE quadrant  (0-90 deg)         192696      267.84     281.26   +13.42
+   SE quadrant  (90-180)           356872      268.25     260.36    -7.89
+   SW quadrant  (180-270)           44764      209.70     275.69   +65.99
+   NW quadrant  (270-360)           18228      298.13     302.39    +4.26
+
+==========================================================================
+6. CONCENTRATION CHECK  (is the result carried by a few cells?)
+==========================================================================
+   top    1% of cells (  49) account for  -120.8% of the total MAE gain
+   top    5% of cells ( 247) account for  -359.3% of the total MAE gain
+   top   10% of cells ( 494) account for  -485.0% of the total MAE gain
+   cells where the model HELPS : 43.2%
+   cells where the model HURTS : 56.8%
+
+   A physically real effect should help a broad majority of cells.
+   Skill concentrated in a few percent of cells is a local artifact.

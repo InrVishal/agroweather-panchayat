@@ -1,0 +1,36 @@
+dataset: 89177 station-days, 737 stations, 121 days, graph 29256 edges
+leakage audit: PASS   features: ['P', 'spatial_sd', 'crossmodel', 'tendency', 'elev_mean', 'elev_std', 'elev_relief', 'slope_mag', 'laplacian', 'grad_e', 'grad_n']
+
+=== temporal: 1 fold(s) ===
+C:\Users\visha\OneDrive\Desktop\folder\models\gat_mdn\model.py:62: UserWarning: index_reduce() is in beta and the API may change at any time. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\TensorAdvancedIndexing.cpp:1513.)
+  m = m.index_reduce(0, dst, logit, "amax", include_self=True)
+  fold 0: n_te= 44957 held_st=   0 | A0 MAE 7.516 | A5 MAE 7.659 | A1 NLL 3.6969 | A5 NLL 2.8478 | A5 CRPS 5.0918
+
+=== spatial_block: 8 fold(s) ===
+  fold 0: n_te=  8349 held_st=  69 | A0 MAE 17.276 | A5 MAE 17.294 | A1 NLL 4.6027 | A5 NLL 4.3308 | A5 CRPS 13.0995
+  fold 1: n_te= 10527 held_st=  87 | A0 MAE 6.374 | A5 MAE 6.665 | A1 NLL 3.6362 | A5 NLL 2.4809 | A5 CRPS 4.2999
+  fold 2: n_te= 14399 held_st= 119 | A0 MAE 4.688 | A5 MAE 4.584 | A1 NLL 3.2756 | A5 NLL 1.9072 | A5 CRPS 2.8717
+  fold 3: n_te= 23232 held_st= 192 | A0 MAE 10.551 | A5 MAE 10.216 | A1 NLL 3.9626 | A5 NLL 3.3415 | A5 CRPS 7.7002
+  fold 4: n_te= 17666 held_st= 146 | A0 MAE 5.507 | A5 MAE 5.343 | A1 NLL 3.4609 | A5 NLL 2.1080 | A5 CRPS 3.3471
+  fold 5: n_te=  4719 held_st=  39 | A0 MAE 5.438 | A5 MAE 4.952 | A1 NLL 3.4346 | A5 NLL 2.2342 | A5 CRPS 3.0794
+  fold 6: n_te=  4961 held_st=  41 | A0 MAE 6.678 | A5 MAE 6.179 | A1 NLL 3.6301 | A5 NLL 2.2108 | A5 CRPS 4.1425
+  fold 7: n_te=  4356 held_st=  36 | A0 MAE 7.473 | A5 MAE 6.838 | A1 NLL 3.7509 | A5 NLL 2.4853 | A5 CRPS 4.9416
+
+=== leave_cell_out: 5 fold(s) ===
+  fold 0: n_te= 16940 held_st= 140 | A0 MAE 7.730 | A5 MAE 7.635 | A1 NLL 3.7362 | A5 NLL 2.5340 | A5 CRPS 5.1004
+  fold 1: n_te= 17666 held_st= 146 | A0 MAE 7.222 | A5 MAE 7.288 | A1 NLL 3.5506 | A5 NLL 2.5735 | A5 CRPS 4.7398
+  fold 2: n_te= 19844 held_st= 164 | A0 MAE 9.047 | A5 MAE 8.975 | A1 NLL 3.8361 | A5 NLL 2.8693 | A5 CRPS 6.3896
+  fold 3: n_te= 15851 held_st= 131 | A0 MAE 7.681 | A5 MAE 7.444 | A1 NLL 3.6968 | A5 NLL 2.5387 | A5 CRPS 4.9912
+  fold 4: n_te= 18876 held_st= 156 | A0 MAE 8.351 | A5 MAE 7.741 | A1 NLL 3.7040 | A5 NLL 2.4664 | A5 CRPS 5.3918
+
+=== spatiotemporal: 8 fold(s) ===
+  fold 0: n_te=  4209 held_st=  69 | A0 MAE 12.144 | A5 MAE 13.679 | A1 NLL 4.1248 | A5 NLL 3.8885 | A5 CRPS 9.2680
+  fold 1: n_te=  5307 held_st=  87 | A0 MAE 5.643 | A5 MAE 6.092 | A1 NLL 3.5706 | A5 NLL 2.6808 | A5 CRPS 3.9175
+  fold 2: n_te=  7259 held_st= 119 | A0 MAE 5.794 | A5 MAE 5.698 | A1 NLL 3.5893 | A5 NLL 2.4782 | A5 CRPS 3.9607
+  fold 3: n_te= 11712 held_st= 192 | A0 MAE 8.299 | A5 MAE 8.422 | A1 NLL 3.7661 | A5 NLL 3.0576 | A5 CRPS 5.8411
+  fold 4: n_te=  8906 held_st= 146 | A0 MAE 6.545 | A5 MAE 6.581 | A1 NLL 3.5677 | A5 NLL 2.4657 | A5 CRPS 4.0857
+  fold 5: n_te=  2379 held_st=  39 | A0 MAE 6.341 | A5 MAE 6.033 | A1 NLL 3.4559 | A5 NLL 2.4812 | A5 CRPS 3.8454
+  fold 6: n_te=  2501 held_st=  41 | A0 MAE 8.422 | A5 MAE 7.694 | A1 NLL 3.8132 | A5 NLL 2.8022 | A5 CRPS 5.4558
+  fold 7: n_te=  2196 held_st=  36 | A0 MAE 9.225 | A5 MAE 8.958 | A1 NLL 3.8075 | A5 NLL 2.9592 | A5 CRPS 6.5653
+
+wrote analysis/GAT_MDN_HACKATHON_RESULTS.json + GAT_MDN_CONFIG.json

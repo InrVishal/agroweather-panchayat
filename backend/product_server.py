@@ -27,6 +27,11 @@ ECMWF_DEC_PATH = ROOT / "analysis" / "ECMWF_ERROR_DECOMPOSITION_2025.json"
 NEXT_PATH = ROOT / "analysis" / "NEXT_RESEARCH_DIRECTION.json"
 LIVE_NPZ = ROOT / "data" / "sih26074" / "ecmwf" / "live_latest.npz"
 LIVE_MANIFEST = ROOT / "data" / "sih26074" / "ecmwf" / "live_manifest.json"
+GIS_DIR = ROOT / "data" / "gis"
+INDIA_INDEX = GIS_DIR / "india_index.json"
+STATES_GEO = GIS_DIR / "states_simplified.geojson"
+DISTRICT_GEO_DIR = GIS_DIR / "districts"
+BLOCK_GEO_DIR = GIS_DIR / "blocks"
 
 SAFE_CODE = re.compile(r"^[A-Za-z0-9._-]{1,64}$")
 SAFE_DATE = re.compile(r"^20\d{2}-\d{2}-\d{2}$")
@@ -36,6 +41,33 @@ _LOCK = threading.Lock()
 _CATALOG = None
 _CUBE = None
 _LIVE = None
+_INDIA = None
+
+
+def load_dotenv(path=None):
+    """Load KEY=VALUE lines from a local .env into os.environ.
+
+    Stdlib only, and the real environment always wins, so a deployment that sets
+    GOOGLE_MAPS_API_KEY properly is never overridden by a stray local file. The file is
+    gitignored; nothing here ever logs a value.
+    """
+    path = path or (ROOT / ".env")
+    try:
+        if not path.exists():
+            return 0
+        n = 0
+        for line in path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            k, v = k.strip(), v.strip().strip('"').strip("'")
+            if k and v and k not in os.environ:
+                os.environ[k] = v
+                n += 1
+        return n
+    except OSError:
+        return 0
 
 
 def utc_now():
@@ -178,6 +210,262 @@ def catalog():
         if _CATALOG is None:
             _CATALOG = build_catalog()
         return _CATALOG
+
+
+def india_gis():
+    """National ADM1/ADM2 index (names, codes, bboxes, centroids — no geometry).
+
+    ~106 KB, so it is cheap to hold. Polygons live in separate per-state files that are
+    only read when a client actually asks for them, which is what keeps the initial page
+    load small. Returns a present=False shell when the index has not been prepared; every
+    caller must then degrade to Karnataka-only behaviour rather than invent a topology.
+    """
+    global _INDIA
+    with _LOCK:
+        if _INDIA is None:
+            raw = load_json(INDIA_INDEX)
+            if not raw:
+                _INDIA = {"present": False, "states": [], "by_code": {}}
+            else:
+                states = raw.get("states", [])
+                _INDIA = {
+                    "present": True,
+                    "source": raw.get("source", {}),
+                    "derived": raw.get("derived", {}),
+                    "states": states,
+                    "by_code": {s["code"]: s for s in states},
+                }
+        return _INDIA
+
+
+# Karnataka is the one state whose gauge topology is verified down to block and
+# Panchayat-name level, so its ADM1 code is mapped onto the existing "KA" catalogue
+# rather than being served from the GIS index.
+KA_GIS_CODE = "KARNATAKA"
+KA_ALIASES = ("KA", "KARNATAKA", "Karnataka", "karnataka")
+
+
+# Karnataka renamed 11 districts with effect from 1 November 2014 (and created
+# Vijayanagara out of Ballari in 2021). The KSNDMC gauge catalogue uses the current
+# names; the geoBoundaries ADM2/ADM4 vintage still carries the pre-2014 anglicised ones.
+# This is a documented historical rename, not a guess, so the mapping is written out
+# explicitly rather than inferred by fuzzy string matching -- an approximate matcher
+# would silently mis-join districts that merely look similar.
+#   current gauge name -> name as it appears in the boundary dataset
+DISTRICT_ALIASES = {
+    "ballari": "Bellary",
+    "belagavi": "Belgaum",
+    "bengaluru urban": "Bangalore",
+    "bengaluru rural": "Bangalore Rural",
+    "chamrajnagar": "Chamarajanagar",
+    "chikkamagaluru": "Chikmagalur",
+    "davangere": "Davanagere",
+    "kalaburagi": "Gulbarga",
+    "mysuru": "Mysore",
+    "shivamogga": "Shimoga",
+    "tumakuru": "Tumkur",
+    "vijayapura": "Bijapur",
+    # Vijayanagara (created 2021 from Ballari) has NO counterpart in this boundary
+    # vintage. It is deliberately absent: there is no polygon to join it to.
+}
+
+
+def gis_district_name(name):
+    """The boundary-dataset spelling for a gauge-catalogue district name, or None."""
+    if not name:
+        return None
+    return DISTRICT_ALIASES.get(str(name).strip().lower())
+
+
+def is_karnataka(code):
+    return bool(code) and str(code).strip().upper() in {a.upper() for a in KA_ALIASES}
+
+
+def maps_config():
+    """Google Maps availability, read from the environment at request time.
+
+    HONEST NOTE ON SECRECY: a Google Maps *JavaScript* API key is not a secret that can be
+    kept server-side — the browser must send it to Google, so any working key is visible
+    to any user of the page. What this code guarantees is the part that is actually in our
+    control: the key is never written into source, never committed, and never logged. It
+    is supplied only as the GOOGLE_MAPS_API_KEY environment variable and must be locked
+    down at Google's end with an HTTP-referrer restriction plus a Maps-JS-only API
+    restriction. With no key set the endpoint reports unavailable and the UI stays on
+    Leaflet, which needs no credential at all.
+    """
+    key = (os.environ.get("GOOGLE_MAPS_API_KEY") or "").strip()
+    return {
+        "provider": "google" if key else "leaflet",
+        "google_maps": {
+            "available": bool(key),
+            # The key is deliberately NOT returned here. The browser still needs it to
+            # load the Maps JS API, but it is injected into the page's loader <script>
+            # at serve time instead, so it never travels through a JSON API response.
+            "delivery": "server-injected script tag in index.html",
+            "env_var": "GOOGLE_MAPS_API_KEY",
+            "restriction_required": "HTTP referrer + Maps JavaScript API only",
+            "role": "base map only - roads, labels, imagery, terrain",
+            "not_authoritative_for": [
+                "administrative boundaries", "Panchayat boundaries", "block boundaries",
+                "district boundaries", "jurisdiction", "rainfall observations",
+                "weather station locations",
+            ],
+        },
+        "fallback": {
+            "provider": "leaflet",
+            "basemap": "Esri World Topographic / Esri World Imagery (keyless)",
+            "always_available": True,
+        },
+    }
+
+
+def state_capability(state_code=None):
+    """What this product can actually do for a given State/UT.
+
+    FOUR COVERAGES, DELIBERATELY NOT COLLAPSED. Conflating them is the single easiest
+    way to overclaim in this project, so they are separate fields everywhere:
+
+      geographic   -- do we hold a verified administrative boundary?      36/36 states
+      forecast     -- does the ECMWF 0.25 deg grid reach here?            all of India
+      observation  -- do we hold a real gauge network here?               Karnataka only
+      model        -- is a Panchayat-level model VALIDATED here?          nowhere
+
+    A state having a boundary and a forecast says nothing about whether a model has been
+    validated for it. The Karnataka GAT+MDN experiment was trained and evaluated on
+    Karnataka stations alone; it is not transferable evidence for any other state, and it
+    did not pass the pre-registered information-value gate even in Karnataka.
+    """
+    gis = india_gis()
+    cat = catalog()
+
+    def one(code, name):
+        ka = is_karnataka(code) or code == KA_GIS_CODE
+        rec = gis["by_code"].get(code, {})
+        n_blocks = rec.get("n_blocks") or 0
+        has_blocks = bool(n_blocks and (BLOCK_GEO_DIR / (code + ".geojson")).exists())
+        return {
+            "state": name,
+            "state_code": "KA" if ka else code,
+            "geographic": {
+                "available": True,
+                "levels": {
+                    "state": "verified_open_gis",
+                    "district": "verified_open_gis",
+                    # Block polygons now exist nationally (ADM4). Karnataka additionally
+                    # has verified block NAMES from the gauge topology. Panchayat has
+                    # neither polygon nor national name source anywhere.
+                    "block": ("verified_open_gis" if has_blocks else "pending_verified_gis"),
+                    "panchayat": ("verified_names_no_polygon" if ka else "pending_verified_data"),
+                },
+                "n_districts": rec.get("n_districts") or 0,
+                "n_blocks": n_blocks,
+                "source": "geoBoundaries gbOpen 9469f09 "
+                          "(ADM1 CC BY 2.5 IN, ADM2/ADM4 ODbL 1.0)",
+                "note": "Openly licensed third-party data. NOT Survey of India.",
+            },
+            "forecast": {
+                "available": True,
+                "source": "ECMWF IFS 0.25 deg oper tp",
+                "resolution_deg": 0.25,
+                "coverage": "national (6.5-38.5N, 66.5-100E)",
+                "status": "verified_semantics",
+            },
+            "observation": {
+                "available": bool(ka),
+                "source": (cat["state"]["source"] if ka else None),
+                "n_stations": (cat["state"]["n_stations"] if ka else 0),
+                "values_served": False,
+                "status": ("verified_network_locations_only" if ka
+                           else "no_verified_network_held"),
+                "note": ("Station locations and topology verified; no observation values "
+                         "are served by this prototype."
+                         if ka else
+                         "No verified observation network is held for this state."),
+            },
+            "model": {
+                "available": bool(ka),
+                "status": ("RESEARCH_NOT_VALIDATED_FOR_OPERATIONAL_PANCHAYAT_USE" if ka
+                           else "DATA_AND_MODEL_VALIDATION_REQUIRED"),
+                "trained_on": ("Karnataka NWDP/KSNDMC stations, JJAS 2025" if ka else None),
+                "transferable": False,
+                "note": ("A research GAT+MDN experiment exists for Karnataka. It did not "
+                         "pass the pre-registered information-value gate (R_oos +0.62% "
+                         "against a 10% threshold) and is not deployed."
+                         if ka else
+                         "No model has been trained or validated for this state. The "
+                         "Karnataka experiment is not transferable evidence here."),
+            },
+            "distribution": {
+                "available": False,
+                "status": "pending_validation",
+                "note": "No validated Panchayat-level distributional model anywhere.",
+            },
+        }
+
+    if state_code:
+        code = KA_GIS_CODE if is_karnataka(state_code) else state_code.upper()
+        s = gis["by_code"].get(code)
+        if not s:
+            return {"status": "unknown_state",
+                    "message": f"No verified geography held for state code {state_code!r}."}
+        return {"capability": one(s["code"], s["name"])}
+
+    return {
+        "summary": {
+            "geographic_coverage": {"states": len(gis["states"]),
+                                    "districts": sum(x.get("n_districts") or 0
+                                                     for x in gis["states"]),
+                                    "blocks": sum(x.get("n_blocks") or 0
+                                                  for x in gis["states"]),
+                                    "panchayats": 0},
+            "forecast_coverage": "all states (ECMWF 0.25 deg)",
+            "observation_coverage": {"states": ["Karnataka"],
+                                     "n_stations": cat["state"]["n_stations"]},
+            "model_validation_coverage": {"states": [],
+                                          "note": "No state has a validated "
+                                                  "Panchayat-level model."},
+        },
+        "states": [one(s["code"], s["name"]) for s in gis["states"]],
+    }
+
+
+def distribution_state():
+    """The Panchayat-level predictive DISTRIBUTION, as a structured contract.
+
+    This is the one place in the product that would carry a probabilistic Panchayat
+    forecast, and no such forecast exists: the 0.25 deg information-value gate failed
+    (R_oos negative), and the GAT+MDN work is a research experiment whose NLL/CRPS/PIT
+    numbers are model-EVALUATION statistics, not forecasts for a place and a date.
+
+    So every field is None and the status is pending_validation. The schema is fixed now
+    so that a validated model can later fill it in without the UI being redesigned:
+    switching `status` to "validated" and supplying the numbers is the whole change.
+
+    An ECMWF 0.25 deg deterministic cell value is NOT a substitute for any of these. It
+    is a cell mean over ~745 km^2; reading a Panchayat expectation or a threshold
+    probability off it -- via a Gaussian assumption or any other closed form -- would be
+    inventing the very quantity this project has not yet been able to validate.
+    """
+    return {
+        "status": "pending_validation",
+        "model_status": "research_not_deployed",
+        "expected_rainfall_mm": None,
+        "predictive_uncertainty_mm": None,
+        "probability_rain_gt_10": None,
+        "probability_rain_gt_25": None,
+        "probability_rain_gt_50": None,
+        "thresholds_mm": [10, 25, 50],
+        "units": {"expected_rainfall_mm": "mm/day",
+                  "predictive_uncertainty_mm": "mm/day (predictive standard deviation)",
+                  "probability_rain_gt_*": "probability in [0, 1]"},
+        "message": "Probability calculation pending validated distributional model.",
+        "pending_reason": (
+            "No validated Panchayat-level distributional model is deployed. The available "
+            "ECMWF 0.25° forecast is deterministic and cell-scale, and is not "
+            "reinterpreted as a Panchayat predictive distribution."
+        ),
+        "not_derived_from": "ECMWF 0.25° deterministic cell value",
+    }
 
 
 def load_cube(lead=1):
@@ -584,6 +872,47 @@ def search_panchayats(q):
     return hits
 
 
+def search_places(q):
+    """States and districts by name, nationally, from the verified GIS index.
+
+    Kept separate from search_panchayats() because the two answer different questions: a
+    place hit gives a boundary to zoom to, a Panchayat hit gives a gauge-attached point.
+    Conflating them would let a district match masquerade as a Panchayat.
+    """
+    qn = re.sub(r"\s+", " ", q or "").strip().lower()
+    if len(qn) < 2:
+        return []
+    gis = india_gis()
+    hits = []
+    for s in gis["states"]:
+        ka = s["code"] == KA_GIS_CODE
+        if qn in s["name"].lower():
+            hits.append({
+                "level": "state", "name": s["name"],
+                "state_code": "KA" if ka else s["code"], "state_name": s["name"],
+                "bbox": s.get("bbox"), "centroid": s.get("centroid"),
+                "boundary": "verified_open_gis",
+                "gauges": "verified" if ka else "none_held",
+            })
+        for d in s.get("districts", []):
+            if qn in d["name"].lower():
+                hits.append({
+                    "level": "district", "name": d["name"],
+                    "state_code": "KA" if ka else s["code"], "state_name": s["name"],
+                    "district_code": d["code"],
+                    "bbox": d.get("bbox"), "centroid": d.get("centroid"),
+                    "boundary": "verified_open_gis",
+                    "block_topology": "verified_gauge_topology" if ka else "pending_verified_gis",
+                })
+            if len(hits) >= 30:
+                return hits
+    # Exact prefix matches first; a search for "Hassan" should not rank "Hassan" below a
+    # district that merely contains the string.
+    hits.sort(key=lambda h: (not h["name"].lower().startswith(qn),
+                             h["level"] != "state", h["name"]))
+    return hits[:30]
+
+
 def json_ok(handler, payload, code=200):
     body = json.dumps(payload, ensure_ascii=True).encode("utf-8")
     handler.send_response(code)
@@ -614,8 +943,8 @@ class Handler(BaseHTTPRequestHandler):
             vals = qs.get(name)
             return vals[0] if vals else default
 
-        if path in ("/", "/product", "/product/"):
-            return self._file(ROOT / "product" / "index.html")
+        if path in ("/", "/product", "/product/", "/product/index.html"):
+            return self._index()
         if path.startswith("/product/"):
             rel = path[len("/product/"):]
             if ".." in rel or rel.startswith("/"):
@@ -658,58 +987,241 @@ class Handler(BaseHTTPRequestHandler):
                 "mode": "research_prototype",
                 "time": utc_now(),
             })
+        if path == "/api/config":
+            return json_ok(self, {"status": "ok", **maps_config()})
+        if path == "/api/distribution":
+            # Standalone read of the distributional contract. Same object that
+            # /api/forecast embeds, so a client can poll the model status alone.
+            return json_ok(self, {"status": "ok", "generated": utc_now(),
+                                  "distribution": distribution_state()})
         if path == "/api/states":
             cat = catalog()
-            return json_ok(self, {
-                "status": "ok",
-                "states": [{
-                    "code": "IN",
-                    "name": "India",
-                    "children_available": ["KA"],
-                    "note": "Verified administrative topology currently loaded for Karnataka only.",
-                }, {
-                    "code": cat["state"]["code"],
-                    "name": cat["state"]["name"],
+            gis = india_gis()
+            states = [{
+                "code": "IN",
+                "name": "India",
+                "level": "country",
+                "note": "Select a State or Union Territory.",
+            }]
+            for s in gis["states"]:
+                ka = s["code"] == KA_GIS_CODE
+                states.append({
+                    "code": "KA" if ka else s["code"],
+                    "name": s["name"],
+                    "name_source": s.get("name_source"),
+                    "iso": s.get("iso"),
+                    "bbox": s.get("bbox"),
+                    "centroid": s.get("centroid"),
+                    "n_districts": (cat["state"]["n_districts"] if ka
+                                    else s.get("n_districts")),
+                    "boundary": "verified_open_gis",
+                    # The distinction the whole product turns on: a boundary being
+                    # available says nothing about a gauge network existing behind it.
+                    "block_topology": "verified_gauge_topology" if ka else "pending_verified_gis",
+                    "gauges": "verified" if ka else "none_held",
+                    "n_stations": cat["state"]["n_stations"] if ka else 0,
+                })
+            if not gis["present"]:
+                states.append({
+                    "code": cat["state"]["code"], "name": cat["state"]["name"],
                     "n_districts": cat["state"]["n_districts"],
                     "n_stations": cat["state"]["n_stations"],
                     "source": cat["state"]["source"],
-                }],
+                    "boundary": "pending_verified_gis",
+                })
+            return json_ok(self, {
+                "status": "ok",
+                "n_states": len(gis["states"]),
+                "states": states,
+                "boundary_source": gis.get("source", {}),
+                "note": "Administrative boundaries are openly licensed third-party data, "
+                        "not Survey of India. Gauge topology exists for Karnataka only.",
             })
         if path in ("/api/locations", "/api/districts"):
             cat = catalog()
-            state = q("state", "KA")
-            if state not in ("KA", "Karnataka", "karnataka"):
+            state = q("state") or q("state_code") or "KA"
+            if state and not SAFE_CODE.match(state):
+                return json_err(self, "invalid state code")
+            if is_karnataka(state):
+                # UNCHANGED Karnataka payload — the regression path depends on these codes.
+                slim = [{
+                    "code": d["code"],
+                    "name": d["name"],
+                    "n_blocks": d["n_blocks"],
+                    "block_topology": "verified_gauge_topology",
+                    # The name this district carries in the boundary dataset, when it
+                    # differs. Null means "same name", and for Vijayanagara it means the
+                    # boundary vintage genuinely has no matching unit.
+                    "gis_name": gis_district_name(d["name"]),
+                } for d in cat["districts"]]
+                return json_ok(self, {
+                    "status": "ok",
+                    "state": cat["state"],
+                    "districts": slim,
+                    "panchayat_gis": cat["panchayat_gis"],
+                })
+            gis = india_gis()
+            s = gis["by_code"].get(state.upper())
+            if not s:
                 return json_ok(self, {
                     "status": "pending_validation",
-                    "message": "Verified district topology is currently available for Karnataka only.",
+                    "message": f"No verified district topology held for state code {state!r}.",
                 })
-            slim = [{
-                "code": d["code"],
-                "name": d["name"],
-                "n_blocks": d["n_blocks"],
-            } for d in cat["districts"]]
             return json_ok(self, {
                 "status": "ok",
-                "state": cat["state"],
-                "districts": slim,
+                "state": {
+                    "code": s["code"], "name": s["name"],
+                    "name_source": s.get("name_source"),
+                    "bbox": s.get("bbox"), "centroid": s.get("centroid"),
+                    "n_districts": s.get("n_districts"),
+                    "source": gis.get("source", {}).get("adm2"),
+                    "gauges": "none_held",
+                },
+                "districts": [{
+                    "code": d["code"], "name": d["name"],
+                    "name_source": d.get("name_source"),
+                    "bbox": d.get("bbox"), "centroid": d.get("centroid"),
+                    "boundary": "verified_open_gis",
+                    "n_blocks": None,
+                    "block_topology": "pending_verified_gis",
+                } for d in s.get("districts", [])],
                 "panchayat_gis": cat["panchayat_gis"],
+                "note": "District boundaries are available. Block and Panchayat topology "
+                        "is not held for this state.",
             })
         if path == "/api/blocks":
             code = q("district") or q("district_code")
+            state = q("state") or q("state_code") or "KA"
             if not code or not SAFE_CODE.match(code):
                 return json_err(self, "district_code required")
+            if state and not SAFE_CODE.match(state):
+                return json_err(self, "invalid state code")
             d = next((x for x in catalog()["districts"] if x["code"] == code), None)
-            if not d:
+            if d and is_karnataka(state):
+                return json_ok(self, {
+                    "status": "ok",
+                    "district": {"code": d["code"], "name": d["name"]},
+                    "blocks": [{"code": b["code"], "name": b["name"], "n_panchayats": b["n_panchayats"]} for b in d["blocks"]],
+                })
+            gis = india_gis()
+            s = gis["by_code"].get(str(state).upper())
+            gd = next((x for x in s.get("districts", [])
+                       if x["code"] == code), None) if s else None
+            if not gd:
                 return json_err(self, "district not found", 404)
             return json_ok(self, {
+                "status": "pending_verified_gis",
+                "district": {"code": gd["code"], "name": gd["name"],
+                             "bbox": gd.get("bbox"), "centroid": gd.get("centroid")},
+                "blocks": [],
+                "message": "GIS boundary verification pending: no verified block "
+                           "(taluk/tehsil/mandal) dataset is held for this state.",
+            })
+        if path == "/api/geo/states":
+            if not STATES_GEO.exists():
+                return json_ok(self, {"status": "pending_verified_gis",
+                                      "message": "State boundary file not prepared. "
+                                                 "Run prepare_india_gis.py."})
+            return self._file(STATES_GEO, cache="public, max-age=86400")
+        if path == "/api/geo/districts":
+            state = q("state") or q("state_code") or ""
+            if not SAFE_CODE.match(state or ""):
+                return json_err(self, "state code required")
+            gis = india_gis()
+            code = KA_GIS_CODE if is_karnataka(state) else state.upper()
+            if code not in gis["by_code"]:
+                return json_err(self, "state not found", 404)
+            # Name comes from the index, never from the query string, so the query can
+            # never be used to reach a path of the caller's choosing.
+            fp = DISTRICT_GEO_DIR / (code + ".geojson")
+            if not fp.exists():
+                return json_ok(self, {"status": "pending_verified_gis",
+                                      "message": "District boundaries not prepared for "
+                                                 "this state."})
+            return self._file(fp, cache="public, max-age=86400")
+        if path == "/api/geo/blocks":
+            state = q("state") or q("state_code") or ""
+            if not SAFE_CODE.match(state or ""):
+                return json_err(self, "state code required")
+            gis = india_gis()
+            code = KA_GIS_CODE if is_karnataka(state) else state.upper()
+            if code not in gis["by_code"]:
+                return json_err(self, "state not found", 404)
+            fp = BLOCK_GEO_DIR / (code + ".geojson")
+            if not fp.exists():
+                return json_ok(self, {"status": "pending_verified_gis",
+                                      "message": "Block boundaries not prepared for this "
+                                                 "state. Run prepare_india_gis.py."})
+            dist = q("district") or q("district_name")
+            if not dist:
+                return self._file(fp, cache="public, max-age=86400")
+            # Filtered to one district. The filter matches the district NAME carried on
+            # each block by the preparation step, never a code from the query string.
+            if not SAFE_QUERY.match(dist):
+                return json_err(self, "invalid district")
+            fc = load_json(fp, {"type": "FeatureCollection", "features": []})
+            alias = gis_district_name(dist)
+            want = (alias or dist).strip().lower()
+            feats = [f for f in fc.get("features", [])
+                     if (f.get("properties", {}).get("district") or "").lower() == want]
+            return json_ok(self, {"type": "FeatureCollection", "features": feats,
+                                  "n": len(feats), "district": dist})
+        if path == "/api/layers":
+            gis = india_gis()
+            cat = catalog()
+            return json_ok(self, {
                 "status": "ok",
-                "district": {"code": d["code"], "name": d["name"]},
-                "blocks": [{"code": b["code"], "name": b["name"], "n_panchayats": b["n_panchayats"]} for b in d["blocks"]],
+                "layers": [
+                    {"id": "base", "label": "Base map (roads, labels, imagery)",
+                     "available": True, "source": "Google Maps or Esri - base map only"},
+                    {"id": "states", "label": "State / UT boundaries",
+                     "available": bool(gis["present"] and STATES_GEO.exists()),
+                     "n": len(gis["states"]),
+                     "source": gis.get("source", {}).get("adm1")},
+                    {"id": "districts", "label": "District boundaries",
+                     "available": bool(gis["present"] and DISTRICT_GEO_DIR.exists()),
+                     "n": sum(s.get("n_districts", 0) for s in gis["states"]),
+                     "source": gis.get("source", {}).get("adm2"),
+                     "note": "Loaded per state on demand."},
+                    {"id": "blocks", "label": "Block boundaries",
+                     "available": bool(gis["present"] and BLOCK_GEO_DIR.exists()),
+                     "n": sum(s.get("n_blocks") or 0 for s in gis["states"]),
+                     "source": gis.get("source", {}).get("adm4"),
+                     "note": "CD Block / sub-district polygons, loaded per state on "
+                             "demand. Parentage is derived by centroid, not carried by "
+                             "the source."},
+                    {"id": "panchayats", "label": "Panchayat boundaries",
+                     "available": False, "status": "pending_verified_gis",
+                     "note": "GIS boundary verification pending. No verified national "
+                             "Panchayat polygon dataset is held."},
+                    {"id": "gauges", "label": "Weather stations (gauges)",
+                     "available": True, "n": len(cat["gauges"]),
+                     "source": cat["state"]["source"],
+                     "note": "Karnataka only. No gauges are held for other states."},
+                    {"id": "grid", "label": "ECMWF 0.25 deg forecast grid",
+                     "available": load_cube(1) is not None,
+                     "source": "ECMWF IFS 0.25 deg oper tp",
+                     "note": "Forecast cells. NOT Panchayat predictions."},
+                    {"id": "selection", "label": "Selected location",
+                     "available": True, "source": "user selection"},
+                ],
             })
         if path == "/api/panchayats":
             dcode = q("district") or q("district_code")
             bcode = q("block") or q("block_code")
-            if not dcode or not bcode or not SAFE_CODE.match(dcode) or not SAFE_CODE.match(bcode):
+            state = q("state") or q("state_code") or "KA"
+            if not dcode or not SAFE_CODE.match(dcode):
+                return json_err(self, "district_code required")
+            if not is_karnataka(state):
+                return json_ok(self, {
+                    "status": "pending_verified_data",
+                    "panchayats": [],
+                    "message": "No verified Panchayat topology is held for this state. "
+                               "Panchayat names in this product come from the Karnataka "
+                               "gauge network only.",
+                    "gis": catalog()["panchayat_gis"],
+                })
+            if not bcode or not SAFE_CODE.match(bcode):
                 return json_err(self, "district_code and block_code required")
             d = next((x for x in catalog()["districts"] if x["code"] == dcode), None)
             if not d:
@@ -726,27 +1238,128 @@ class Handler(BaseHTTPRequestHandler):
             })
         if path == "/api/gauges":
             dcode = q("district") or q("district_code")
+            bcode = q("block") or q("block_code")
+            scode = q("state") or q("state_code")
+            # Observation coverage is NOT geographic coverage. Stations exist for
+            # Karnataka only; asking for any other state returns an empty list with a
+            # reason, never Karnataka's stations relabelled.
+            if scode and not is_karnataka(scode):
+                return json_ok(self, {
+                    "status": "no_observation_network",
+                    "n": 0, "gauges": [],
+                    "state": scode,
+                    "message": "No verified observation network is held for this state. "
+                               "Station data in this product is Karnataka NWDP/KSNDMC only.",
+                })
             gauges = catalog()["gauges"]
             if dcode:
                 if not SAFE_CODE.match(dcode):
                     return json_err(self, "invalid district_code")
                 gauges = [g for g in gauges if g["district_code"] == dcode]
+            if bcode:
+                if not SAFE_CODE.match(bcode):
+                    return json_err(self, "invalid block_code")
+                gauges = [g for g in gauges if g["block_code"] == bcode]
             return json_ok(self, {
                 "status": "ok",
                 "n": len(gauges),
                 "source": "Verified NWDP/KSNDMC station coordinates",
+                "observation_values": {
+                    "served": False,
+                    "message": "Station locations and topology are verified. This "
+                               "prototype serves no observation values; per-date "
+                               "readings are not available.",
+                },
                 "gauges": gauges,
             })
+        if path == "/api/capability":
+            scode = q("state") or q("state_code") or ""
+            if scode and not SAFE_CODE.match(scode):
+                return json_err(self, "invalid state code")
+            return json_ok(self, {"status": "ok", "generated": utc_now(),
+                                  **state_capability(scode or None)})
         if path == "/api/search":
             query = q("q", "")
             if not SAFE_QUERY.match(query or ""):
                 return json_err(self, "invalid search query")
+            places = search_places(query)
             return json_ok(self, {
                 "status": "ok",
                 "q": query,
                 "results": search_panchayats(query),
-                "gis_note": "Matches gauge-attached Panchayat names. Polygons are not held.",
+                "places": places,
+                "n_places": len(places),
+                "gis_note": "Panchayat matches are gauge-attached names; polygons are not "
+                            "held. State and district matches carry verified open GIS "
+                            "boundaries but no gauge network outside Karnataka.",
             })
+        if path == "/api/grid":
+            # Real ECMWF cell values across a viewport, so the forecast grid can be drawn
+            # and clicked. Every value is a genuine grid sample; nothing is interpolated
+            # and nothing is filled where the archive has no value.
+            try:
+                s, w, n, e = [float(x) for x in (q("bbox") or "").split(",")]
+            except (TypeError, ValueError):
+                return json_err(self, "bbox required as south,west,north,east")
+            if not (n > s and e > w):
+                return json_err(self, "degenerate bbox")
+            date = q("date")
+            if not date or not SAFE_DATE.match(date):
+                return json_err(self, "date required as YYYY-MM-DD")
+            try:
+                lead = int(q("lead") or "1")
+            except ValueError:
+                return json_err(self, "invalid lead")
+            if lead < 1 or lead > 7:
+                return json_err(self, "lead must be 1-7")
+            # A 0.25 deg grid over all of India is ~17k cells; cap the request so a
+            # zoomed-out client cannot ask the server to serialise the whole domain.
+            s, n = max(s, 6.0), min(n, 38.5)
+            w, e = max(w, 66.0), min(e, 100.0)
+            ncell = ((n - s) / 0.25 + 1) * ((e - w) / 0.25 + 1)
+            if ncell > 1200:
+                return json_ok(self, {"status": "zoom_in", "cells": [],
+                                      "n_cells_requested": int(ncell),
+                                      "max_cells": 1200,
+                                      "message": "Zoom in to display the forecast grid."})
+            cells, lat = [], s
+            first = None
+            while lat <= n + 1e-9:
+                lon = w
+                while lon <= e + 1e-9:
+                    c = sample_forecast(lat, lon, date, lead)
+                    if c.get("status") == "ok":
+                        if first is None:
+                            first = c
+                        cells.append({
+                            "lat": c["grid_lat"], "lon": c["grid_lon"],
+                            "bounds": c["cell_bounds"],
+                            "precip_mm": c["cell_precip_mm"],
+                        })
+                    lon += 0.25
+                lat += 0.25
+            # De-duplicate: two probe points can land on the same nearest grid point.
+            seen, uniq = set(), []
+            for c in cells:
+                k = (c["lat"], c["lon"])
+                if k not in seen:
+                    seen.add(k)
+                    uniq.append(c)
+            out = {"status": "ok" if uniq else "unavailable", "n": len(uniq),
+                   "date": date, "lead_days": lead, "resolution_deg": 0.25,
+                   "units": "mm", "interpolation": "none - nearest verified grid point",
+                   "label": "0.25 deg forecast cells. NOT Panchayat predictions.",
+                   "cells": uniq}
+            if first:
+                out["source"] = first.get("source")
+                out["forecast_run"] = first.get("forecast_run")
+                # Archive records carry valid_time, live records valid_date.
+                out["valid_time"] = first.get("valid_time")
+                out["valid_date"] = first.get("valid_date")
+                out["data_class"] = first.get("data_class")
+            elif not uniq:
+                out["message"] = "Forecast not available for this date."
+            return json_ok(self, out)
         if path == "/api/forecast":
             mode = (q("mode") or "real").lower()
             if mode == "demo":
@@ -790,6 +1403,10 @@ class Handler(BaseHTTPRequestHandler):
                     "status": "pending_validation",
                     "message": "Panchayat-level forecast pending validated model deployment.",
                 },
+                # The single structured contract the UI panel reads. `uncertainty` and
+                # `thresholds` below are the older shape and are kept verbatim so existing
+                # clients and tests keep working.
+                "distribution": distribution_state(),
                 "uncertainty": {
                     "status": "pending_validation",
                     "message": "Predictive uncertainty pending validated distributional model.",
@@ -834,16 +1451,56 @@ class Handler(BaseHTTPRequestHandler):
             })
         return json_err(self, "not found", 404)
 
-    def _file(self, path: Path):
+    def _index(self):
+        """Serve index.html with the Google Maps loader injected when a key is set.
+
+        The key has to reach the browser for the Maps JS API to work at all -- that is
+        unavoidable for any client-side map. What IS avoidable is shipping it through a
+        JSON endpoint that anything can fetch and log, so it goes straight into the
+        page's own <script src> here and appears nowhere else. Referrer restrictions at
+        Google's end are what actually protect it.
+        """
+        html = (ROOT / "product" / "index.html").read_text(encoding="utf-8")
+        key = (os.environ.get("GOOGLE_MAPS_API_KEY") or "").strip()
+        if key:
+            tag = (
+                '<script>window.__gmapsPending=true;'
+                'window.__gmapsPromise=new Promise(function(res){'
+                'window.__gmapsBoot=function(){window.__gmapsPending=false;res(true);};'
+                'setTimeout(function(){window.__gmapsPending=false;'
+                'res(!!(window.google&&window.google.maps));},12000);});</script>'
+                '<script async src="https://maps.googleapis.com/maps/api/js?key='
+                + key + '&v=weekly&loading=async&callback=__gmapsBoot'
+                '"></script>'
+            )
+            html = html.replace("</head>", tag + "</head>", 1)
+        body = html.encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _file(self, path: Path, cache="no-store"):
         if not path.exists() or not path.is_file():
             return json_err(self, "not found", 404)
         ctype = mimetypes.guess_type(str(path))[0] or "application/octet-stream"
         if path.suffix == ".svg":
             ctype = "image/svg+xml"
+        if path.suffix == ".geojson":
+            ctype = "application/geo+json"
+        # The UI text carries degree signs, em dashes and a sigma. Without an explicit
+        # charset a browser may fall back to a locale default and mangle them.
+        if ctype.startswith("text/") or path.suffix in (".js", ".css", ".html", ".svg",
+                                                        ".json", ".geojson", ".md"):
+            if "charset" not in ctype:
+                ctype += "; charset=utf-8"
         data = path.read_bytes()
         self.send_response(200)
         self.send_header("Content-Type", ctype)
-        self.send_header("Cache-Control", "no-store")
+        self.send_header("Cache-Control", cache)
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
@@ -861,6 +1518,10 @@ def main():
     if os.environ.get("PORT") and not os.environ.get("HOST"):
         args.host = "0.0.0.0"        # a platform-assigned port implies a public bind
     os.chdir(ROOT)
+    # Count only -- never the names, never the values.
+    n_env = load_dotenv()
+    if n_env:
+        print(f"loaded {n_env} variable(s) from .env")
     catalog()
     load_cube(1)
     httpd = ThreadingHTTPServer((args.host, args.port), Handler)

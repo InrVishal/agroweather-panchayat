@@ -1,0 +1,137 @@
+
+==========================================================================
+KARNATAKA OBSERVED-TARGET EXPERIMENT   (historical spatial generalisation)
+==========================================================================
+stations 3,504   IMD cells 292   year 2023
+observed rainfall  102 .. 4976 mm   median 522
+
+==========================================================================
+1. TARGET INDEPENDENCE: gauge cell mean vs IMD gridded value
+==========================================================================
+cells with >=5 gauges: 248
+  correlation gauge-mean vs IMD : 0.9576
+  IMD minus gauge mean          : bias +127.0 mm, MAE 173.2 mm
+  gauge cell-mean spread        : 692.6 mm
+  -> The two disagree substantially, so the gauge target carries
+     information the gridded product does not. Independence is
+     supported but NOT proven; station-level overlap is untested.
+
+==========================================================================
+2. HOW MUCH WITHIN-CELL STRUCTURE IS THERE TO EXPLAIN?
+==========================================================================
+within-cell deviation std :    328.2 mm
+between-cell std          :    769.8 mm
+share of variance within  :    15.4%
+|deviation| median        :    120.9 mm
+This is MEASURED within-cell rainfall variation, not interpolation.
+
+covariate            r(lat)   r(lon)  r(coarse)        min        max
+----------------------------------------------------------------------
+elev_mean            -0.301    0.413     -0.629      1.004       1718
+elev_std             -0.159   -0.145      0.213      1.799      256.1
+elev_relief          -0.186   -0.131      0.218      8.598       1026
+slope_mag            -0.116   -0.157      0.186          0     0.1661
+laplacian             0.015   -0.010      0.025 -0.0002977  0.0002285
+aspect_cos            0.036   -0.102      0.104         -1          1
+aspect_sin            0.015   -0.003      0.044         -1          1
+upslope               0.036   -0.086      0.089    -0.1622     0.1139
+w_orog                0.035   -0.085      0.092     -1.625      1.084
+curv_flow             0.002    0.007      0.001 -0.0001559  0.0001494
+upwind_rise_50       -0.131   -0.223      0.231     -867.8       1308
+upwind_rise_100      -0.103   -0.419      0.110       -987       1655
+land_fetch            0.320    0.856     -0.514          0        500
+A physical field may correlate with geography -- the Ghats really are
+in the west -- but it must still survive spatial holdout.
+
+spatial blocks: 85 blocks of 0.5 deg, 5 folds
+  train sizes [2731, 2726, 2807, 2817, 2935]
+  test  sizes [773, 778, 697, 687, 569]
+
+==========================================================================
+3. SPATIAL BLOCK HOLDOUT
+==========================================================================
+model                                   MAE      RMSE     bias    corr    varexp     vs A
+-----------------------------------------------------------------------------------------
+A0 coarse only, raw IMD cell         263.02    416.49  -128.10   0.877      0.0%   +22.19
+A1 coarse + fitted offset            245.48    396.43    -0.27   0.876      0.0%    +4.66
+A2 coarse, linear recalibration      240.82    388.43    -0.60   0.876      0.0%    +0.00
+B  + elevation/terrain               238.50    383.86     0.83   0.879      2.3%    -2.33
+C  + terrain x flow                  234.27    379.06    -1.92   0.883      4.8%    -6.55
+D  + both                            233.37    379.64    -2.37   0.882      4.5%    -7.45
+E  IDW from training gauges          236.88    392.48    -2.75   0.875     11.2%    -3.95
+
+  best terrain model: D  MAE 233.37
+  vs RAW coarse (A0)         : -29.65 mm
+  vs CALIBRATED coarse (A2)  : -7.45 mm   BETTER   <-- the fair test
+  vs IDW (E)                 : -3.51 mm   BETTER
+  calibration alone (A2-A0)  : -22.19 mm  of the raw gain is pure bias correction, not spatial skill
+
+==========================================================================
+3. LEAVE-CELL-OUT
+==========================================================================
+model                                   MAE      RMSE     bias    corr    varexp     vs A
+-----------------------------------------------------------------------------------------
+A0 coarse only, raw IMD cell         263.02    416.49  -128.10   0.877      0.0%   +22.03
+A1 coarse + fitted offset            245.78    396.45     0.16   0.876      0.0%    +4.79
+A2 coarse, linear recalibration      240.99    388.77     0.07   0.876      0.0%    +0.00
+B  + elevation/terrain               238.88    385.54     0.48   0.878      1.7%    -2.11
+C  + terrain x flow                  235.00    381.56     0.13   0.881      3.7%    -5.99
+D  + both                            234.46    381.99    -0.24   0.881      3.5%    -6.53
+E  IDW from training gauges          230.64    380.03     2.54   0.883     16.7%   -10.35
+
+  best terrain model: D  MAE 234.46
+  vs RAW coarse (A0)         : -28.56 mm
+  vs CALIBRATED coarse (A2)  : -6.53 mm   BETTER   <-- the fair test
+  vs IDW (E)                 : +3.82 mm   WORSE
+  calibration alone (A2-A0)  : -22.03 mm  of the raw gain is pure bias correction, not spatial skill
+
+==========================================================================
+4. LEAVE-REGION-OUT  (one physical relationship, transferred)
+==========================================================================
+Ghats/coastal stations 836   interior 2,668
+held-out region         model           MAE     vs A   vs IDW
+--------------------------------------------------------------
+Ghats + coast           A2 coarse    742.71    +0.00  -444.84
+Ghats + coast           D terrain    704.01   -38.70  -483.54
+Ghats + coast           E IDW       1187.56  +444.84    +0.00
+interior plains         A2 coarse    184.99    +0.00  -254.26
+interior plains         D terrain    567.99  +383.00  +128.74
+interior plains         E IDW        439.25  +254.26    +0.00
+
+==========================================================================
+5. PERMUTATION TEST  (40 spatial scrambles, spatial block CV)
+==========================================================================
+covariate           real MAE  scrambled     diff       p   verdict
+--------------------------------------------------------------------------
+w_orog                233.37     233.50    -0.13   0.268   no signal
+upslope               233.37     233.57    -0.20   0.268   no signal
+aspect_cos            233.37     233.80    -0.42   0.073   no signal
+aspect_sin            233.37     233.06    +0.31   0.902   no signal
+slope_mag             233.37     233.10    +0.27   0.610   no signal
+elev_mean             233.37     236.44    -3.07   0.024   real better
+upwind_rise_100       233.37     235.03    -1.66   0.024   real better
+land_fetch            233.37     233.32    +0.05   0.585   no signal
+
+==========================================================================
+6. IS ANY SKILL BROAD, OR CARRIED BY A FEW STATIONS / ONE REGION?
+==========================================================================
+stations helped by model D : 52.6%
+stations hurt   by model D : 47.4%
+  top    1% of stations account for    66.0% of total MAE gain
+  top    5% of stations account for   195.4% of total MAE gain
+  top   10% of stations account for   299.6% of total MAE gain
+
+terrain regime                  n     MAE A     MAE D    delta
+--------------------------------------------------------------
+plains  relief <100 m        2735    209.99    201.59    -8.40
+low hills 100-400 m           721    321.71    317.32    -4.39
+hills   400-1000 m             47    792.51    795.80    +3.28
+mountains >=1000 m              1    336.22    197.18  -139.05
+
+==========================================================================
+7. PHYSICAL SANITY: windward vs leeward in the OBSERVED gauges
+==========================================================================
+all stations             windward    +10.3 mm (n=1669)  leeward     -9.3 mm (n=1834)  diff    +19.6  expected sign
+steep only (top 30%)     windward    +11.6 mm (n=526)  leeward     -8.1 mm (n=525)  diff    +19.7  expected sign
+
+wrote karnataka_observed_results.json
