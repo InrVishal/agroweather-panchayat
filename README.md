@@ -8,6 +8,10 @@ Hackathon product: probabilistic weather intelligence for local agricultural dec
 
 The website **never** fabricates rainfall forecasts and presents them as real.
 
+![AgroWeather workstation in demo mode](docs/screenshot.png)
+
+*Demo scenario shown. The rainfall values are illustrative, as the banner in the app states.*
+
 ---
 
 ## 1. Problem
@@ -123,3 +127,7 @@ py backend/product_server.py --port 8765
 ```
 
 No API keys in the frontend. Do not commit `.env`.
+
+## License
+
+[MIT](LICENSE)
